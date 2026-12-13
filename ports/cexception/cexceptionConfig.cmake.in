@@ -1,0 +1,16 @@
+# cexception consumer package: provides unofficial::cexception::cexception —
+# the CException runtime static library with one import location per
+# configuration. When the port was built with a CEXCEPTION_CUSTOM_CONF_FILE,
+# the CEXCEPTION_USE_CONFIG_FILE define and the config include path ride on
+# the target so consumer code matches the archive.
+
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/cexception-targets.cmake")
+
+set(CEXCEPTION_VERSION "@PROJECT_VERSION@")
+
+# runtime sources for consumer-side compilation
+set(CEXCEPTION_SRC_DIR "${PACKAGE_PREFIX_DIR}/src")
+
+check_required_components(cexception)

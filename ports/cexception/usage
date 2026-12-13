@@ -1,0 +1,12 @@
+cexception provides CMake target:
+
+    find_package(cexception CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::cexception::cexception)
+
+The CException.c/h sources also install under ${CEXCEPTION_SRC_DIR} for
+compiling the runtime into the application with its own configuration
+instead of linking the prebuilt default-config library.
+
+Optional configuration (set in the triplet):
+
+    set(CEXCEPTION_CUSTOM_CONF_FILE "/path/to/user/CExceptionConfig.h")
