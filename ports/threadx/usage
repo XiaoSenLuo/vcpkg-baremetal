@@ -1,23 +1,15 @@
-The package threadx provides CMake targets:
+threadx provides the kernel and the FreeRTOS API compatibility layer:
 
     find_package(threadx CONFIG REQUIRED)
     target_link_libraries(app PRIVATE unofficial::azrtos::threadx)
-
-The FreeRTOS API compatibility layer is also installed:
-
     target_link_libraries(app PRIVATE unofficial::azrtos::freertos-threadx)
 
 The generated tx_user.h (from the selected features) is on the targets'
 include path; consumers must not define TX_* build options themselves.
-TX_INCLUDE_USER_DEFINE_FILE is applied by the targets.
+The ThreadX port directory is selected from ARM_NONE_EABI_CPU
+(cortex-mN/aN/rN map to ports/<arch>/gnu).
 
-The port selects the ThreadX port directory from ARM_NONE_EABI_CPU
-(cortex-m4 by default; cortex-mN/aN/rN map to ports/<arch>/gnu) and always
-builds the GNU toolchain variant. ARM_NONE_EABI_FLOAT_ABI needs no separate
-mapping - the port headers adapt to the compiler's float-ABI macros.
+Optional configuration (set in the triplet):
 
-Applicability notes: enable-wfe applies to SMP builds, enable-wfi and the
-FIQ/IRQ/VFP options to Cortex-A class ports, enable-fpu-support and the
-single-mode options to ARMv8-M ports, port-use-basepri to Cortex-M ports.
-The SMP feature exports only unofficial::azrtos::threadx (no Cortex-M SMP
-port exists). The POSIX compatibility layer is not exported by this port.
+    set(TX_CUSTOM_USER_FILE "/path/to/user/tx_user.h")
+    set(TX_CUSTOM_PORT "/path/to/user/custom_port")
