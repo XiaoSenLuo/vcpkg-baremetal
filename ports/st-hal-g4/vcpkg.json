@@ -1,7 +1,7 @@
 {
   "name": "st-hal-g4",
   "version": "1.2.7",
-  "port-version": 0,
+  "port-version": 2,
   "description": "ST STM32G4 Series HAL Drivers: peripheral abstraction layer sources and headers",
   "homepage": "https://github.com/STMicroelectronics/stm32g4xx_hal_driver",
   "license": "Apache-2.0",

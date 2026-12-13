@@ -1,22 +1,18 @@
-st-hal-f4 provides the STM32F4 HAL and LL drivers as two static libraries
-(CMSIS device headers via its cmsis-st-f4 dependency):
+st-hal-g4 provides the STM32G4 HAL and LL drivers as two static libraries
+(CMSIS device headers via its cmsis-st-g4 dependency):
 
-    { "name": "cmsis-st-f4", "features": [ "stm32f407xx" ] },
-    find_package(st-hal-f4 CONFIG REQUIRED)
-    target_link_libraries(app PRIVATE unofficial::st::hal::f4 unofficial::st::ll::f4)
+    { "name": "cmsis-st-g4", "features": [ "stm32g474xx" ] },
+    find_package(st-hal-g4 CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::st::hal::g4 unofficial::st::ll::g4)
 
 Select exactly ONE series feature — the device header chain picks a single
-header and mixed selections can lack peripherals (e.g. SAI on F446 vs F407).
-The series macro, USE_HAL_DRIVER (HAL target) / USE_FULL_LL_DRIVER (LL
-target) and the CMSIS device headers all ride on the targets. Provide your
-own stm32f4xx_hal_conf.h (STM32CubeMX output or an edited template copy)
-ahead of the HAL target's include path; LL-only projects need no hal_conf.h.
+header and mixed selections can lack peripherals. The series macro,
+USE_HAL_DRIVER (HAL target) / USE_FULL_LL_DRIVER (LL target) and the CMSIS
+device headers all ride on the targets. Provide your own
+stm32g4xx_hal_conf.h (STM32CubeMX output or an edited template copy) ahead
+of the HAL target's include path; LL-only projects need no hal_conf.h.
 
-LL frequency helpers (LL_RCC_Get*ClockFreq ...) bake the oscillator values
-compiled into the library (F4 template default HSE_VALUE is 25 MHz). If your
-hardware differs, set ST_HAL_LL_CUSTOM_DEFINITIONS in the triplet, e.g.
+Optional configuration (set in the triplet):
 
-    set(ST_HAL_LL_CUSTOM_DEFINITIONS "HSE_VALUE=8000000")
-
-The same definitions ride back on the LL target, so application code
-compiles matching LL headers.
+    set(ST_HAL_LL_CUSTOM_DEFINITIONS "HSE_VALUE=25000000;LSE_VALUE=32768")
+    set(ST_HAL_CUSTOM_CONF_FILE "/path/to/user/custom/stm32g4xx_hal_conf.h")
