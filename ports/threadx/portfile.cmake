@@ -147,8 +147,8 @@ endif()
 
 # generate tx_user.h from the feature variables; upstream copies TX_USER_FILE
 # verbatim into its include path, so hand it the configured file
-if(DEFINED TX_CUSTOM_USER_FILE AND EXISTS "${TX_CUSTOM_USER_FILE}")
-    file(COPY_FILE "${TX_CUSTOM_USER_FILE}" "${CURRENT_BUILDTREES_DIR}/tx_user.h")
+if(DEFINED THREADX_CUSTOM_USER_FILE AND EXISTS "${THREADX_CUSTOM_USER_FILE}")
+    file(COPY_FILE "${THREADX_CUSTOM_USER_FILE}" "${CURRENT_BUILDTREES_DIR}/tx_user.h")
 else()
     configure_file("${CMAKE_CURRENT_LIST_DIR}/tx_user.h.in" "${CURRENT_BUILDTREES_DIR}/tx_user.h")
 endif()
