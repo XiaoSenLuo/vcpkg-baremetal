@@ -3,29 +3,29 @@
 #   toolchains/ -> <vcpkg-root>/scripts/toolchains
 #   triplets/   -> <vcpkg-root>/triplets
 # Existing files with the same name are renamed to <file-name>.origin;
-# --restore deletes the deployed files and renames the *.origin ones back.
+# -Restore deletes the deployed files and renames the *.origin ones back.
 #
-# Usage: powershell -ExecutionPolicy Bypass -File deploy-overlay.ps1 --vcpkg-root <path> [--restore]
+# Usage: powershell -ExecutionPolicy Bypass -File deploy-overlay.ps1 -VcpkgRoot <path> [-Restore]
 
 $ErrorActionPreference = "Stop"
 
 function Usage {
-    Write-Host "Usage: powershell -ExecutionPolicy Bypass -File deploy-overlay.ps1 --vcpkg-root <path> [--restore]"
-    Write-Host "  --vcpkg-root <path>  vcpkg installation root directory (required)"
-    Write-Host "  --restore            remove deployed files and restore *.origin backups"
+    Write-Host "Usage: powershell -ExecutionPolicy Bypass -File deploy-overlay.ps1 -VcpkgRoot <path> [-Restore]"
+    Write-Host "  -VcpkgRoot <path>  vcpkg installation root directory (required)"
+    Write-Host "  -Restore            remove deployed files and restore *.origin backups"
 }
 
 $VcpkgRoot = ""
 $Restore = $false
 for ($i = 0; $i -lt $args.Count; $i++) {
     $opt = [string]$args[$i]
-    if ($opt -eq "--vcpkg-root") {
-        if ($i + 1 -ge $args.Count) { Write-Host "error: --vcpkg-root requires a value"; exit 2 }
+    if ($opt -eq "-VcpkgRoot") {
+        if ($i + 1 -ge $args.Count) { Write-Host "error: -VcpkgRoot requires a value"; exit 2 }
         $VcpkgRoot = [string]$args[$i + 1]
         $i++
-    } elseif ($opt.StartsWith("--vcpkg-root=")) {
-        $VcpkgRoot = $opt.Substring("--vcpkg-root=".Length)
-    } elseif ($opt -eq "--restore") {
+    } elseif ($opt.StartsWith("-VcpkgRoot=")) {
+        $VcpkgRoot = $opt.Substring("-VcpkgRoot=".Length)
+    } elseif ($opt -eq "-Restore") {
         $Restore = $true
     } elseif ($opt -eq "-h" -or $opt -eq "--help") {
         Usage
@@ -38,9 +38,9 @@ for ($i = 0; $i -lt $args.Count; $i++) {
 }
 
 if (-not $VcpkgRoot) {
-    Write-Host "error: --vcpkg-root is not specified."
+    Write-Host "error: -VcpkgRoot is not specified."
     Write-Host "Please install vcpkg first (https://github.com/microsoft/vcpkg),"
-    Write-Host "then pass its root directory with --vcpkg-root <path>."
+    Write-Host "then pass its root directory with -VcpkgRoot <path>."
     exit 1
 }
 
@@ -149,7 +149,7 @@ if ($Restore) {
     $stale = Get-ChildItem -Path $DstPorts, $DstToolchains, $DstTriplets -Recurse -Filter "*.origin" -Force -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($stale) {
         Write-Host "error: found '$($stale.FullName)' left by a previous deploy."
-        Write-Host "Run with --vcpkg-root <path> --restore first, then deploy again."
+        Write-Host "Run with -VcpkgRoot <path> -Restore first, then deploy again."
         exit 1
     }
     Deploy-Tree (Join-Path $PSScriptRoot "ports") $DstPorts
