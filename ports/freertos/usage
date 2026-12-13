@@ -3,20 +3,11 @@ freertos provides CMake target:
     find_package(freertos CONFIG REQUIRED)
     target_link_libraries(app PRIVATE unofficial::freertos::kernel)
 
-The FreeRTOS GCC Cortex-M port is selected by a pure lookup table over the
-ARM_NONE_EABI_CPU / ARM_NONE_EABI_FPU / ARM_NONE_EABI_FLOAT_ABI triplet
-variables plus the feature flavors; an unmatched combination aborts the
-install with the table. Features: mpu selects the MPU-enabled kernel (the
-dedicated ARM_CM3_MPU/ARM_CM4_MPU ports on Cortex-M3/M4, configENABLE_MPU=1
-on Armv8-M); secure runs the kernel on the secure side of an Armv8-M core;
-ntz explicitly pins the default non-TrustZone port. A heap-N feature compiles
-heap_N.c into the kernel library (exactly one may be chosen).
-
-The application owns FreeRTOSConfig.h: place yours ahead of the target's
-include path, and build the kernel against the same file via the
-FREERTOS_CUSTOM_CONFIG_FILE triplet variable. The port otherwise builds
-against one of its pre-generated FreeRTOSConfig_<flavor>_<fpu>.h files
-(default/mpu/secure/secure_mpu x soft/fpu), derived from upstream's
-examples/template_configuration template and usable as a starting point for
-your own config. Without a heap-N feature, add exactly one heap_N.c from
+The GCC Cortex-M port comes from a lookup table over the ARM_NONE_EABI_*
+triplet variables plus the mpu/secure/ntz feature flavors; a heap-N feature
+compiles heap_N.c into the kernel, otherwise add one heap_N.c from
 ${FREERTOS_SRC_DIR}/memmang to the application build.
+
+Optional configuration (set in the triplet):
+
+    set(FREERTOS_CUSTOM_CONF_FILE "/path/to/user/FreeRTOSConfig.h")

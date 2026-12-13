@@ -1,6 +1,7 @@
 {
   "name": "freertos",
   "version": "11.3.3",
+  "port-version": 1,
   "description": "Real-time operating system kernel for embedded devices (FreeRTOS-Kernel)",
   "homepage": "https://github.com/FreeRTOS/FreeRTOS-Kernel",
   "license": "MIT",
