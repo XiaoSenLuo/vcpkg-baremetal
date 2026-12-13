@@ -1,0 +1,69 @@
+{
+  "name": "cmsis-st-f1",
+  "version": "4.3.5",
+  "description": "ST STM32F1 Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis_device_f1",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "startup": {
+      "description": "Compile the highest selected series' startup file into the single static library (unofficial::st::cmsis::f1)"
+    },
+    "stm32f100xb": {
+      "description": "STM32F100xB devices (Value Line)"
+    },
+    "stm32f100xe": {
+      "description": "STM32F100xE devices (Value Line)"
+    },
+    "stm32f101x6": {
+      "description": "STM32F101x6 devices"
+    },
+    "stm32f101xb": {
+      "description": "STM32F101xB devices"
+    },
+    "stm32f101xe": {
+      "description": "STM32F101xE devices"
+    },
+    "stm32f101xg": {
+      "description": "STM32F101xG devices"
+    },
+    "stm32f102x6": {
+      "description": "STM32F102x6 devices (USB Access Line)"
+    },
+    "stm32f102xb": {
+      "description": "STM32F102xB devices (USB Access Line)"
+    },
+    "stm32f103x6": {
+      "description": "STM32F103x6 devices"
+    },
+    "stm32f103xb": {
+      "description": "STM32F103xB devices"
+    },
+    "stm32f103xe": {
+      "description": "STM32F103xE devices"
+    },
+    "stm32f103xg": {
+      "description": "STM32F103xG devices"
+    },
+    "stm32f105xc": {
+      "description": "STM32F105xC devices (Connectivity Line)"
+    },
+    "stm32f107xc": {
+      "description": "STM32F107xC devices (Connectivity Line)"
+    },
+    "system": {
+      "description": "Compile system_stm32f1xx.c into the single static library (unofficial::st::cmsis::f1)"
+    }
+  }
+}

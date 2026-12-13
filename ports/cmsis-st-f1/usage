@@ -1,0 +1,11 @@
+cmsis-st-f1 provides the STM32F1 CMSIS device headers and an optional
+compiled system/startup library (the family is Cortex-M3, no FPU):
+
+    find_package(cmsis-st-f1 CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE unofficial::st::cmsis::f1)
+
+A series feature (stm32f103xb, ...) forwards the device macro on the target;
+the startup / system features compile the highest selected series'
+templates into the library, otherwise the target is header-only and the
+template sources ship via CMSIS_STM32F1_SRC_DIR (gcc/linker holds ST's
+reference linker scripts).
