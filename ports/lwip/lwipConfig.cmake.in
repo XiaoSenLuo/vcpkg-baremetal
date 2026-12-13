@@ -1,0 +1,19 @@
+# lwip consumer package: provides unofficial::lwip::lwip — the lwIP static
+# library with one import location per configuration. The installed
+# lwipopts.h and arch/cc.h match the archive's build settings. With the
+# freertos feature the sys_arch glue is compiled in, arch/sys_arch.h installs
+# alongside, and the target links unofficial::freertos::kernel.
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+set(LWIP_WITH_FREERTOS "@LWIP_WITH_FREERTOS@")
+if(LWIP_WITH_FREERTOS)
+    find_dependency(freertos CONFIG)
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/lwip-targets.cmake")
+
+set(LWIP_VERSION "@PROJECT_VERSION@")
+
+check_required_components(lwip)

@@ -1,0 +1,70 @@
+{
+  "name": "lwip",
+  "version": "2.2.1",
+  "description": "lwIP: a lightweight TCP/IP stack",
+  "homepage": "https://github.com/lwip-tcpip/lwip",
+  "license": "BSD-3-Clause",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "altcp-tls": {
+      "description": "Compile the mbedTLS-backed altcp TLS layer (src/apps/altcp_tls) and link MbedTLS::mbedtls",
+      "dependencies": [
+        "mbedtls"
+      ]
+    },
+    "api": {
+      "description": "Compile the sequential/netconn and socket APIs (src/api); needs an OS layer, so combine with the freertos feature"
+    },
+    "freertos": {
+      "description": "Run on FreeRTOS (NO_SYS=0 defaults): compiles the contrib/ports/freertos sys_arch glue into the library and links unofficial::freertos::kernel",
+      "dependencies": [
+        "freertos"
+      ]
+    },
+    "http": {
+      "description": "Compile the HTTP server and client (src/apps/http)"
+    },
+    "iperf": {
+      "description": "Compile the iperf server (src/apps/lwiperf)"
+    },
+    "ipv6": {
+      "description": "Compile the IPv6 core sources (src/core/ipv6) and set LWIP_IPV6=1"
+    },
+    "lowpan": {
+      "description": "Compile the 6LoWPAN interface sources (lowpan6/zepif)"
+    },
+    "mdns": {
+      "description": "Compile the mDNS responder (src/apps/mdns)"
+    },
+    "mqtt": {
+      "description": "Compile the MQTT client (src/apps/mqtt)"
+    },
+    "netbios": {
+      "description": "Compile the NetBIOS name server (src/apps/netbiosns)"
+    },
+    "ppp": {
+      "description": "Compile the PPP sources (src/netif/ppp) and set PPP_SUPPORT=1"
+    },
+    "smtp": {
+      "description": "Compile the SMTP client (src/apps/smtp)"
+    },
+    "snmpv3": {
+      "description": "Compile the SNMPv3 agent (src/apps/snmp)"
+    },
+    "sntp": {
+      "description": "Compile the SNTP client (src/apps/sntp)"
+    },
+    "tftp": {
+      "description": "Compile the TFTP server (src/apps/tftp)"
+    }
+  }
+}

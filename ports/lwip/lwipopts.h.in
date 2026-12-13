@@ -1,0 +1,31 @@
+/* Build-time lwipopts.h defaults for the lwip port, no-OS flavor: lwIP runs
+ * bare (NO_SYS=1). LWIP_NETCONN/LWIP_SOCKET/LWIP_IPV6/PPP_SUPPORT ride on
+ * the target as explicit 0/1 per the selected features; the application
+ * owns the real configuration — build the port against the same file via
+ * the LWIP_CUSTOM_CONF_FILE triplet variable.
+ */
+#ifndef LWIP_OPTS_H
+#define LWIP_OPTS_H
+
+#cmakedefine LWIP_WITH_FREERTOS 1
+#cmakedefine LWIP_WITH_THREADX 1
+
+#if (defined(LWIP_WITH_FREERTOS) && (LWIP_WITH_FREERTOS)) || \
+    (defined(LWIP_WITH_THREADX) && (LWIP_WITH_THREADX))
+#define NO_SYS 0
+#else
+#define NO_SYS 1
+#endif
+
+#if defined(NO_SYS) && (NO_SYS)
+#define SYS_LIGHTWEIGHT_PROT 0
+#define LWIP_ERRNO_STDINCLUDE 0
+#else
+#define SYS_LIGHTWEIGHT_PROT 1
+#define LWIP_ERRNO_STDINCLUDE 1
+#endif
+
+#define MEM_ALIGNMENT 4
+#define MEM_SIZE (16 * 1024)
+
+#endif /* LWIP_OPTS_H */

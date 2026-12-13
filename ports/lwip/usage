@@ -1,0 +1,14 @@
+lwip provides CMake target:
+
+    find_package(lwip CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::lwip::lwip)
+
+The library builds from the core (core+ipv4+netif); select the rest via
+features: api/freertos/ipv6/lowpan/ppp and the apps (snmpv3, http, iperf,
+smtp, sntp, mdns, netbios, tftp, mqtt, altcp-tls). api needs freertos as
+its OS layer. lwipopts.h and arch/ install with the package; the kernel's
+include path carries the FreeRTOSConfig.h it was built with.
+
+Optional configuration (set in the triplet):
+
+    set(LWIP_CUSTOM_CONF_FILE "/path/to/user/lwipopts.h")
