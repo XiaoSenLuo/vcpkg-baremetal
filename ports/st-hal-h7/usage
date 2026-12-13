@@ -1,0 +1,14 @@
+st-hal-h7 provides the STM32H7 HAL and LL drivers as two static libraries
+(CMSIS device headers via its cmsis-st-h7 dependency):
+
+    { "name": "cmsis-st-h7", "features": [ "stm32h743xx" ] },
+    find_package(st-hal-h7 CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::st::hal::h7 unofficial::st::ll::h7)
+
+The series macro (STM32H743xx), USE_HAL_DRIVER (HAL) / USE_FULL_LL_DRIVER
+(LL) and the CMSIS device headers ride on the targets.
+
+Optional configuration (set in the triplet):
+
+    set(ST_HAL_LL_CUSTOM_DEFINITIONS "HSE_VALUE=25000000;LSE_VALUE=32768")
+    set(ST_HAL_CUSTOM_CONF_FILE "/path/to/user/custom/stm32h7xx_hal_conf.h")
