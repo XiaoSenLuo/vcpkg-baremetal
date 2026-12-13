@@ -1,0 +1,12 @@
+littlefs provides CMake target:
+
+    find_package(littlefs CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::littlefs::lfs)
+
+Headers install to the include root: #include "lfs.h". The mount
+configuration is runtime data (struct lfs_config); lfs_util.h can be replaced
+wholesale at build time with a custom header.
+
+Optional configuration (set in the triplet):
+
+    set(LITTLEFS_CUSTOM_CONF_FILE "/path/to/user/lfs_config.h")

@@ -1,0 +1,13 @@
+# littlefs consumer package: provides unofficial::littlefs::lfs — the littlefs
+# static library with one import location per configuration (headers install
+# to the include root: #include "lfs.h"). When the port was built with a
+# LITTLEFS_CUSTOM_CONF_FILE, the LFS_CONFIG define rides on the target so
+# consumer code matches the archive.
+
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/littlefs-targets.cmake")
+
+set(LITTLEFS_VERSION "@PROJECT_VERSION@")
+
+check_required_components(littlefs)
