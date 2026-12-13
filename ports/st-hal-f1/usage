@@ -1,0 +1,14 @@
+st-hal-f1 provides the STM32F1 HAL and LL drivers as two static libraries
+(CMSIS device headers via its cmsis-st-f1 dependency):
+
+    { "name": "cmsis-st-f1", "features": [ "stm32f103xb" ] },
+    find_package(st-hal-f1 CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::st::hal::f1 unofficial::st::ll::f1)
+
+The series macro (STM32F103xB), USE_HAL_DRIVER (HAL) / USE_FULL_LL_DRIVER
+(LL) and the CMSIS device headers ride on the targets.
+
+Optional configuration (set in the triplet):
+
+    set(ST_HAL_LL_CUSTOM_DEFINITIONS "HSE_VALUE=25000000;LSE_VALUE=32768")
+    set(ST_HAL_CUSTOM_CONF_FILE "/path/to/user/custom/stm32f1xx_hal_conf.h")
