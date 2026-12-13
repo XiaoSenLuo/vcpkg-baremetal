@@ -1,6 +1,7 @@
 {
   "name": "st-hal-h7",
   "version": "1.11.7",
+  "port-version": 1,
   "description": "ST STM32H7 Series HAL Drivers: peripheral abstraction layer sources and headers",
   "homepage": "https://github.com/STMicroelectronics/stm32h7xx-hal-driver",
   "license": "Apache-2.0",

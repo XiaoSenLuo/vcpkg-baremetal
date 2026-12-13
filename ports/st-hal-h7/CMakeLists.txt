@@ -47,6 +47,7 @@ install(
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
     FILES_MATCHING
     PATTERN "stm32h7xx_hal*.h"
+    PATTERN "stm32_hal_*.h"
     PATTERN "*_template.h" EXCLUDE
     PATTERN "stm32h7xx_ll_*.h" EXCLUDE
 )
