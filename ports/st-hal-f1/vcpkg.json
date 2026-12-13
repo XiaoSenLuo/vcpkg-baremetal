@@ -1,6 +1,7 @@
 {
   "name": "st-hal-f1",
   "version": "1.1.10",
+  "port-version": 1,
   "description": "ST STM32F1 Series HAL Drivers: peripheral abstraction layer sources and headers",
   "homepage": "https://github.com/STMicroelectronics/stm32f1xx_hal_driver",
   "license": "Apache-2.0",
