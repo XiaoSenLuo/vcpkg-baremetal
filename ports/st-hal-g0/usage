@@ -6,17 +6,9 @@ st-hal-g0 provides the STM32G0 HAL and LL drivers as two static libraries
     target_link_libraries(app PRIVATE unofficial::st::hal::g0 unofficial::st::ll::g0)
 
 The series feature supplies the series macro (STM32G071xx) — no manual
-definition needed; several series features may coexist. USE_HAL_DRIVER rides
-on the HAL target, USE_FULL_LL_DRIVER on the LL target, the CMSIS device
-headers on both. Provide your own stm32g0xx_hal_conf.h (STM32CubeMX output
-or an edited template copy) ahead of the HAL target's include path; LL-only
-projects need no hal_conf.h.
+definition needed; several series features may coexist.
 
-LL frequency helpers (LL_RCC_Get*ClockFreq ...) bake the oscillator values
-compiled into the library. If your hardware differs from the defaults, set
-ST_HAL_LL_CUSTOM_DEFINITIONS in the triplet, e.g.
+Optional configuration (set in the triplet):
 
     set(ST_HAL_LL_CUSTOM_DEFINITIONS "HSE_VALUE=25000000;LSE_VALUE=32768")
-
-The same definitions ride back on the LL target, so application code
-compiles matching LL headers.
+    set(ST_HAL_CUSTOM_CONF_FILE "/path/to/user/custom/stm32g0xx_hal_conf.h")
