@@ -1,0 +1,93 @@
+{
+  "name": "cmsis-st-h7",
+  "version": "1.10.8",
+  "description": "ST STM32H7 Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis-device-h7",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "startup": {
+      "description": "Compile the highest selected series' startup file into the single static library (unofficial::st::cmsis::h7). Upstream ships one CM7 startup per series; the CM4 side of dual-core devices reuses it (ST convention)"
+    },
+    "stm32h723xx": {
+      "description": "STM32H723xx devices"
+    },
+    "stm32h725xx": {
+      "description": "STM32H725xx devices"
+    },
+    "stm32h730xx": {
+      "description": "STM32H730xx devices"
+    },
+    "stm32h730xxq": {
+      "description": "STM32H730xxQ devices"
+    },
+    "stm32h733xx": {
+      "description": "STM32H733xx devices"
+    },
+    "stm32h735xx": {
+      "description": "STM32H735xx devices"
+    },
+    "stm32h742xx": {
+      "description": "STM32H742xx devices"
+    },
+    "stm32h743xx": {
+      "description": "STM32H743xx devices"
+    },
+    "stm32h745xg": {
+      "description": "STM32H745xG dual-core devices"
+    },
+    "stm32h745xx": {
+      "description": "STM32H745xx dual-core devices"
+    },
+    "stm32h747xg": {
+      "description": "STM32H747xG dual-core devices"
+    },
+    "stm32h747xx": {
+      "description": "STM32H747xx dual-core devices"
+    },
+    "stm32h750xx": {
+      "description": "STM32H750xx devices"
+    },
+    "stm32h753xx": {
+      "description": "STM32H753xx devices"
+    },
+    "stm32h755xx": {
+      "description": "STM32H755xx dual-core devices"
+    },
+    "stm32h757xx": {
+      "description": "STM32H757xx dual-core devices"
+    },
+    "stm32h7a3xx": {
+      "description": "STM32H7A3xx devices"
+    },
+    "stm32h7a3xxq": {
+      "description": "STM32H7A3xxQ devices"
+    },
+    "stm32h7b0xx": {
+      "description": "STM32H7B0xx devices"
+    },
+    "stm32h7b0xxq": {
+      "description": "STM32H7B0xxQ devices"
+    },
+    "stm32h7b3xx": {
+      "description": "STM32H7B3xx devices"
+    },
+    "stm32h7b3xxq": {
+      "description": "STM32H7B3xxQ devices"
+    },
+    "system": {
+      "description": "Compile system_stm32h7xx.c into the single static library (unofficial::st::cmsis::h7)"
+    }
+  }
+}

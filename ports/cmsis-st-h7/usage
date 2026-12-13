@@ -1,0 +1,14 @@
+cmsis-st-h7 provides the STM32H7 CMSIS device headers and an optional
+compiled system/startup library:
+
+    find_package(cmsis-st-h7 CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE unofficial::st::cmsis::h7)
+
+A series feature (stm32h743xx, ...) forwards the device macro on the
+target; the startup / system features compile the highest selected series'
+templates into the library, otherwise the target is header-only and the
+template sources ship via CMSIS_STM32H7_SRC_DIR (gcc/linker holds ST's
+reference linker scripts, including the dual-core per-core variants).
+
+Single-core series fix the Cortex-M7 build; the dual-core series
+(STM32H745/47/55/57) follow ARM_NONE_EABI_CPU (cortex-m7 or cortex-m4).
