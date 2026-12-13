@@ -2,10 +2,12 @@
 # static library with the selected GCC Cortex-M port, one import location per
 # configuration). The application owns FreeRTOSConfig.h — the kernel archive
 # was built against the port's build-time config, so supply the same file via
-# the FREERTOS_CUSTOM_CONFIG_FILE triplet variable or keep yours equivalent.
-# A heap-N feature bakes heap_N.c into the archive; otherwise heap
-# implementations ship as sources: compile one heap_N.c from
-# ${FREERTOS_SRC_DIR}/memmang into the application.
+# the FREERTOS_CUSTOM_CONF_FILE triplet variable or keep yours equivalent.
+#
+# Include paths: the package include root is the recommended layout
+# (#include "freertos/FreeRTOS.h" — the generic FreeRTOS header names are
+# namespaced under freertos/); the include/freertos subtree rides along as a
+# legacy-compatibility path for the bare #include "FreeRTOS.h" layout.
 
 include_guard(GLOBAL)
 include(SelectLibraryConfigurations)
@@ -40,12 +42,16 @@ if(NOT TARGET unofficial::freertos::kernel)
             MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release
             MAP_IMPORTED_CONFIG_MINSIZEREL Release
     )
-    target_include_directories(unofficial::freertos::kernel INTERFACE "${freertos_INCLUDE_DIR}")
+    target_include_directories(
+        unofficial::freertos::kernel
+        INTERFACE
+            # recommended: #include "freertos/FreeRTOS.h"
+            "${FREERTOS_PREFIX}/include"
+            # legacy compatibility: #include "FreeRTOS.h"
+            "${freertos_INCLUDE_DIR}"
+    )
 endif()
 set(FREERTOS_FOUND TRUE)
 set(freertos_FOUND TRUE)
-
-# heap_N.c sources for consumer-side compilation
-set(FREERTOS_SRC_DIR "${FREERTOS_PREFIX}/src")
 
 unset(FREERTOS_PREFIX)

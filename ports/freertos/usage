@@ -4,9 +4,11 @@ freertos provides CMake target:
     target_link_libraries(app PRIVATE unofficial::freertos::kernel)
 
 The GCC Cortex-M port comes from a lookup table over the ARM_NONE_EABI_*
-triplet variables plus the mpu/secure/ntz feature flavors; a heap-N feature
-compiles heap_N.c into the kernel, otherwise add one heap_N.c from
-${FREERTOS_SRC_DIR}/memmang to the application build.
+triplet variables plus the mpu/secure/ntz flavors; heap-N compiles heap_N.c
+into the kernel. Prefer #include "freertos/FreeRTOS.h" (the package include
+root); the bare #include "FreeRTOS.h" layout stays for legacy compatibility.
+The kernel's build config rides the target's include path; an application
+config ahead of it on the include path wins.
 
 Optional configuration (set in the triplet):
 

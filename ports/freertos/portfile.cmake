@@ -185,9 +185,14 @@ endif()
 # configENABLE_MVE=0 (Helium is chip-dependent); portmacrocommon.h (Armv8-M)
 # and ARM_CM0/portmacro.h error out when configENABLE_* is undefined, so the
 # macros are always present with an explicit value.
-file(MAKE_DIRECTORY "${SOURCE_PATH}/port_config")
+# The chosen file lands next to FreeRTOS.h in the source include dir: the
+# quoted include resolves it for the kernel build, and the patched install
+# rule (include/ -> include/freertos) captures it automatically — the
+# consumer-side target's include path then carries the config the kernel
+# archive was built with (an application's own config still wins by sitting
+# earlier on its include path).
 if(DEFINED FREERTOS_CUSTOM_CONF_FILE AND EXISTS "${FREERTOS_CUSTOM_CONF_FILE}")
-    file(COPY_FILE "${FREERTOS_CUSTOM_CONF_FILE}" "${SOURCE_PATH}/port_config/FreeRTOSConfig.h")
+    file(COPY_FILE "${FREERTOS_CUSTOM_CONF_FILE}" "${SOURCE_PATH}/include/FreeRTOSConfig.h")
 else()
     set(_config_flavor "default")
     if(WITH_MPU)
@@ -207,7 +212,7 @@ else()
     endif()
     file(
         COPY_FILE "${CMAKE_CURRENT_LIST_DIR}/FreeRTOSConfig_${_config_flavor}.h"
-        "${SOURCE_PATH}/port_config/FreeRTOSConfig.h"
+        "${SOURCE_PATH}/include/FreeRTOSConfig.h"
     )
     unset(_config_flavor)
 endif()
@@ -229,17 +234,6 @@ configure_file(
 )
 
 file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include")
-
-# heap implementations not selected through a heap-N feature still belong to
-# the application build; ship them for consumer-side compilation
-file(
-    INSTALL "${SOURCE_PATH}/portable/MemMang/"
-    DESTINATION "${CURRENT_PACKAGES_DIR}/src/memmang"
-    FILES_MATCHING
-    PATTERN "*.c"
-    PATTERN "ReadMe.url"
-    EXCLUDE
-)
 
 vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/LICENSE.md")
 file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")
