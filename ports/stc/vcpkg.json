@@ -1,0 +1,26 @@
+{
+  "name": "stc",
+  "version": "5.0",
+  "description": "STC — a modern, user friendly, generic, type-safe and fast C11 container / string / regex library (stclib)",
+  "homepage": "https://github.com/stclib/STC",
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "vcpkg-tool-meson",
+      "host": true
+    }
+  ],
+  "features": {
+    "picolibc": {
+      "description": "Build against picolibc headers instead of the toolchain's newlib",
+      "supports": "arm",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "default-features": false,
+          "platform": "arm"
+        }
+      ]
+    }
+  }
+}

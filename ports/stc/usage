@@ -1,0 +1,11 @@
+stc provides a pkg-config file:
+
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(STC REQUIRED IMPORTED_TARGET stc)
+    target_link_libraries(app PRIVATE PkgConfig::STC)
+
+C11 required. With stc[picolibc] the library is compiled against the tree's
+picolibc headers, so the application must link picolibc too
+(unofficial::picolibc provides the _ctype_b table — no need to define it
+yourself). picolibc's core build has malloc disabled: stc's containers need
+it, so also depend on picolibc[enable-malloc] or provide malloc yourself.
