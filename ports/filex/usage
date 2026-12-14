@@ -1,0 +1,18 @@
+filex provides the FileX FAT filesystem:
+
+    find_package(filex CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::azrtos::filex)
+
+FileX builds on ThreadX, so also link it unless the standalone feature
+is enabled:
+
+    target_link_libraries(app PRIVATE unofficial::azrtos::threadx)
+
+The generated fx_user.h (from the selected features) is on the target's
+include path; consumers must not define FX_* build options themselves.
+On bare-metal targets the generic port headers are used.
+
+Optional configuration (set in the triplet):
+
+    set(FILEX_CUSTOM_USER_FILE "/path/to/user/fx_user.h")
+    set(FILEX_CUSTOM_PORT "/path/to/user/custom_port")

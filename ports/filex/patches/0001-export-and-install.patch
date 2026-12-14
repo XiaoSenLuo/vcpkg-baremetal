@@ -1,0 +1,74 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 89c53a4..993d4df 100755
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -21,19 +21,30 @@ add_library("azrtos::${PROJECT_NAME}" ALIAS ${PROJECT_NAME})
+ 
+ # Define any required dependencies between this library and others
+ if(NOT FX_STANDALONE_ENABLE)
+-    target_link_libraries(${PROJECT_NAME} PUBLIC 
+-        "azrtos::threadx"
++    find_package(threadx CONFIG REQUIRED)
++    target_link_libraries(${PROJECT_NAME} PUBLIC
++        "unofficial::azrtos::threadx"
+     )
+ endif()
+ 
+ # A place for generated/copied include files (no need to change)
+ set(CUSTOM_INC_DIR ${CMAKE_CURRENT_BINARY_DIR}/custom_inc)
+ 
++set(PORT_INC_DIR ${CMAKE_CURRENT_LIST_DIR}/ports/${THREADX_ARCH}/${THREADX_TOOLCHAIN}/inc)
++
+ # Pick up the port specific stuff first
+ if(DEFINED FILEX_CUSTOM_PORT)
+     add_subdirectory(${FILEX_CUSTOM_PORT} filex_port)
++    set(PORT_INC_DIR ${FILEX_CUSTOM_PORT}/inc)
+ else()
+-    add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/ports/${THREADX_ARCH}/${THREADX_TOOLCHAIN})
++    if ("${THREADX_ARCH}" STREQUAL "linux" OR
++        "${THREADX_ARCH}" STREQUAL "win32" OR
++        "${THREADX_ARCH}" STREQUAL "win64")
++        add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/ports/${THREADX_ARCH}/${THREADX_TOOLCHAIN})
++    else()
++        target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_LIST_DIR}/ports/generic/inc)
++        set(PORT_INC_DIR ${CMAKE_CURRENT_LIST_DIR}/ports/generic/inc)
++    endif()
+ endif()
+ 
+ # Then the common files
+@@ -44,14 +55,14 @@ add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/common)
+ 
+ # Include the user's override file if required
+ if (NOT FX_USER_FILE)
+-message(STATUS "Using default fx_user.h file")
+-set(FX_USER_FILE ${CMAKE_CURRENT_LIST_DIR}/common/inc/fx_user_sample.h)
++    message(STATUS "Using default fx_user.h file")
++    set(FX_USER_FILE ${CMAKE_CURRENT_LIST_DIR}/common/inc/fx_user_sample.h)
+ else()
+     message(STATUS "Using custom fx_user.h file from ${FX_USER_FILE}")
+ endif()
+ configure_file(${FX_USER_FILE} ${CUSTOM_INC_DIR}/fx_user.h COPYONLY)
+-target_include_directories(${PROJECT_NAME} 
+-    PUBLIC 
++target_include_directories(${PROJECT_NAME}
++    PUBLIC
+     ${CUSTOM_INC_DIR}
+ )
+ 
+@@ -75,3 +86,16 @@ set(CPACK_SOURCE_IGNORE_FILES
+ set(CPACK_VERBATIM_VARIABLES YES)
+ include(CPack)
+ 
++# vcpkg overlay port: upstream ships no install rules. The exported names are
++# assembled by the port's filexConfig.cmake as unofficial::azrtos::*.
++install(TARGETS filex ARCHIVE DESTINATION lib)
++install(DIRECTORY "${CMAKE_CURRENT_LIST_DIR}/common/inc/"
++    DESTINATION include
++    FILES_MATCHING
++    PATTERN "*.h"
++    PATTERN "*_sample.h" EXCLUDE
++)
++install(DIRECTORY "${PORT_INC_DIR}/" DESTINATION include FILES_MATCHING PATTERN "*.h")
++install(FILES "${CUSTOM_INC_DIR}/fx_user.h" DESTINATION include)
++
++
