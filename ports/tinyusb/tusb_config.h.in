@@ -1,0 +1,83 @@
+// Generated tusb_config.h for the tinyusb vcpkg port: the TINYUSB_ENABLE_*
+// cache variables (mapped from the port features by vcpkg_check_features)
+// set the stack and class switches; CFG_TUSB_MCU and CFG_TUSB_OS ride the
+// unofficial::tinyusb target as compile definitions instead, matching
+// upstream's command-line convention. A custom configuration
+// (TINYUSB_CUSTOM_CONF_FILE in the triplet) is #included at the very end —
+// it overrides knobs with #undef + #define (see the hook below).
+
+#ifndef _TUSB_CONFIG_H_
+#define _TUSB_CONFIG_H_
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+//--------------------------------------------------------------------
+// device / host / typec stacks
+//--------------------------------------------------------------------
+
+#define CFG_TUD_ENABLED @TINYUSB_ENABLE_DEVICE@
+#define CFG_TUH_ENABLED @TINYUSB_ENABLE_HOST@
+#define CFG_TUC_ENABLED @TINYUSB_ENABLE_TYPEC@
+
+//--------------------------------------------------------------------
+// device classes
+//--------------------------------------------------------------------
+
+#define CFG_TUD_CDC @TINYUSB_ENABLE_CDC@
+#define CFG_TUD_MSC @TINYUSB_ENABLE_MSC@
+#define CFG_TUD_HID @TINYUSB_ENABLE_HID@
+#define CFG_TUD_AUDIO @TINYUSB_ENABLE_AUDIO@
+#define CFG_TUD_MIDI @TINYUSB_ENABLE_MIDI@
+#define CFG_TUD_VENDOR @TINYUSB_ENABLE_VENDOR@
+#define CFG_TUD_DFU @TINYUSB_ENABLE_DFU@
+#define CFG_TUD_DFU_RUNTIME @TINYUSB_ENABLE_DFU_RUNTIME@
+#define CFG_TUD_PRINTER @TINYUSB_ENABLE_PRINTER@
+#define CFG_TUD_USBTMC @TINYUSB_ENABLE_USBTMC@
+#define CFG_TUD_MTP @TINYUSB_ENABLE_MTP@
+#define CFG_TUD_BTH @TINYUSB_ENABLE_BTH@
+// tusb_option.h #errors without it when CFG_TUD_BTH is set
+#define CFG_TUD_BTH_ISO_ALT_COUNT 1
+#define CFG_TUD_VIDEO @TINYUSB_ENABLE_VIDEO@
+// video_device.c guards on it and no header provides a default
+#define CFG_TUD_VIDEO_STREAMING @TINYUSB_ENABLE_VIDEO@
+
+// buffer sizes the class headers #error on when the class is enabled; values
+// follow the upstream examples (a full-speed block size each). TUD_OPT_* is
+// not usable here: tusb_option.h defines it only after this file is included
+#define CFG_TUD_MSC_EP_BUFSIZE 512
+#define CFG_TUD_DFU_XFER_BUFSIZE 512
+
+#if @TINYUSB_ENABLE_AUDIO@
+// mandatory audio knobs, values ported from the upstream 4-channel-mic
+// example (input-only device, 48 kHz)
+#define CFG_TUD_AUDIO_FUNC_1_SAMPLE_RATE 48000
+#define CFG_TUD_AUDIO_ENABLE_EP_IN 1
+#define CFG_TUD_AUDIO_FUNC_1_N_BYTES_PER_SAMPLE_TX 2
+#define CFG_TUD_AUDIO_FUNC_1_N_CHANNELS_TX 4
+#define CFG_TUD_AUDIO_EP_SZ_IN (CFG_TUD_AUDIO_FUNC_1_SAMPLE_RATE / 1000 * CFG_TUD_AUDIO_FUNC_1_N_BYTES_PER_SAMPLE_TX * CFG_TUD_AUDIO_FUNC_1_N_CHANNELS_TX + 1)
+#define CFG_TUD_AUDIO_FUNC_1_EP_IN_SZ_MAX CFG_TUD_AUDIO_EP_SZ_IN
+#define CFG_TUD_AUDIO_FUNC_1_EP_IN_SW_BUF_SZ (4 * CFG_TUD_AUDIO_EP_SZ_IN)
+#endif
+
+//--------------------------------------------------------------------
+// host classes
+//--------------------------------------------------------------------
+
+#define CFG_TUH_CDC @TINYUSB_ENABLE_CDC@
+#define CFG_TUH_MSC @TINYUSB_ENABLE_MSC@
+#define CFG_TUH_HID @TINYUSB_ENABLE_HID@
+#define CFG_TUH_MIDI @TINYUSB_ENABLE_MIDI@
+#define CFG_TUH_VENDOR @TINYUSB_ENABLE_VENDOR@
+#define CFG_TUH_HUB @TINYUSB_ENABLE_HUB@
+
+// user override configuration (TINYUSB_CUSTOM_CONF_FILE): the included file
+// overrides knobs with #undef CFG_XXX followed by #define CFG_XXX <value>
+@TINYUSB_INCLUDE_CUSTOM_CONF_FILE@
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

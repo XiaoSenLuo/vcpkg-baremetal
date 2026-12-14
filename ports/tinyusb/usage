@@ -1,0 +1,14 @@
+tinyusb provides the USB stack as a static library:
+
+    { "name": "cmsis-st-f4", "features": [ "stm32f407xx" ] },
+    { "name": "tinyusb", "features": [ "stm32f4", "device", "cdc" ] },
+    find_package(tinyusb CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::tinyusb)
+
+Pick exactly one mcu feature. The generated tusb_config.h
+ships with the headers — do not define the CFG_TUD_*/CFG_TUH* macros yourself.
+
+Optional configuration (set in the triplet), appended to the generated
+tusb_config.h — override knobs with #undef + #define:
+
+    set(TINYUSB_CUSTOM_CONF_FILE "/path/to/user/overrides.h")

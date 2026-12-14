@@ -1,0 +1,126 @@
+{
+  "name": "tinyusb",
+  "version": "0.21.0",
+  "port-version": 0,
+  "description": "Open-source cross-platform USB stack for embedded systems (device/host/type-C), built against CMSIS device headers for bare-metal ARM",
+  "homepage": "https://github.com/hathach/tinyusb",
+  "license": "MIT",
+  "supports": "arm",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "default-features": [
+    "device",
+    "cdc",
+    "msc",
+    "hid"
+  ],
+  "features": {
+    "stm32f1": {
+      "description": "STM32F1 (F102/F103 use the FSDEV USB IP, F105/F107 use DWC2 — pick a USB-capable series on cmsis-st-f1; F100/F101 have no USB peripheral and fail tusb_mcu.h's #error). Exactly one mcu feature must be selected; mutually exclusive with the other stm32* features",
+      "dependencies": [
+        "cmsis-st-f1"
+      ]
+    },
+    "stm32f4": {
+      "description": "STM32F4 (DWC2 USB IP). Exactly one mcu feature must be selected; mutually exclusive with the other stm32* features",
+      "dependencies": [
+        "cmsis-st-f4"
+      ]
+    },
+    "stm32g0": {
+      "description": "STM32G0 (FSDEV USB IP; only the G0B1/G0C1 series carry the USB peripheral — pick one as the cmsis-st-g0 series feature). Exactly one mcu feature must be selected; mutually exclusive with the other stm32* features",
+      "dependencies": [
+        "cmsis-st-g0"
+      ]
+    },
+    "stm32g4": {
+      "description": "STM32G4 (FSDEV USB IP + UCPD Type-C; host is not supported by the upstream FSDEV driver). Exactly one mcu feature must be selected; mutually exclusive with the other stm32* features",
+      "dependencies": [
+        "cmsis-st-g4"
+      ]
+    },
+    "stm32h7": {
+      "description": "STM32H7 (DWC2 USB IP; cortex-m4 for the CM4 side of dual-core devices). Exactly one mcu feature must be selected; mutually exclusive with the other stm32* features",
+      "dependencies": [
+        "cmsis-st-h7"
+      ]
+    },
+    "freertos": {
+      "description": "Build against the FreeRTOS kernel (CFG_TUSB_OS=OPT_OS_FREERTOS). Mutually exclusive with threadx; without an rtos feature the bare-metal osal is used and the application provides tusb_time_millis_api()",
+      "dependencies": [
+        "freertos"
+      ]
+    },
+    "threadx": {
+      "description": "Build against ThreadX (CFG_TUSB_OS=OPT_OS_THREADX). Mutually exclusive with freertos; without an rtos feature the bare-metal osal is used and the application provides tusb_time_millis_api()",
+      "dependencies": [
+        {
+          "name": "threadx",
+          "default-features": false
+        }
+      ]
+    },
+    "device": {
+      "description": "Compile the device stack (CFG_TUD_ENABLED)"
+    },
+    "host": {
+      "description": "Compile the host stack (CFG_TUH_ENABLED); not supported on stm32g4"
+    },
+    "typec": {
+      "description": "Compile the Type-C stack (CFG_TUC_ENABLED); requires stm32g4 (UCPD) — its driver includes the G4 LL DMA header",
+      "dependencies": [
+        "st-hal-g4"
+      ]
+    },
+    "cdc": {
+      "description": "CDC class, device and host side (CFG_TUD_CDC / CFG_TUH_CDC)"
+    },
+    "msc": {
+      "description": "Mass storage class, device and host side (CFG_TUD_MSC / CFG_TUH_MSC)"
+    },
+    "hid": {
+      "description": "HID class, device and host side (CFG_TUD_HID / CFG_TUH_HID)"
+    },
+    "audio": {
+      "description": "Audio class, device side only in this release (CFG_TUD_AUDIO)"
+    },
+    "midi": {
+      "description": "MIDI class, device and host side (CFG_TUD_MIDI / CFG_TUH_MIDI)"
+    },
+    "vendor": {
+      "description": "Vendor class, device and host side (CFG_TUD_VENDOR / CFG_TUH_VENDOR)"
+    },
+    "dfu": {
+      "description": "DFU runtime-download class, device side (CFG_TUD_DFU)"
+    },
+    "dfu-runtime": {
+      "description": "DFU runtime class, device side (CFG_TUD_DFU_RUNTIME)"
+    },
+    "printer": {
+      "description": "Printer class, device side (CFG_TUD_PRINTER)"
+    },
+    "usbtmc": {
+      "description": "USB test & measurement class, device side (CFG_TUD_USBTMC)"
+    },
+    "mtp": {
+      "description": "Media transfer protocol class, device side (CFG_TUD_MTP)"
+    },
+    "bth": {
+      "description": "Bluetooth class, device side (CFG_TUD_BTH)"
+    },
+    "video": {
+      "description": "Video class, device side (CFG_TUD_VIDEO + CFG_TUD_VIDEO_STREAMING)"
+    },
+    "hub": {
+      "description": "USB hub support, host side (CFG_TUH_HUB)"
+    }
+  }
+}

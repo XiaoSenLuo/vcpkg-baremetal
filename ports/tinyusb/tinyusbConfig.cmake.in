@@ -1,0 +1,12 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+# the mcu dependency is fixed at port-build time; the rtos dependency line is
+# substituted wholesale (empty for the bare-metal osal build)
+@TINYUSB_DEVICE_FIND_DEP@
+@TINYUSB_RTOS_FIND_DEP@
+
+include("${CMAKE_CURRENT_LIST_DIR}/tinyusb-targets.cmake")
+
+check_required_components(tinyusb)
