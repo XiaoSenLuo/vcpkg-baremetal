@@ -1,7 +1,7 @@
 {
   "name": "threadx",
   "version": "6.5.2",
-  "port-version": 5,
+  "port-version": 6,
   "description": "Embedded real-time operating system (Azure RTOS / Eclipse ThreadX)",
   "homepage": "https://github.com/eclipse-threadx/ThreadX",
   "license": "MIT",
@@ -17,100 +17,71 @@
     }
   ],
   "default-features": [
-    "disable-error-checking",
-    "disable-notify-callbacks",
-    "disable-preemption-threshold",
-    "disable-redundant-clearing",
-    "no-filex-pointer",
-    "not-interruptable"
+    "filex-pointer",
+    "inline",
+    "not-interruptable",
+    "stack-filling"
   ],
   "features": {
-    "block-pool-enable-performance-info": {
+    "block-pool-performance-info": {
       "description": "TX_BLOCK_POOL_ENABLE_PERFORMANCE_INFO: collect block-pool performance information"
     },
-    "byte-pool-enable-performance-info": {
+    "byte-pool-performance-info": {
       "description": "TX_BYTE_POOL_ENABLE_PERFORMANCE_INFO: collect byte-pool performance information"
     },
-    "disable-error-checking": {
-      "description": "TX_DISABLE_ERROR_CHECKING: remove kernel API error checking (smaller, faster; no txe_ validation)"
-    },
-    "disable-inline": {
-      "description": "TX_DISABLE_INLINE: disable inlined kernel service macros (some ports define this by default)"
-    },
-    "disable-notify-callbacks": {
-      "description": "TX_DISABLE_NOTIFY_CALLBACKS: remove the object notify callbacks (smaller, faster)"
-    },
-    "disable-preemption-threshold": {
-      "description": "TX_DISABLE_PREEMPTION_THRESHOLD: disable preemption-threshold (smaller, faster)"
-    },
-    "disable-redundant-clearing": {
-      "description": "TX_DISABLE_REDUNDANT_CLEARING: skip redundant clearing of control-block fields on init"
-    },
-    "disable-stack-filling": {
-      "description": "TX_DISABLE_STACK_FILLING: do not fill thread stacks with the 0xEF pattern"
-    },
-    "enable-const-names": {
+    "const-names": {
       "description": "TX_ENABLE_CONST_NAMES: keep the constant names in the API (for debugger visibility)"
     },
-    "enable-event-logging": {
-      "description": "TX_ENABLE_EVENT_LOGGING: integrate event logging with trace"
+    "error-checking": {
+      "description": "Kernel API error checking via txe_ validation (upstream default); disabling applies TX_DISABLE_ERROR_CHECKING: smaller, faster, no parameter validation"
     },
-    "enable-event-trace": {
-      "description": "TX_ENABLE_EVENT_TRACE: build the ThreadX trace events"
-    },
-    "enable-execution-change-notify": {
-      "description": "TX_ENABLE_EXECUTION_CHANGE_NOTIFY: call the execution-change notify hooks on thread context changes"
-    },
-    "enable-fiq-nesting": {
-      "description": "TX_ENABLE_FIQ_NESTING: allow nested FIQ handling (ARM9/ARM11/Cortex-A ports)"
-    },
-    "enable-fiq-support": {
-      "description": "TX_ENABLE_FIQ_SUPPORT: manage FIQ context (ARM9/ARM11/Cortex-A ports)"
-    },
-    "enable-fpu-support": {
-      "description": "TX_ENABLE_FPU_SUPPORT: enable FPU context handling in the scheduler (ARMv8-M ports)"
-    },
-    "enable-irq-nesting": {
-      "description": "TX_ENABLE_IRQ_NESTING: allow IRQ nesting with no system-mode stack (ARM9/ARM11/Cortex-A ports)"
-    },
-    "enable-multi-error-checking": {
-      "description": "TX_ENABLE_MULTI_ERROR_CHECKING: check all parameters of multi-instance kernel services"
-    },
-    "enable-random-number-stack-filling": {
-      "description": "TX_ENABLE_RANDOM_NUMBER_STACK_FILLING: fill thread stacks with a random pattern"
-    },
-    "enable-stack-checking": {
-      "description": "TX_ENABLE_STACK_CHECKING: check thread stacks for overflow/corruption on suspend"
-    },
-    "enable-vfp-support": {
-      "description": "TX_ENABLE_VFP_SUPPORT: save/restore VFP context (Cortex-A ports)"
-    },
-    "enable-wfe": {
-      "description": "TX_ENABLE_WFE: use WFE in the SMP lock routines (ARMv8-A SMP ports)"
-    },
-    "enable-wfi": {
-      "description": "TX_ENABLE_WFI: wait-for-interrupt in the idle scheduler path (Cortex-A ports)"
-    },
-    "event-flags-enable-performance-info": {
+    "event-flags-performance-info": {
       "description": "TX_EVENT_FLAGS_ENABLE_PERFORMANCE_INFO: collect event-flags performance information"
     },
-    "execution-profile-enable": {
+    "event-logging": {
+      "description": "TX_ENABLE_EVENT_LOGGING: integrate event logging with trace"
+    },
+    "event-trace": {
+      "description": "TX_ENABLE_EVENT_TRACE: build the ThreadX trace events"
+    },
+    "execution-change-notify": {
+      "description": "TX_ENABLE_EXECUTION_CHANGE_NOTIFY: call the execution-change notify hooks on thread context changes"
+    },
+    "execution-profile": {
       "description": "TX_EXECUTION_PROFILE_ENABLE: build the execution profile kit support"
+    },
+    "filex-pointer": {
+      "description": "Keep tx_thread_filex_ptr in TX_THREAD for FileX local paths (upstream default); disabling applies TX_NO_FILEX_POINTER and requires FileX without local paths (filex[core])"
+    },
+    "fiq-nesting": {
+      "description": "TX_ENABLE_FIQ_NESTING: allow nested FIQ handling (ARM9/ARM11/Cortex-A ports)"
+    },
+    "fiq-support": {
+      "description": "TX_ENABLE_FIQ_SUPPORT: manage FIQ context (ARM9/ARM11/Cortex-A ports)"
+    },
+    "fpu-support": {
+      "description": "TX_ENABLE_FPU_SUPPORT: enable FPU context handling in the scheduler (ARMv8-M ports)"
+    },
+    "inline": {
+      "description": "Inlined kernel service macros (upstream default); disabling applies TX_DISABLE_INLINE: route the inlined services through function calls"
     },
     "inline-thread-resume-suspend": {
       "description": "TX_INLINE_THREAD_RESUME_SUSPEND: inline the thread resume/suspend kernel services"
     },
+    "irq-nesting": {
+      "description": "TX_ENABLE_IRQ_NESTING: allow IRQ nesting with no system-mode stack (ARM9/ARM11/Cortex-A ports)"
+    },
     "low-power": {
       "description": "TX_LOW_POWER: add low-power scheduler hooks in the port assembly"
     },
-    "misra-enable": {
+    "misra": {
       "description": "TX_MISRA_ENABLE: use the MISRA-compliant library helpers (tx_misra.c)"
     },
-    "mutex-enable-performance-info": {
-      "description": "TX_MUTEX_ENABLE_PERFORMANCE_INFO: collect mutex performance information"
+    "multi-error-checking": {
+      "description": "TX_ENABLE_MULTI_ERROR_CHECKING: check all parameters of multi-instance kernel services"
     },
-    "no-filex-pointer": {
-      "description": "TX_NO_FILEX_POINTER: do not maintain the unused FileX pointers in control blocks"
+    "mutex-performance-info": {
+      "description": "TX_MUTEX_ENABLE_PERFORMANCE_INFO: collect mutex performance information"
     },
     "no-timer": {
       "description": "TX_NO_TIMER: remove all timer processing (no application timers)"
@@ -118,17 +89,19 @@
     "not-interruptable": {
       "description": "TX_NOT_INTERRUPTABLE: do not make the kernel re-interruptable (faster, longer critical sections)"
     },
+    "notify-callbacks": {
+      "description": "Object notify callbacks (upstream default); disabling applies TX_DISABLE_NOTIFY_CALLBACKS: smaller, faster"
+    },
     "optimize-max-speed": {
-      "description": "ThreadX's recommended max-speed option set (tx_user_sample.h)",
+      "description": "ThreadX's recommended max-speed option set (tx_user_sample.h); in classic mode append core (threadx[core,optimize-max-speed]) to also drop the port's default features",
       "dependencies": [
         {
           "name": "threadx",
           "default-features": false,
           "features": [
-            "disable-notify-callbacks",
-            "disable-preemption-threshold",
-            "disable-redundant-clearing",
-            "disable-stack-filling",
+            "error-checking",
+            "filex-pointer",
+            "inline",
             "inline-thread-resume-suspend",
             "not-interruptable",
             "reactivate-inline",
@@ -138,17 +111,16 @@
       ]
     },
     "optimize-min-size": {
-      "description": "ThreadX's recommended min-size option set (tx_user_sample.h)",
+      "description": "ThreadX's recommended min-size option set (tx_user_sample.h); in classic mode append core (threadx[core,optimize-min-size]) to also drop the port's default features",
       "dependencies": [
         {
           "name": "threadx",
           "default-features": false,
           "features": [
-            "disable-notify-callbacks",
-            "disable-preemption-threshold",
-            "disable-redundant-clearing",
-            "no-filex-pointer",
+            "error-checking",
+            "inline",
             "not-interruptable",
+            "stack-filling",
             "timer-process-in-isr"
           ]
         }
@@ -157,11 +129,20 @@
     "port-use-basepri": {
       "description": "TX_PORT_USE_BASEPRI: use BASEPRI instead of PRIMASK for interrupt locking (Cortex-M ports)"
     },
-    "queue-enable-performance-info": {
+    "preemption-threshold": {
+      "description": "Preemption-threshold scheduling (upstream default); disabling applies TX_DISABLE_PREEMPTION_THRESHOLD: smaller, faster"
+    },
+    "queue-performance-info": {
       "description": "TX_QUEUE_ENABLE_PERFORMANCE_INFO: collect queue performance information"
+    },
+    "random-number-stack-filling": {
+      "description": "TX_ENABLE_RANDOM_NUMBER_STACK_FILLING: fill thread stacks with a random pattern"
     },
     "reactivate-inline": {
       "description": "TX_REACTIVATE_INLINE: reactivate timers inline instead of through the system thread"
+    },
+    "redundant-clearing": {
+      "description": "Clearing of redundant control-block fields on creation (upstream default); disabling applies TX_DISABLE_REDUNDANT_CLEARING: smaller, faster"
     },
     "safety-critical": {
       "description": "TX_SAFETY_CRITICAL: safety-critical build (no tx_kernel... relaxations, fails on internal errors)"
@@ -169,7 +150,7 @@
     "safety-critical-exception": {
       "description": "TX_SAFETY_CRITICAL_EXCEPTION: call the safety-critical exception handler on internal errors"
     },
-    "semaphore-enable-performance-info": {
+    "semaphore-performance-info": {
       "description": "TX_SEMAPHORE_ENABLE_PERFORMANCE_INFO: collect semaphore performance information"
     },
     "single-mode-non-secure": {
@@ -181,17 +162,32 @@
     "smp": {
       "description": "Build ThreadX SMP (ports_smp + common_smp, TX_MPCORE); exports only unofficial::azrtos::threadx. Requires an SMP port for ARM_NONE_EABI_CPU (Cortex-A class); there is no Cortex-M SMP port"
     },
-    "thread-enable-performance-info": {
+    "stack-checking": {
+      "description": "TX_ENABLE_STACK_CHECKING: check thread stacks for overflow/corruption on suspend"
+    },
+    "stack-filling": {
+      "description": "Fill thread stacks with the 0xEF pattern for stack-usage analysis (upstream default); disabling applies TX_DISABLE_STACK_FILLING"
+    },
+    "thread-performance-info": {
       "description": "TX_THREAD_ENABLE_PERFORMANCE_INFO: collect thread performance information"
     },
     "tick-100-per-second": {
       "description": "TX_TIMER_TICKS_PER_SECOND=100 (upstream's default rate); the port default is 1000"
     },
-    "timer-enable-performance-info": {
+    "timer-performance-info": {
       "description": "TX_TIMER_ENABLE_PERFORMANCE_INFO: collect timer performance information"
     },
     "timer-process-in-isr": {
       "description": "TX_TIMER_PROCESS_IN_ISR: process timer expiration in the ISR instead of the internal system thread"
+    },
+    "vfp-support": {
+      "description": "TX_ENABLE_VFP_SUPPORT: save/restore VFP context (Cortex-A ports)"
+    },
+    "wfe": {
+      "description": "TX_ENABLE_WFE: use WFE in the SMP lock routines (ARMv8-A SMP ports)"
+    },
+    "wfi": {
+      "description": "TX_ENABLE_WFI: wait-for-interrupt in the idle scheduler path (Cortex-A ports)"
     }
   }
 }
