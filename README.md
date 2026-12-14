@@ -1,181 +1,109 @@
 # vcpkg-overlay
 
-本仓库用于扩展 [vcpkg](https://github.com/microsoft/vcpkg)：提供用户自定义的
-ports、toolchains 与 triplets，并附带三个功能完全一致的部署脚本
-（bash / batch / PowerShell），可将这些内容一键部署进任意 vcpkg 安装根目录，
-并能通过 `--restore` 完整还原。
+[English](README_EN.md) | 中文
 
-## 目录结构
+面向**裸机 / 交叉 ARM 开发**的 [vcpkg](https://github.com/microsoft/vcpkg) overlay:35 个 ports(CMSIS 设备层、ST HAL、RTOS、USB 协议栈、C 库、测试框架等)、arm-none-eabi 工具链与 triplets、每端口 QEMU 端到端测试。以 `--overlay-ports` / `--overlay-triplets` 直接消费,无需修改 vcpkg 本体。
 
-```
-ports/                          自定义端口（overlay ports）
-├── bootgen                     AMD/Xilinx Bootgen（SoC 启动镜像生成工具，host 工具）
-├── cmsis-6                     Arm CMSIS-Core 6（Cortex-M/A/R 核心头文件 + GIC 中断
-│                               控制器静态库，CPU 架构自动推断）
-├── cmsis-st-f4                 ST STM32F4 CMSIS 设备层（设备头 + system/startup 模板源码，
-│                               with-system/with-startup 可选编译为静态库）
-├── st-hal-f4                   ST STM32F4 HAL 驱动库（按 cmsis-st-f4 系列特性逐系列
-│                               编译静态库，stm32f4xx_hal_conf.h 由应用层提供）
-├── cmsis-st-g0                 ST STM32G0 CMSIS 设备层（设备头 + system/startup 模板源码，
-│                               with-system/with-startup 可选编译为静态库）
-├── st-hal-g0                   ST STM32G0 HAL 驱动库（按 cmsis-st-g0 系列特性逐系列
-│                               编译静态库，stm32g0xx_hal_conf.h 由应用层提供）
-├── ck                          C99 并发原语 / 无锁数据结构
-├── corrosion                   Rust 与 CMake 的集成模块
-├── cppcommon                   C++ 通用工具库
-├── cppserver                   基于 Asio/OpenSSL 的异步 C++ 网络库
-├── poco                        POCO C++ 基础库（补丁端口）
-├── picolibc                    picolibc 裸机 C 库（arm-none-eabi，multilib，
-│                               附带 CMake 导出 target）
-├── slint                       Slint C++ GUI 运行时
-├── vcpkg-cargo                 cargo 构建辅助端口（vcpkg_cargo_* 函数）
-├── vcpkg-tool-rust             Rust 工具链端口（rustc/cargo/std -> tools/rust）
-├── zenoh-c                     Zenoh C API
-└── zenoh-cpp                   Zenoh C++ API（header-only）
-toolchains/
-├── amd-linux.cmake             AMD 目标 Linux 交叉编译工具链（arm/x86/x64/arm64/riscv64，
-│                               支持 Yocto OECORE_NATIVE_SYSROOT）
-└── arm-none-eabi-gcc.cmake     arm-none-eabi 裸机交叉工具链（CPU 经 ARM_NONE_EABI_CPU/
-                                FPU/FLOAT_ABI 选择，附带 Meson 交叉片段）
-triplets/community/
-├── arm-amd-linux.cmake         ARM Linux triplet（静态库）
-├── arm-amd-linux-dynamic.cmake ARM Linux triplet（动态库）
-└── arm-neon-baremetal.cmake    arm-none-eabi 裸机 triplet（链式加载
-                                arm-none-eabi-gcc.cmake）
-scripts/
-├── generateRustSha.py          生成 Rust 官方分发档 SHA512 的维护工具
-└── gersemi-extension.py        gersemi 扩展：vcpkg_check_features 的
-                                FEATURES 按 feature/switch 一对一行
-tmp/                            测试（见下文"测试"）
-deploy-overlay.sh               部署脚本（Linux / macOS，bash）
-deploy-overlay.bat              部署脚本（Windows，cmd）
-deploy-overlay.ps1              部署脚本（Windows，PowerShell）
-formatter.ps1                   格式化脚本（gersemi 格式化 CMake，jq 格式化 vcpkg
-│                               manifest JSON，排除 tmp/、test/）
-```
+## Ports
 
-## 部署与还原
+### 裸机运行时与中间件
 
-三个脚本实现同一功能，任选其一即可。
+| Port | 版本 | 说明 |
+| --- | --- | --- |
+| [picolibc](ports/picolibc) | 1.8.12 | 嵌入式 C 库(multilib,specs 文件 + `unofficial::picolibc` 目标) |
+| [freertos](ports/freertos) | 11.3.3 | FreeRTOS 内核(端口按 CPU/FPU/ABI 查表推导,heap-1..5 可选) |
+| [threadx](ports/threadx) | 6.5.2 | Eclipse ThreadX(`TX_*` 构建选项逐个映射为 feature) |
+| [tinyusb](ports/tinyusb) | 0.21.0 | USB 设备/主机/Type-C 协议栈(stm32f1/f4/g0/g4/h7,RTOS 可选) |
+| [lwip](ports/lwip) | 2.2.1 | 轻量级 TCP/IP 协议栈 |
+| [littlefs](ports/littlefs) | 2.11.3 | 掉电安全的微控制器文件系统 |
+| [stc](ports/stc) | 5.0 | 类型安全的 C11 容器/字符串/正则库(上游 meson 构建) |
 
-### 用法
+### CMSIS 与 ST HAL(五系列对称)
 
-```sh
-# Linux / macOS
-./deploy-overlay.sh --vcpkg-root <path> [--restore]
-```
+| Port | 版本 | 说明 |
+| --- | --- | --- |
+| [cmsis-6](ports/cmsis-6) | 6.4.0 | CMSIS-Core 6 核心头文件 + GIC 中断控制器库 |
+| [cmsis-st-f1](ports/cmsis-st-f1) / [f4](ports/cmsis-st-f4) / [g0](ports/cmsis-st-g0) / [g4](ports/cmsis-st-g4) / [h7](ports/cmsis-st-h7) | 4.3.5 / 2.6.12 / 1.4.5 / 1.2.6 / 1.10.8 | ST 设备头 + system/startup 模板(series feature 选择型号宏) |
+| [st-hal-f1](ports/st-hal-f1) / [f4](ports/st-hal-f4) / [g0](ports/st-hal-g0) / [g4](ports/st-hal-g4) / [h7](ports/st-hal-h7) | 1.1.10 / 1.8.6 / 1.4.7 / 1.2.7 / 1.11.7 | HAL + LL 双静态库(`unofficial::st::hal::*` / `unofficial::st::ll::*`,conf 与宏经 triplet 闭环) |
 
-```bat
-:: Windows (cmd)
-deploy-overlay.bat --vcpkg-root <path> [--restore]
-```
+### 测试与构建工具
+
+| Port | 版本 | 说明 |
+| --- | --- | --- |
+| [unity](ports/unity) / [cmock](ports/cmock) / [cexception](ports/cexception) | 2.7.0 / 2.7.0 / 1.3.4 | ThrowTheSwitch 测试三件套 |
+| [ceedling](ports/ceedling) + [vcpkg-tool-ceedling](ports/vcpkg-tool-ceedling) | 1.2.3 | C 测试构建系统(依赖 [vcpkg-tool-ruby](ports/vcpkg-tool-ruby) 3.4.13) |
+| [vcpkg-tool-rust](ports/vcpkg-tool-rust) / [vcpkg-cargo](ports/vcpkg-cargo) | 1.98.1 / 2026-11-03 | Rust 工具链与 cargo 构建辅助 |
+| [bootgen](ports/bootgen) | 2025.2 | AMD/Xilinx 启动镜像生成工具(host) |
+
+### 通用库
+
+| Port | 版本 | 说明 |
+| --- | --- | --- |
+| [ck](ports/ck) | 0.7.2 | C99 并发原语 / 无锁数据结构 |
+| [poco](ports/poco) / [cppcommon](ports/cppcommon) / [cppserver](ports/cppserver) | 1.15.3 / 1.0.6.0 | POCO 基础库及配套 |
+| [slint](ports/slint) | 1.18.1 | 声明式 GUI 运行时(C++) |
+| [zenoh-c](ports/zenoh-c) / [zenoh-cpp](ports/zenoh-cpp) | 1.10.2 | Eclipse Zenoh C / C++ API |
+| [corrosion](ports/corrosion) | 0.6.1 | Rust 与 CMake 集成 |
+
+## Triplets 与工具链
+
+| Triplet | 用途 |
+| --- | --- |
+| `arm-none-baremetal` | arm-none-eabi 裸机;核配置经环境变量注入(见下) |
+| `arm-none-baremetal-m0p` / `-m4` / `-m4f` | 自带核配置与 picolibc multilib 收窄的固定核变体 |
+| `arm-amd-linux` / `arm-amd-linux-dynamic` | AMD 目标 Linux 交叉(`toolchains/amd-linux.cmake`,支持 Yocto sysroot) |
+
+核配置链:环境变量 → `toolchains/arm-none-eabi-config.cmake`(cache 变量,参与 ABI hash)→ 链式工具链 `toolchains/arm-none-eabi-gcc.cmake`(统一 `-mcpu/-mfpu/-mfloat-abi`,含 Meson 交叉片段)。`ARM_NONE_TRIPLETS_OPTION_FILE` 可注入按端口定制的 tracked 变量(如 `ST_HAL_CUSTOM_CONF_FILE`、`TINYUSB_CUSTOM_CONF_FILE`、`FREERTOS_CUSTOM_CONF_FILE`)。
+
+## 快速开始
+
+前置:vcpkg 与 `arm-none-eabi-gcc` 在 PATH。
 
 ```powershell
-# Windows (PowerShell)
-powershell -ExecutionPolicy Bypass -File deploy-overlay.ps1 --vcpkg-root <path> [--restore]
+# 经典模式:环境变量选定核,overlay 直接消费
+$env:VCPKG_ROOT = "E:\vcpkg"
+$env:ARM_NONE_EABI_CPU = "cortex-m4"; $env:ARM_NONE_EABI_FPU = "fpv4-sp-d16"; $env:ARM_NONE_EABI_FLOAT_ABI = "hard"
+$env:ARM_NONE_TRIPLETS_OPTION_FILE = "<repo>/toolchains/empty.cmake"
+vcpkg install "tinyusb[stm32f4]" --triplet arm-none-baremetal `
+    --overlay-ports <repo>/ports --overlay-triplets <repo>/triplets/community
 ```
 
-### 参数
+manifest 模式:工程内放 `vcpkg-configuration.json` 指向本仓库,依赖照常声明:
 
-| 参数 | 说明 |
-| --- | --- |
-| `--vcpkg-root <path>` | vcpkg 安装根目录（必填）。未指定时报错退出并提示先安装 vcpkg；目录必须包含 `scripts/toolchains`，否则视为无效的 vcpkg 根 |
-| `--restore` | 还原模式：删除部署时拷贝的全部文件，将 `*.origin` 重命名回原文件名，并清理因此变空的目录 |
-| `-h` / `--help` | 显示帮助 |
-
-### 部署内容
-
-| 仓库目录 | 部署到 |
-| --- | --- |
-| `ports/` | `<vcpkg-root>/overlay/ports` |
-| `toolchains/` | `<vcpkg-root>/scripts/toolchains` |
-| `triplets/` | `<vcpkg-root>/triplets` |
-
-目录递归合并，不会删除目标中已有的其他内容（例如 `triplets/community/`
-下原有的社区 triplet 保持不动）。
-
-### 重名冲突处理
-
-- 拷贝时遇到重名文件，先将原文件重命名为 `<file-name>.origin`，再写入新文件；
-- `--restore` 时删除拷贝的文件，并将 `<file-name>.origin` 恢复为 `<file-name>`；
-- 安全护栏：若检测到上次部署留下的 `*.origin` 尚未恢复（说明未执行
-  `--restore` 就再次部署，会把第二次部署的副本误认为原件），脚本拒绝部署并
-  提示先执行 `--restore`。
-
-### 退出码
-
-| 退出码 | 含义 |
-| --- | --- |
-| `0` | 成功 |
-| `1` | 未指定 `--vcpkg-root`、无效 vcpkg 根、检测到未恢复的上次部署、拷贝/删除失败 |
-| `2` | 参数错误（未知选项、`--vcpkg-root` 缺少取值） |
-
-## 部署后使用 vcpkg
-
-```sh
-# 使用 overlay 端口安装（经典模式）
-vcpkg install zenoh-cpp --overlay-ports=<vcpkg-root>/overlay/ports
-
-# 使用自定义 triplet（部署后位于 <vcpkg-root>/triplets/community，vcpkg 自动可见）
-# triplet 需要通过 VCPKG_ROOT 环境变量定位工具链，并自动 chainload
-# <VCPKG_ROOT>/scripts/toolchains/amd-linux.cmake
-export VCPKG_ROOT=/path/to/vcpkg
-vcpkg install ck:arm-amd-linux --overlay-ports=$VCPKG_ROOT/overlay/ports
+```json
+{
+  "overlay-ports": ["<repo>/ports"],
+  "overlay-triplets": ["<repo>/triplets/community"]
+}
 ```
 
-manifest 模式下可在 `vcpkg-configuration.json` 中配置 `"overlay-ports"` 指向
-`<vcpkg-root>/overlay/ports`，效果相同。
+消费导出目标(示例):`unofficial::tinyusb`、`unofficial::picolibc`、`unofficial::st::hal::f4`、`unofficial::freertos::kernel`、`unofficial::azrtos::threadx`。
 
 ## 测试
 
-```sh
-# 部署脚本交叉验证矩阵：{sh, bat, ps1} 部署 × {sh, bat, ps1} 恢复，共 9 组合，
-# 每组校验部署内容、.origin 原件内容以及恢复后与初始状态逐字节一致
-./tmp/cross-test.sh <vcpkg-root>
+每个端口在 `tmp/<port>/` 下有单一脚本端到端测试(manifest 安装 → 构建 → QEMU 运行或 ELF 符号分析),例如:
 
-# zenoh-cpp 端到端测试（安装 -> 编译 -> 运行发布/订阅回路）
-./tmp/run-test.sh                       # Linux / macOS
-powershell -ExecutionPolicy Bypass -File tmp/run-test.ps1   # Windows
-
-# bootgen 端到端测试（manifest 安装 -> 运行 bootgen -> 与参考 bootgen 生成的镜像逐字节比对）
-powershell -ExecutionPolicy Bypass -File tmp/bootgen/sample/run-test.ps1   # Windows
-VCPKG_ROOT=<vcpkg-root> ./tmp/bootgen/sample/run-test.sh                   # Linux（需先在 Windows 上运行上面的脚本生成参考镜像）
-
-# picolibc 端到端测试（manifest 安装 -> pico-hello 链接 picolibc -> QEMU 运行
-# cortex-m4 / cortex-m4f，要求 PATH 上有 arm-none-eabi-gcc 和 qemu-system-arm）
-powershell -ExecutionPolicy Bypass -File tmp/picolibc/sample/run-test.ps1   # Windows
-
-# cmsis-6 端到端测试（manifest 安装 -> pico-hello 使用 CMSIS-Core A-profile 头 +
-# GIC irq_ctrl 静态库 -> QEMU vexpress-a9 运行）
-powershell -ExecutionPolicy Bypass -File tmp/cmsis/sample/run-test.ps1      # Windows
-
-# cmsis-st-f4 端到端测试（manifest 特性 stm32f407xx -> 设备头 + system/startup
-# 源码模板 -> QEMU mps2-an386 运行）
-powershell -ExecutionPolicy Bypass -File tmp/st-cmsis-f4/sample/run-test.ps1   # Windows
-
-# st-hal-f4 端到端测试（cmsis-st-f4 系列特性 -> HAL 静态库 -> QEMU mps2-an386 运行）
-powershell -ExecutionPolicy Bypass -File tmp/st-hal-f4/sample/run-test.ps1     # Windows
-
-# cmsis-st-g0 端到端测试（stm32g071xx 特性 -> 设备头 + startup/system 静态库 ->
-# QEMU microbit（cortex-m0 充当 M0+）运行）
-powershell -ExecutionPolicy Bypass -File tmp/st-cmsis-g0/sample/run-test.ps1   # Windows
-
-# st-hal-g0 端到端测试（cmsis-st-g0 系列特性 -> HAL 静态库 -> QEMU microbit 运行）
-powershell -ExecutionPolicy Bypass -File tmp/st-hal-g0/sample/run-test.ps1     # Windows
+```powershell
+pwsh -File tmp/tinyusb/build_test.ps1        # 10 组 feature 矩阵 + 符号断言
+pwsh -File tmp/tinyusb/run_test.ps1          # QEMU mps2-an386 引导 + map 校验
+pwsh -File tmp/picolibc/sample/run-test.ps1  # picolibc 链接 + QEMU 运行
 ```
 
-其余测试工程（`tmp/zenoh-demo`、`tmp/slint-demo`、`tmp/cargo-smoke`）
-由上述脚本或各自目录内的说明驱动。
+## 部署到 vcpkg 根(可选)
 
-## SHA512 维护工具
-
-`vcpkg-tool-rust` 端口引用的 Rust 官方分发档哈希表由
-`scripts/generateRustSha.py` 维护：
+不使用 overlay 参数时,可用三个等价脚本把 `ports/ toolchains/ triplets/` 合并部署进 vcpkg 根(`--restore` 完整还原,冲突文件先备份为 `*.origin`):
 
 ```sh
-python scripts/generateRustSha.py --version 1.98.1 --std        # rust-std 分发档
-python scripts/generateRustSha.py --version 1.98.1 --toolchain  # 各宿主工具链分发档
+./deploy-overlay.sh  --vcpkg-root <path> [--restore]   # Linux / macOS
+deploy-overlay.bat   --vcpkg-root <path> [--restore]   # Windows cmd
+pwsh deploy-overlay.ps1 --vcpkg-root <path> [--restore]
 ```
+
+## 开发
+
+- 端口规范与仓库约定见 [AGENTS.md](AGENTS.md)( unofficial:: 命名、patch 纪律、usage/Config 模式等)。
+- 提交前格式化:`pwsh formatter.ps1 -VcpkgRoot <vcpkg-root> [dirs...]`(gersemi + jq)。
+- Meson 端口在 Windows 主机交叉裸机目标时的 prefix 处理约定见 [AGENTS.md](AGENTS.md) 与各 portfile 注释。
 
 ## 许可证
 
