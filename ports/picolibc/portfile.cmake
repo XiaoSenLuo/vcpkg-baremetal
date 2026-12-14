@@ -19,32 +19,19 @@ vcpkg_from_github(
     HEAD_REF main
 )
 
-# Meson 1.12 interprets paths such as the install prefix with the rules of the
-# target system, and a bare-metal target makes Windows drive-letter paths
-# invalid there. Meson 1.9.1 (and 1.9.0, 1.8.x) resolves them on the host as
-# before, so the port pins its own copy instead of the vcpkg-tool-meson one.
-vcpkg_download_distfile(
-    MESON_ARCHIVE
-    URLS "https://github.com/mesonbuild/meson/releases/download/1.9.1/meson-1.9.1.tar.gz"
-    SHA512
-        e5a167ff035f1494d6b1df7d3bf6feb37aa6421222fd27bfbebb36de4c7c3083e327679b82b7d9d3d4a2cc4dc2a3babb7cbf03358e4a2784d47eb34502014a1c
-    FILENAME meson-1.9.1.tar.gz
-)
-set(MESON_SOURCE_DIR "${CURRENT_BUILDTREES_DIR}/meson-1.9.1")
-file(REMOVE_RECURSE "${MESON_SOURCE_DIR}")
-file(MAKE_DIRECTORY "${MESON_SOURCE_DIR}")
-vcpkg_execute_in_download_mode(
-    COMMAND
-    "${CMAKE_COMMAND}"
-    -E
-    tar
-    xzf
-    "${MESON_ARCHIVE}"
-    WORKING_DIRECTORY
-    "${MESON_SOURCE_DIR}"
-)
-vcpkg_find_acquire_program(PYTHON3)
-set(MESON "${PYTHON3}" -I "${MESON_SOURCE_DIR}/meson-1.9.1/meson.py")
+# Meson >=1.11 parses prefix with the target system's path rules and rejects
+# Windows drive-letter prefixes when cross-building for the bare-metal
+# 'generic' host (upstream #7577 by design; #15716 closed not-planned, #15974
+# resolved via DESTDIR). The in-thread workaround (#15716) is the Windows
+# extended-path form '//?/E:/...', which is also absolute under POSIX rules.
+# The wrapper's own --prefix lands earlier in the command line and meson
+# honors the last duplicate, so the override rides the wrapper's
+# VCPKG_MESON_CONFIGURE_OPTIONS hooks and the tool port's meson works
+# unpinned. picolibc.specs bakes the prefix only into its default path
+# branch, which consumers never hit: picolibcConfig.cmake always passes
+# --picolibc-prefix computed from the installed tree.
+set(VCPKG_MESON_CONFIGURE_OPTIONS "--prefix" "//?/${CURRENT_PACKAGES_DIR}")
+set(VCPKG_MESON_CONFIGURE_OPTIONS_DEBUG "--prefix" "//?/${CURRENT_PACKAGES_DIR}/debug")
 
 # Every feature of this port is a boolean meson option of the same name.
 vcpkg_check_features(
