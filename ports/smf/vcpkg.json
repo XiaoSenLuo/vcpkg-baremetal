@@ -1,0 +1,37 @@
+{
+  "name": "smf",
+  "version": "4.4.2",
+  "description": "State Machine Framework from the Zephyr OS: flat and hierarchical state machines, extracted from lib/smf as a standalone library (zephyr kernel dependencies dropped)",
+  "homepage": "https://docs.zephyrproject.org/latest/services/smf/index.html",
+  "license": "Apache-2.0",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "ancestor": {
+      "description": "Ancestor state support (CONFIG_SMF_ANCESTOR_SUPPORT): hierarchical state machines with parent states"
+    },
+    "init-transition": {
+      "description": "Initial transitions to sub-states (CONFIG_SMF_INITIAL_TRANSITION); upstream Kconfig depends on SMF_ANCESTOR_SUPPORT",
+      "dependencies": [
+        {
+          "name": "smf",
+          "default-features": false,
+          "features": [
+            "ancestor"
+          ]
+        }
+      ]
+    },
+    "instrumentation": {
+      "description": "Instrumentation hooks (CONFIG_SMF_INSTRUMENTATION): transition/action/error observation via smf_set_hooks; also the only diagnostics path after the zephyr logging removal"
+    }
+  }
+}

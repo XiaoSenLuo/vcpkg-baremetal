@@ -1,0 +1,57 @@
+diff --git a/include/smf/smf.h b/include/smf/smf.h
+index 5943b3e..73227ec 100644
+--- a/include/smf/smf.h
++++ b/include/smf/smf.h
+@@ -13,7 +13,17 @@
+ #ifndef ZEPHYR_INCLUDE_SMF_H_
+ #define ZEPHYR_INCLUDE_SMF_H_
+ 
+-#include <zephyr/sys/util.h>
++/* Standalone build: minimal subset of zephyr's sys/util_macro.h and
++ * sys/util_internal.h — IF_ENABLED() is all SMF_CREATE_STATE() needs.
++ */
++#define IF_ENABLED(_flag, _code) COND_CODE_1(_flag, _code, ())
++#define COND_CODE_1(_flag, _if_1_code, _else_code) Z_COND_CODE_1(_flag, _if_1_code, _else_code)
++#define Z_COND_CODE_1(_flag, _if_1_code, _else_code) __COND_CODE(_XXXX##_flag, _if_1_code, _else_code)
++#define _XXXX1 _YYYY,
++#define __COND_CODE(one_or_two_args, _if_code, _else_code) \
++	__GET_ARG2_DEBRACKET(one_or_two_args _if_code, _else_code)
++#define __GET_ARG2_DEBRACKET(ignore_this, val, ...) __DEBRACKET val
++#define __DEBRACKET(...) __VA_ARGS__
+ 
+ /**
+  * @brief State Machine Framework API
+@@ -55,7 +65,7 @@
+ extern "C" {
+ #endif
+ 
+-#include <zephyr/kernel.h>
++#include <stdint.h>
+ 
+ /**
+  * @brief enum for the return value of a state_execution function
+diff --git a/smf.c b/smf.c
+index b16d4a4..de52154 100644
+--- a/smf.c
++++ b/smf.c
+@@ -4,10 +4,17 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
+-#include <zephyr/smf.h>
++#include <smf/smf.h>
+ 
+-#include <zephyr/logging/log.h>
+-LOG_MODULE_REGISTER(smf);
++#include <stdbool.h>
++#include <stddef.h>
++
++/* Standalone build: zephyr logging dropped — both LOG_ERR() sites also fire
++ * the instrumentation error hooks, so diagnostics stay available through
++ * smf[instrumentation].
++ */
++#define LOG_MODULE_REGISTER(...)
++#define LOG_ERR(...)
+ 
+ /**
+  * @brief Private structure (to this file) used to track state machine context.

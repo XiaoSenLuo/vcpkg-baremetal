@@ -1,0 +1,6 @@
+smf provides the zephyr State Machine Framework as a static library:
+
+    find_package(smf CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::smf)
+
+Headers: #include <smf/smf.h> (zephyr's <zephyr/smf.h> path is dropped).
