@@ -1,0 +1,14 @@
+st-hal-u5 provides the STM32U5 HAL and LL drivers as two static libraries
+(CMSIS device headers via its cmsis-st-u5 dependency):
+
+    { "name": "cmsis-st-u5", "features": [ "stm32u545xx" ] },
+    find_package(st-hal-u5 CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::st::hal::u5 unofficial::st::ll::u5)
+
+The series feature supplies the series macro (STM32U545xx) — no manual
+definition needed; select exactly ONE series feature (mixed selections can lack peripherals).
+
+Optional configuration (set in the triplet):
+
+    set(ST_HAL_LL_CUSTOM_DEFINITIONS "HSE_VALUE=25000000;LSE_VALUE=32768")
+    set(ST_HAL_CUSTOM_CONF_FILE "/path/to/user/custom/stm32u5xx_hal_conf.h")
