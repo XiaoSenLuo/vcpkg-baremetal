@@ -1,0 +1,42 @@
+{
+  "name": "cmsis-st-wl",
+  "version": "1.4.0",
+  "description": "ST STM32WL Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis_device_wl",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "startup": {
+      "description": "Compile the highest selected series' startup file into the single static library (unofficial::st::cmsis::wl); each core of the dual-core devices has its own startup file, selected through CMSIS_ST_CPU"
+    },
+    "stm32wl54xx": {
+      "description": "STM32WL54xx devices"
+    },
+    "stm32wl55xx": {
+      "description": "STM32WL55xx devices"
+    },
+    "stm32wl5mxx": {
+      "description": "STM32WL5Mxx devices"
+    },
+    "stm32wle4xx": {
+      "description": "STM32WLE4xx devices"
+    },
+    "stm32wle5xx": {
+      "description": "STM32WLE5xx devices"
+    },
+    "system": {
+      "description": "Compile system_stm32wlxx.c into the single static library (unofficial::st::cmsis::wl)"
+    }
+  }
+}
