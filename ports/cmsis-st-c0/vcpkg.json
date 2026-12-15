@@ -1,0 +1,45 @@
+{
+  "name": "cmsis-st-c0",
+  "version": "1.4.1",
+  "description": "ST STM32C0 Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis_device_c0",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "startup": {
+      "description": "Compile the highest selected series' startup file into the single static library (unofficial::st::cmsis::c0)"
+    },
+    "stm32c011xx": {
+      "description": "STM32C011xx devices"
+    },
+    "stm32c031xx": {
+      "description": "STM32C031xx devices"
+    },
+    "stm32c051xx": {
+      "description": "STM32C051xx devices"
+    },
+    "stm32c071xx": {
+      "description": "STM32C071xx devices"
+    },
+    "stm32c091xx": {
+      "description": "STM32C091xx devices"
+    },
+    "stm32c092xx": {
+      "description": "STM32C092xx devices"
+    },
+    "system": {
+      "description": "Compile system_stm32c0xx.c into the single static library (unofficial::st::cmsis::c0)"
+    }
+  }
+}
