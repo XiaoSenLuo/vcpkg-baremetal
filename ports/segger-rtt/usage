@@ -1,0 +1,8 @@
+segger-rtt provides technology for system monitoring in embedded applications as a static library:
+
+    find_package(segger-rtt CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::segger::rtt)
+
+Optional configuration (set in the triplet):
+
+    set(SEGGER_RTT_CUSTOM_CONF_FILE "/path/to/user/custom/SEGGER_RTT_Conf.h")
