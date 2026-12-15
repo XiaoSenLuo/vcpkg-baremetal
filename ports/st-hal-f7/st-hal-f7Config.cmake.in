@@ -1,0 +1,20 @@
+# st-hal-f7 consumer package: provides unofficial::st::hal::f7 and
+# unofficial::st::ll::f7 — the STM32F7 HAL and LL static libraries with one
+# import location per configuration. Device macros and the CMSIS device/core
+# headers flow in through the targets' unofficial::st::cmsis::f7 link
+# dependency; USE_HAL_DRIVER rides on the HAL target, USE_FULL_LL_DRIVER and
+# any triplet-provided oscillator values on the LL target.
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(cmsis-st-f7 CONFIG)
+
+include("${CMAKE_CURRENT_LIST_DIR}/st-hal-f7-targets.cmake")
+
+set(ST_HAL_F7_VERSION "@PROJECT_VERSION@")
+
+# per-board MSP/timebase template sources for consumer-side adaptation
+set(ST_HAL_F7_SRC_DIR "${PACKAGE_PREFIX_DIR}/src")
+
+check_required_components(st-hal-f7)
