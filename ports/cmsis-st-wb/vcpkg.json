@@ -1,0 +1,51 @@
+{
+  "name": "cmsis-st-wb",
+  "version": "1.12.4",
+  "description": "ST STM32WB Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis_device_wb",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "startup": {
+      "description": "Compile the highest selected series' startup file into the single static library (unofficial::st::cmsis::wb)"
+    },
+    "stm32wb10xx": {
+      "description": "STM32WB10xx devices"
+    },
+    "stm32wb15xx": {
+      "description": "STM32WB15xx devices"
+    },
+    "stm32wb1mxx": {
+      "description": "STM32WB1Mxx devices"
+    },
+    "stm32wb30xx": {
+      "description": "STM32WB30xx devices"
+    },
+    "stm32wb35xx": {
+      "description": "STM32WB35xx devices"
+    },
+    "stm32wb50xx": {
+      "description": "STM32WB50xx devices"
+    },
+    "stm32wb55xx": {
+      "description": "STM32WB55xx devices"
+    },
+    "stm32wb5mxx": {
+      "description": "STM32WB5Mxx devices"
+    },
+    "system": {
+      "description": "Compile system_stm32wbxx.c into the single static library (unofficial::st::cmsis::wb)"
+    }
+  }
+}

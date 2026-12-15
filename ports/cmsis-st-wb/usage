@@ -1,0 +1,14 @@
+cmsis-st-wb provides the STM32WB CMSIS device headers and an optional compiled
+system/startup library:
+
+    find_package(cmsis-st-wb CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE unofficial::st::cmsis::wb)
+
+Select the series with a matching port feature (stm32wb1mxx, ...); it is
+forwarded as the device macro (e.g. STM32WB1Mxx) on the target. The
+startup / system features compile system_stm32wbxx.c and one startup file
+into the static library the target then is — the highest selected series'
+startup, which also covers lower device identifiers (force the startup object
+into the link with -Wl,-u,Reset_Handler). Without them the target is
+header-only and the template sources are installed for consumer-side builds
+via CMSIS_STM32WB_SRC_DIR.
