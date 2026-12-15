@@ -1,0 +1,24 @@
+{
+  "name": "st-hal-wl",
+  "version": "1.7.0",
+  "description": "ST STM32WL Series HAL Drivers: peripheral abstraction layer sources and headers",
+  "homepage": "https://github.com/STMicroelectronics/stm32wlxx_hal_driver",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-st-wl",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "assert": {
+      "description": "Enable full assert"
+    }
+  }
+}
