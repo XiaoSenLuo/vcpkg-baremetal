@@ -1,0 +1,5 @@
+lwutil provides the lightweight utilities as a static library:
+
+    find_package(lwutil CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::lwutil)
+
