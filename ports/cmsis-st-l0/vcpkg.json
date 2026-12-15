@@ -1,0 +1,84 @@
+{
+  "name": "cmsis-st-l0",
+  "version": "1.9.4",
+  "description": "ST STM32L0 Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis_device_l0",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "startup": {
+      "description": "Compile the highest selected series' startup file into the single static library (unofficial::st::cmsis::l0)"
+    },
+    "stm32l010x4": {
+      "description": "STM32L010x4 devices"
+    },
+    "stm32l010x6": {
+      "description": "STM32L010x6 devices"
+    },
+    "stm32l010x8": {
+      "description": "STM32L010x8 devices"
+    },
+    "stm32l010xb": {
+      "description": "STM32L010xB devices"
+    },
+    "stm32l011xx": {
+      "description": "STM32L011xx devices"
+    },
+    "stm32l021xx": {
+      "description": "STM32L021xx devices"
+    },
+    "stm32l031xx": {
+      "description": "STM32L031xx devices"
+    },
+    "stm32l041xx": {
+      "description": "STM32L041xx devices"
+    },
+    "stm32l051xx": {
+      "description": "STM32L051xx devices"
+    },
+    "stm32l052xx": {
+      "description": "STM32L052xx devices"
+    },
+    "stm32l053xx": {
+      "description": "STM32L053xx devices"
+    },
+    "stm32l062xx": {
+      "description": "STM32L062xx devices"
+    },
+    "stm32l063xx": {
+      "description": "STM32L063xx devices"
+    },
+    "stm32l071xx": {
+      "description": "STM32L071xx devices"
+    },
+    "stm32l072xx": {
+      "description": "STM32L072xx devices"
+    },
+    "stm32l073xx": {
+      "description": "STM32L073xx devices"
+    },
+    "stm32l081xx": {
+      "description": "STM32L081xx devices"
+    },
+    "stm32l082xx": {
+      "description": "STM32L082xx devices"
+    },
+    "stm32l083xx": {
+      "description": "STM32L083xx devices"
+    },
+    "system": {
+      "description": "Compile system_stm32l0xx.c into the single static library (unofficial::st::cmsis::l0)"
+    }
+  }
+}
