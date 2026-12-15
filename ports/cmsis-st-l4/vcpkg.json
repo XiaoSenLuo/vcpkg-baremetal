@@ -1,0 +1,102 @@
+{
+  "name": "cmsis-st-l4",
+  "version": "1.7.5",
+  "description": "ST STM32L4 Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis_device_l4",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "startup": {
+      "description": "Compile the highest selected series' startup file into the single static library (unofficial::st::cmsis::l4)"
+    },
+    "stm32l412xx": {
+      "description": "STM32L412xx devices"
+    },
+    "stm32l422xx": {
+      "description": "STM32L422xx devices"
+    },
+    "stm32l431xx": {
+      "description": "STM32L431xx devices"
+    },
+    "stm32l432xx": {
+      "description": "STM32L432xx devices"
+    },
+    "stm32l433xx": {
+      "description": "STM32L433xx devices"
+    },
+    "stm32l442xx": {
+      "description": "STM32L442xx devices"
+    },
+    "stm32l443xx": {
+      "description": "STM32L443xx devices"
+    },
+    "stm32l451xx": {
+      "description": "STM32L451xx devices"
+    },
+    "stm32l452xx": {
+      "description": "STM32L452xx devices"
+    },
+    "stm32l462xx": {
+      "description": "STM32L462xx devices"
+    },
+    "stm32l471xx": {
+      "description": "STM32L471xx devices"
+    },
+    "stm32l475xx": {
+      "description": "STM32L475xx devices"
+    },
+    "stm32l476xx": {
+      "description": "STM32L476xx devices"
+    },
+    "stm32l485xx": {
+      "description": "STM32L485xx devices"
+    },
+    "stm32l486xx": {
+      "description": "STM32L486xx devices"
+    },
+    "stm32l496xx": {
+      "description": "STM32L496xx devices"
+    },
+    "stm32l4a6xx": {
+      "description": "STM32L4A6xx devices"
+    },
+    "stm32l4p5xx": {
+      "description": "STM32L4P5xx devices"
+    },
+    "stm32l4q5xx": {
+      "description": "STM32L4Q5xx devices"
+    },
+    "stm32l4r5xx": {
+      "description": "STM32L4R5xx devices"
+    },
+    "stm32l4r7xx": {
+      "description": "STM32L4R7xx devices"
+    },
+    "stm32l4r9xx": {
+      "description": "STM32L4R9xx devices"
+    },
+    "stm32l4s5xx": {
+      "description": "STM32L4S5xx devices"
+    },
+    "stm32l4s7xx": {
+      "description": "STM32L4S7xx devices"
+    },
+    "stm32l4s9xx": {
+      "description": "STM32L4S9xx devices"
+    },
+    "system": {
+      "description": "Compile system_stm32l4xx.c into the single static library (unofficial::st::cmsis::l4)"
+    }
+  }
+}

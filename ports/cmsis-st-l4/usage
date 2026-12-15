@@ -1,0 +1,14 @@
+cmsis-st-l4 provides the STM32L4 CMSIS device headers and an optional compiled
+system/startup library:
+
+    find_package(cmsis-st-l4 CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE unofficial::st::cmsis::l4)
+
+Select the series with a matching port feature (stm32l4s9xx, ...); it is
+forwarded as the device macro (e.g. STM32L4S9xx) on the target. The
+startup / system features compile system_stm32l4xx.c and one startup file
+into the static library the target then is — the highest selected series'
+startup, which also covers lower device identifiers (force the startup object
+into the link with -Wl,-u,Reset_Handler). Without them the target is
+header-only and the template sources are installed for consumer-side builds
+via CMSIS_STM32L4_SRC_DIR.
