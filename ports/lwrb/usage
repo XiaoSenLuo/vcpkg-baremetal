@@ -1,0 +1,5 @@
+lwrb provides the lightweight ring buffer as a static library:
+
+    find_package(lwrb CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::lwrb)
+

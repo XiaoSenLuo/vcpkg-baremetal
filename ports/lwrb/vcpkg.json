@@ -1,0 +1,28 @@
+{
+  "name": "lwrb",
+  "version": "3.4.0",
+  "description": "LwRB lightweight ring buffer, lock-free for exactly one write and one read context (linear read/write address helpers for DMA, peek, find, skip)",
+  "homepage": "https://github.com/MaJerle/lwrb",
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "default-features": [
+    "atomic"
+  ],
+  "features": {
+    "atomic": {
+      "description": "C11 atomic read/write pointer access with acquire/release ordering (upstream default). Disable with default-features:false to bake LWRB_DISABLE_ATOMIC into the library and consumers instead — plain accesses, no ordering or visibility guarantee left, the application owns cross-context safety"
+    },
+    "ex": {
+      "description": "Compile lwrb_ex.c into the library, adding lwrb_overwrite (overwrite oldest data on full) and lwrb_move (move between buffers). Upstream gates the source behind its LWRB_DEV development mode; the API declarations are always visible in lwrb.h"
+    }
+  }
+}
