@@ -1,0 +1,20 @@
+# st-hal-l1 consumer package: provides unofficial::st::hal::l1 and
+# unofficial::st::ll::l1 — the STM32L1 HAL and LL static libraries with one
+# import location per configuration. Device macros and the CMSIS device/core
+# headers flow in through the targets' unofficial::st::cmsis::l1 link
+# dependency; USE_HAL_DRIVER rides on the HAL target, USE_FULL_LL_DRIVER and
+# any triplet-provided oscillator values on the LL target.
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(cmsis-st-l1 CONFIG)
+
+include("${CMAKE_CURRENT_LIST_DIR}/st-hal-l1-targets.cmake")
+
+set(ST_HAL_L1_VERSION "@PROJECT_VERSION@")
+
+# per-board MSP/timebase template sources for consumer-side adaptation
+set(ST_HAL_L1_SRC_DIR "${PACKAGE_PREFIX_DIR}/src")
+
+check_required_components(st-hal-l1)

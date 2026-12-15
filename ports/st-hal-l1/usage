@@ -1,0 +1,14 @@
+st-hal-l1 provides the STM32L1 HAL and LL drivers as two static libraries
+(CMSIS device headers via its cmsis-st-l1 dependency):
+
+    { "name": "cmsis-st-l1", "features": [ "stm32l162xe" ] },
+    find_package(st-hal-l1 CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::st::hal::l1 unofficial::st::ll::l1)
+
+The series feature supplies the series macro (STM32L162xE) — no manual
+definition needed; select exactly ONE series feature (mixed selections can lack peripherals).
+
+Optional configuration (set in the triplet):
+
+    set(ST_HAL_LL_CUSTOM_DEFINITIONS "HSE_VALUE=25000000;LSE_VALUE=32768")
+    set(ST_HAL_CUSTOM_CONF_FILE "/path/to/user/custom/stm32l1xx_hal_conf.h")
