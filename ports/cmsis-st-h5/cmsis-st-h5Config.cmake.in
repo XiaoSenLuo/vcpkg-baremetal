@@ -1,0 +1,20 @@
+# cmsis-st-h5 consumer package: provides unofficial::st::cmsis::h5 — a
+# header-only interface target, or with the startup / system features the
+# compiled static library (system/startup objects of the selected series)
+# with one import location per configuration. The target, its series compile
+# definitions and its cmsis-6 dependency all come from the generated
+# cmsis-st-h5-targets.cmake.
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(cmsis-6 CONFIG)
+
+include("${CMAKE_CURRENT_LIST_DIR}/cmsis-st-h5-targets.cmake")
+
+set(CMSIS_ST_H5_VERSION "@PROJECT_VERSION@")
+
+# system/startup template sources for consumer-side builds
+set(CMSIS_STM32H5_SRC_DIR "${PACKAGE_PREFIX_DIR}/src")
+
+check_required_components(cmsis-st-h5)

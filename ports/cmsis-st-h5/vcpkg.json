@@ -1,0 +1,63 @@
+{
+  "name": "cmsis-st-h5",
+  "version": "1.7.0",
+  "description": "ST STM32H5 Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis_device_h5",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "startup": {
+      "description": "Compile the highest selected series' startup file into the single static library (unofficial::st::cmsis::h5)"
+    },
+    "stm32h503xx": {
+      "description": "STM32H503xx devices"
+    },
+    "stm32h523xx": {
+      "description": "STM32H523xx devices"
+    },
+    "stm32h533xx": {
+      "description": "STM32H533xx devices"
+    },
+    "stm32h543xx": {
+      "description": "STM32H543xx devices"
+    },
+    "stm32h553xx": {
+      "description": "STM32H553xx devices"
+    },
+    "stm32h562xx": {
+      "description": "STM32H562xx devices"
+    },
+    "stm32h563xx": {
+      "description": "STM32H563xx devices"
+    },
+    "stm32h573xx": {
+      "description": "STM32H573xx devices"
+    },
+    "stm32h5e4xx": {
+      "description": "STM32H5E4xx devices"
+    },
+    "stm32h5e5xx": {
+      "description": "STM32H5E5xx devices"
+    },
+    "stm32h5f4xx": {
+      "description": "STM32H5F4xx devices"
+    },
+    "stm32h5f5xx": {
+      "description": "STM32H5F5xx devices"
+    },
+    "system": {
+      "description": "Compile system_stm32h5xx.c into the single static library (unofficial::st::cmsis::h5)"
+    }
+  }
+}
