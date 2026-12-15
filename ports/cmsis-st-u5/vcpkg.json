@@ -1,0 +1,63 @@
+{
+  "name": "cmsis-st-u5",
+  "version": "1.4.3",
+  "description": "ST STM32U5 Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis_device_u5",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "startup": {
+      "description": "Compile the highest selected series' startup file into the single static library (unofficial::st::cmsis::u5)"
+    },
+    "stm32u535xx": {
+      "description": "STM32U535xx devices"
+    },
+    "stm32u545xx": {
+      "description": "STM32U545xx devices"
+    },
+    "stm32u575xx": {
+      "description": "STM32U575xx devices"
+    },
+    "stm32u585xx": {
+      "description": "STM32U585xx devices"
+    },
+    "stm32u595xx": {
+      "description": "STM32U595xx devices"
+    },
+    "stm32u599xx": {
+      "description": "STM32U599xx devices"
+    },
+    "stm32u5a5xx": {
+      "description": "STM32U5A5xx devices"
+    },
+    "stm32u5a9xx": {
+      "description": "STM32U5A9xx devices"
+    },
+    "stm32u5f7xx": {
+      "description": "STM32U5F7xx devices"
+    },
+    "stm32u5f9xx": {
+      "description": "STM32U5F9xx devices"
+    },
+    "stm32u5g7xx": {
+      "description": "STM32U5G7xx devices"
+    },
+    "stm32u5g9xx": {
+      "description": "STM32U5G9xx devices"
+    },
+    "system": {
+      "description": "Compile system_stm32u5xx.c into the single static library (unofficial::st::cmsis::u5)"
+    }
+  }
+}
