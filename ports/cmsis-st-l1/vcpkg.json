@@ -1,0 +1,93 @@
+{
+  "name": "cmsis-st-l1",
+  "version": "2.3.4",
+  "description": "ST STM32L1 Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis_device_l1",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "startup": {
+      "description": "Compile the highest selected series' startup file into the single static library (unofficial::st::cmsis::l1)"
+    },
+    "stm32l100xb": {
+      "description": "STM32L100xB devices"
+    },
+    "stm32l100xba": {
+      "description": "STM32L100xBA devices"
+    },
+    "stm32l100xc": {
+      "description": "STM32L100xC devices"
+    },
+    "stm32l151xb": {
+      "description": "STM32L151xB devices"
+    },
+    "stm32l151xba": {
+      "description": "STM32L151xBA devices"
+    },
+    "stm32l151xc": {
+      "description": "STM32L151xC devices"
+    },
+    "stm32l151xca": {
+      "description": "STM32L151xCA devices"
+    },
+    "stm32l151xd": {
+      "description": "STM32L151xD devices"
+    },
+    "stm32l151xdx": {
+      "description": "STM32L151xDX devices"
+    },
+    "stm32l151xe": {
+      "description": "STM32L151xE devices"
+    },
+    "stm32l152xb": {
+      "description": "STM32L152xB devices"
+    },
+    "stm32l152xba": {
+      "description": "STM32L152xBA devices"
+    },
+    "stm32l152xc": {
+      "description": "STM32L152xC devices"
+    },
+    "stm32l152xca": {
+      "description": "STM32L152xCA devices"
+    },
+    "stm32l152xd": {
+      "description": "STM32L152xD devices"
+    },
+    "stm32l152xdx": {
+      "description": "STM32L152xDX devices"
+    },
+    "stm32l152xe": {
+      "description": "STM32L152xE devices"
+    },
+    "stm32l162xc": {
+      "description": "STM32L162xC devices"
+    },
+    "stm32l162xca": {
+      "description": "STM32L162xCA devices"
+    },
+    "stm32l162xd": {
+      "description": "STM32L162xD devices"
+    },
+    "stm32l162xdx": {
+      "description": "STM32L162xDX devices"
+    },
+    "stm32l162xe": {
+      "description": "STM32L162xE devices"
+    },
+    "system": {
+      "description": "Compile system_stm32l1xx.c into the single static library (unofficial::st::cmsis::l1)"
+    }
+  }
+}
