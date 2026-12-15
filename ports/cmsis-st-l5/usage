@@ -1,0 +1,14 @@
+cmsis-st-l5 provides the STM32L5 CMSIS device headers and an optional compiled
+system/startup library:
+
+    find_package(cmsis-st-l5 CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE unofficial::st::cmsis::l5)
+
+Select the series with a matching port feature (stm32l562xx, ...); it is
+forwarded as the device macro (e.g. STM32L562xx) on the target. The
+startup / system features compile system_stm32l5xx.c and one startup file
+into the static library the target then is — the highest selected series'
+startup, which also covers lower device identifiers (force the startup object
+into the link with -Wl,-u,Reset_Handler). Without them the target is
+header-only and the template sources are installed for consumer-side builds
+via CMSIS_STM32L5_SRC_DIR.
