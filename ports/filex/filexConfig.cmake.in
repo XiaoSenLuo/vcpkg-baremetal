@@ -1,0 +1,43 @@
+# filex consumer package: provides unofficial::azrtos::filex.
+
+include_guard(GLOBAL)
+include(SelectLibraryConfigurations)
+
+get_filename_component(FILEX_PREFIX "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+
+find_path(filex_INCLUDE_DIR fx_api.h PATHS "${FILEX_PREFIX}/include" NO_DEFAULT_PATH)
+find_library(filex_LIBRARY_RELEASE NAMES filex PATHS "${FILEX_PREFIX}/lib" NO_DEFAULT_PATH)
+find_library(filex_LIBRARY_DEBUG NAMES filexd filex PATHS "${FILEX_PREFIX}/debug/lib" NO_DEFAULT_PATH)
+# not found library that debug build type, fallback to release
+if(NOT filex_LIBRARY_DEBUG)
+    set(filex_LIBRARY_DEBUG filex_LIBRARY_RELEASE)
+endif()
+select_library_configurations(filex)
+
+if(NOT filex_LIBRARY)
+    set(filex_FOUND FALSE)
+    set(FILEX_FOUND FALSE)
+    unset(FILEX_PREFIX)
+    return()
+endif()
+
+mark_as_advanced(filex_INCLUDE_DIR filex_LIBRARY_RELEASE filex_LIBRARY_DEBUG)
+
+if(NOT TARGET unofficial::azrtos::filex)
+    add_library(unofficial::azrtos::filex STATIC IMPORTED)
+    set_target_properties(
+        unofficial::azrtos::filex
+        PROPERTIES
+            # IMPORTED_CONFIGURATIONS "Release;Debug"
+            IMPORTED_LOCATION "${filex_LIBRARY_RELEASE}"
+            IMPORTED_LOCATION_DEBUG "${filex_LIBRARY_DEBUG}"
+            MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release
+            MAP_IMPORTED_CONFIG_MINSIZEREL Release
+    )
+    target_include_directories(unofficial::azrtos::filex INTERFACE "${filex_INCLUDE_DIR}")
+    target_compile_definitions(unofficial::azrtos::filex INTERFACE FX_INCLUDE_USER_DEFINE_FILE @STANDALONE_ENABLE_DEF@)
+endif()
+set(FILEX_FOUND TRUE)
+set(filex_FOUND TRUE)
+
+unset(FILEX_PREFIX)

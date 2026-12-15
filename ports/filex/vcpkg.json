@@ -1,0 +1,84 @@
+{
+  "name": "filex",
+  "version": "6.5.2",
+  "description": "FileX FAT12/16/32/exFAT-compatible file system for Eclipse ThreadX",
+  "homepage": "https://github.com/eclipse-threadx/filex",
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "threadx",
+      "default-features": false
+    },
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    }
+  ],
+  "default-features": [
+    "cache",
+    "consecutive",
+    "direct-read",
+    "error-checking",
+    "fast-open",
+    "search-cache",
+    "statistics",
+    "threadx",
+    "update-open-file"
+  ],
+  "features": {
+    "cache": {
+      "description": "Internal sector and FAT caches (upstream default); disabling defines FX_DISABLE_CACHE"
+    },
+    "consecutive": {
+      "description": "Detect consecutive accesses to bypass the cache (upstream default); disabling defines FX_DISABLE_CONSECUTIVE_DETECT"
+    },
+    "direct-read": {
+      "description": "Fill the sector cache on direct reads (upstream default); disabling defines FX_DISABLE_DIRECT_DATA_READ_CACHE_FILL"
+    },
+    "error-checking": {
+      "description": "Validate API parameters and caller state (upstream default); disabling defines FX_DISABLE_ERROR_CHECKING"
+    },
+    "fast-open": {
+      "description": "Fast-open optimization (upstream default); disabling defines FX_DISABLE_FAST_OPEN"
+    },
+    "lba-64bit": {
+      "description": "Use 64-bit sector addresses in the I/O driver (FX_DRIVER_USE_64BIT_LBA)"
+    },
+    "legacy-open": {
+      "description": "Legacy single-open logic for the same file (FX_SINGLE_OPEN_LEGACY)"
+    },
+    "no-local-path": {
+      "description": "Disable local path logic (FX_NO_LOCAL_PATH)"
+    },
+    "no-timer": {
+      "description": "Omit the internal timer: time parameters are never updated (FX_NO_TIMER)"
+    },
+    "rename-inherits": {
+      "description": "Renaming inherits the path of the source entry (FX_RENAME_PATH_INHERIT)"
+    },
+    "search-cache": {
+      "description": "File search cache optimization (upstream default); disabling defines FX_MEDIA_DISABLE_SEARCH_CACHE"
+    },
+    "single-thread": {
+      "description": "Assume single-threaded access: drop ThreadX mutex protection inside FileX (FX_SINGLE_THREAD)"
+    },
+    "standalone": {
+      "description": "Build FileX without ThreadX (FX_STANDALONE_ENABLE)"
+    },
+    "statistics": {
+      "description": "Gather media statistics (upstream default); disabling defines FX_MEDIA_STATISTICS_DISABLE"
+    },
+    "threadx": {
+      "description": "Build FileX on ThreadX",
+      "dependencies": [
+        {
+          "name": "threadx",
+          "default-features": false
+        }
+      ]
+    },
+    "update-open-file": {
+      "description": "Update already-open files (upstream default); disabling defines FX_DONT_UPDATE_OPEN_FILES"
+    }
+  }
+}

@@ -89,54 +89,60 @@ endif()
 
 # 42 mechanical switches (one per TX_* build-option macro found in the
 # sources), plus tick-100-per-second and smp; the optimize-* features are
-# pure feature-dependency sets and need no option of their own
+# pure feature-dependency sets and need no option of their own.
+# Capability-named features map positively to TX_ENABLE_* (and the other
+# enabling macros); the six TX_DISABLE_* reductions plus TX_NO_FILEX_POINTER
+# are INVERTED_FEATURES: the feature names the capability, leaving it off
+# applies the reduction.
 vcpkg_check_features(
     OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
-        enable-const-names TX_ENABLE_CONST_NAMES
-        no-filex-pointer TX_NO_FILEX_POINTER
-        timer-process-in-isr TX_TIMER_PROCESS_IN_ISR
-        reactivate-inline TX_REACTIVATE_INLINE
-        disable-stack-filling TX_DISABLE_STACK_FILLING
-        enable-stack-checking TX_ENABLE_STACK_CHECKING
-        enable-random-number-stack-filling TX_ENABLE_RANDOM_NUMBER_STACK_FILLING
-        disable-preemption-threshold TX_DISABLE_PREEMPTION_THRESHOLD
-        disable-redundant-clearing TX_DISABLE_REDUNDANT_CLEARING
-        no-timer TX_NO_TIMER
-        disable-notify-callbacks TX_DISABLE_NOTIFY_CALLBACKS
+        block-pool-performance-info TX_BLOCK_POOL_ENABLE_PERFORMANCE_INFO
+        byte-pool-performance-info TX_BYTE_POOL_ENABLE_PERFORMANCE_INFO
+        const-names TX_ENABLE_CONST_NAMES
+        event-flags-performance-info TX_EVENT_FLAGS_ENABLE_PERFORMANCE_INFO
+        event-logging TX_ENABLE_EVENT_LOGGING
+        event-trace TX_ENABLE_EVENT_TRACE
+        execution-change-notify TX_ENABLE_EXECUTION_CHANGE_NOTIFY
+        execution-profile TX_EXECUTION_PROFILE_ENABLE
+        fiq-nesting TX_ENABLE_FIQ_NESTING
+        fiq-support TX_ENABLE_FIQ_SUPPORT
+        fpu-support TX_ENABLE_FPU_SUPPORT
         inline-thread-resume-suspend TX_INLINE_THREAD_RESUME_SUSPEND
+        irq-nesting TX_ENABLE_IRQ_NESTING
+        low-power TX_LOW_POWER
+        misra TX_MISRA_ENABLE
+        multi-error-checking TX_ENABLE_MULTI_ERROR_CHECKING
+        mutex-performance-info TX_MUTEX_ENABLE_PERFORMANCE_INFO
+        no-timer TX_NO_TIMER
         not-interruptable TX_NOT_INTERRUPTABLE
-        enable-event-trace TX_ENABLE_EVENT_TRACE
-        block-pool-enable-performance-info TX_BLOCK_POOL_ENABLE_PERFORMANCE_INFO
-        byte-pool-enable-performance-info TX_BYTE_POOL_ENABLE_PERFORMANCE_INFO
-        event-flags-enable-performance-info TX_EVENT_FLAGS_ENABLE_PERFORMANCE_INFO
-        mutex-enable-performance-info TX_MUTEX_ENABLE_PERFORMANCE_INFO
-        queue-enable-performance-info TX_QUEUE_ENABLE_PERFORMANCE_INFO
-        semaphore-enable-performance-info TX_SEMAPHORE_ENABLE_PERFORMANCE_INFO
-        thread-enable-performance-info TX_THREAD_ENABLE_PERFORMANCE_INFO
-        timer-enable-performance-info TX_TIMER_ENABLE_PERFORMANCE_INFO
-        disable-error-checking TX_DISABLE_ERROR_CHECKING
-        enable-multi-error-checking TX_ENABLE_MULTI_ERROR_CHECKING
-        enable-event-logging TX_ENABLE_EVENT_LOGGING
-        enable-execution-change-notify TX_ENABLE_EXECUTION_CHANGE_NOTIFY
-        execution-profile-enable TX_EXECUTION_PROFILE_ENABLE
-        misra-enable TX_MISRA_ENABLE
+        port-use-basepri TX_PORT_USE_BASEPRI
+        queue-performance-info TX_QUEUE_ENABLE_PERFORMANCE_INFO
+        random-number-stack-filling TX_ENABLE_RANDOM_NUMBER_STACK_FILLING
+        reactivate-inline TX_REACTIVATE_INLINE
         safety-critical TX_SAFETY_CRITICAL
         safety-critical-exception TX_SAFETY_CRITICAL_EXCEPTION
-        disable-inline TX_DISABLE_INLINE
-        low-power TX_LOW_POWER
-        port-use-basepri TX_PORT_USE_BASEPRI
-        enable-wfe TX_ENABLE_WFE
-        enable-wfi TX_ENABLE_WFI
-        enable-fiq-support TX_ENABLE_FIQ_SUPPORT
-        enable-fiq-nesting TX_ENABLE_FIQ_NESTING
-        enable-irq-nesting TX_ENABLE_IRQ_NESTING
-        enable-vfp-support TX_ENABLE_VFP_SUPPORT
-        enable-fpu-support TX_ENABLE_FPU_SUPPORT
-        single-mode-secure TX_SINGLE_MODE_SECURE
+        semaphore-performance-info TX_SEMAPHORE_ENABLE_PERFORMANCE_INFO
         single-mode-non-secure TX_SINGLE_MODE_NON_SECURE
-        tick-100-per-second TX_TICK_100_PER_SECOND
+        single-mode-secure TX_SINGLE_MODE_SECURE
         smp THREADX_SMP
+        stack-checking TX_ENABLE_STACK_CHECKING
+        thread-performance-info TX_THREAD_ENABLE_PERFORMANCE_INFO
+        tick-100-per-second TX_TICK_100_PER_SECOND
+        timer-performance-info TX_TIMER_ENABLE_PERFORMANCE_INFO
+        timer-process-in-isr TX_TIMER_PROCESS_IN_ISR
+        vfp-support TX_ENABLE_VFP_SUPPORT
+        wfe TX_ENABLE_WFE
+        wfi TX_ENABLE_WFI
+
+    INVERTED_FEATURES
+        error-checking TX_DISABLE_ERROR_CHECKING
+        filex-pointer TX_NO_FILEX_POINTER
+        inline TX_DISABLE_INLINE
+        notify-callbacks TX_DISABLE_NOTIFY_CALLBACKS
+        preemption-threshold TX_DISABLE_PREEMPTION_THRESHOLD
+        redundant-clearing TX_DISABLE_REDUNDANT_CLEARING
+        stack-filling TX_DISABLE_STACK_FILLING
 )
 
 # the tick rate is always defined explicitly (upstream would default to 100)
@@ -154,8 +160,8 @@ else()
 endif()
 
 set(_tx_option "")
-if(DEFINED TX_CUSTOM_PORT AND EXISTS "${TX_CUSTOM_PORT}")
-    file(COPY "${TX_CUSTOM_PORT}" DESTINATION "${SOURCE_PATH}/custom_port")
+if(DEFINED THREADX_CUSTOM_PORT AND EXISTS "${THREADX_CUSTOM_PORT}")
+    file(COPY "${THREADX_CUSTOM_PORT}" DESTINATION "${SOURCE_PATH}/custom_port")
     string(APPEND _tx_option "-DTHREADX_CUSTOM_PORT=custom_port")
 endif()
 
