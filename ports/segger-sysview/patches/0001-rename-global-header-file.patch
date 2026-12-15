@@ -1,0 +1,17 @@
+diff --git a/Config/Global.h b/Config/SEGGER_Global.h
+similarity index 100%
+rename from Config/Global.h
+rename to Config/SEGGER_Global.h
+diff --git a/SEGGER/SEGGER.h b/SEGGER/SEGGER.h
+index f933fe4..f25484a 100644
+--- a/SEGGER/SEGGER.h
++++ b/SEGGER/SEGGER.h
+@@ -52,7 +52,7 @@ Revision: $Rev: 18102 $
+ #define SEGGER_H
+ 
+ #include <stdarg.h>         // For va_list.
+-#include "Global.h"         // Type definitions: U8, U16, U32, I8, I16, I32
++#include "SEGGER_Global.h"         // Type definitions: U8, U16, U32, I8, I16, I32
+ 
+ #if defined(__cplusplus)
+ extern "C" {     /* Make sure we have C-declarations in C++ programs */

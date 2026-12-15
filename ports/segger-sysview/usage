@@ -1,0 +1,8 @@
+segger-sysview provides real-time recording and visualization tool as a static library:
+
+    find_package(segger-sysview CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::segger::sysview)
+
+Optional configuration (set in the triplet):
+
+    set(SEGGER_SYSVIEW_CUSTOM_CONF_FILE "/path/to/user/custom/SEGGER_SYSVIEW_Conf.h")
