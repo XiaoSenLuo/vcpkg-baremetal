@@ -1,0 +1,78 @@
+{
+  "name": "cmsis-st-f0",
+  "version": "2.3.8",
+  "description": "ST STM32F0 Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis_device_f0",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "startup": {
+      "description": "Compile the highest selected series' startup file into the single static library (unofficial::st::cmsis::f0)"
+    },
+    "stm32f030x6": {
+      "description": "STM32F030x6 devices"
+    },
+    "stm32f030x8": {
+      "description": "STM32F030x8 devices"
+    },
+    "stm32f030xc": {
+      "description": "STM32F030xC devices"
+    },
+    "stm32f031x6": {
+      "description": "STM32F031x6 devices"
+    },
+    "stm32f038xx": {
+      "description": "STM32F038xx devices"
+    },
+    "stm32f042x6": {
+      "description": "STM32F042x6 devices"
+    },
+    "stm32f048x6": {
+      "description": "STM32F048x6 devices"
+    },
+    "stm32f048xx": {
+      "description": "STM32F048xx devices"
+    },
+    "stm32f051x8": {
+      "description": "STM32F051x8 devices"
+    },
+    "stm32f058xx": {
+      "description": "STM32F058xx devices"
+    },
+    "stm32f070x6": {
+      "description": "STM32F070x6 devices"
+    },
+    "stm32f070xb": {
+      "description": "STM32F070xB devices"
+    },
+    "stm32f071xb": {
+      "description": "STM32F071xB devices"
+    },
+    "stm32f072xb": {
+      "description": "STM32F072xB devices"
+    },
+    "stm32f078xx": {
+      "description": "STM32F078xx devices"
+    },
+    "stm32f091xc": {
+      "description": "STM32F091xC devices"
+    },
+    "stm32f098xx": {
+      "description": "STM32F098xx devices"
+    },
+    "system": {
+      "description": "Compile system_stm32f0xx.c into the single static library (unofficial::st::cmsis::f0)"
+    }
+  }
+}
