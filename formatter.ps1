@@ -2,7 +2,9 @@
 #   - CMake (CMakeLists.txt, *.cmake, *.cmake.in) with gersemi
 #   - JSON manifests (vcpkg*.json: vcpkg.json, vcpkg-configuration.json,
 #     vcpkg-<version>.json) with jq
-# The tmp/ and test/ directories are skipped (upstream clones, scratch area).
+# The tmp/ and test/ directories are skipped (upstream clones, scratch area),
+# and so is scripts/st-templates (port-file templates with {{placeholders}}
+# that are not valid CMake).
 # The vcpkg helper commands (vcpkg_from_github, ...) are made known to gersemi
 # through their definitions in <vcpkg-root>\scripts\cmake.
 #
@@ -57,7 +59,7 @@ $definitionSources = $vcpkgCoreDefinitions + @(
     (Join-Path $PSScriptRoot "ports\vcpkg-cargo\vcpkg_cargo.cmake")
 ) | Where-Object { Test-Path $_ }
 
-$excludeDirs = @("tmp", "test")
+$excludeDirs = @("tmp", "test", "st-templates")
 
 $allFiles = Get-ChildItem -Path $PSScriptRoot -Recurse -File |
     Where-Object {
