@@ -1,0 +1,39 @@
+{
+  "name": "cmsis-st-f2",
+  "version": "2.2.6",
+  "description": "ST STM32F2 Series CMSIS Device: device headers, system and startup templates",
+  "homepage": "https://github.com/STMicroelectronics/cmsis_device_f2",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "startup": {
+      "description": "Compile the highest selected series' startup file into the single static library (unofficial::st::cmsis::f2)"
+    },
+    "stm32f205xx": {
+      "description": "STM32F205xx devices"
+    },
+    "stm32f207xx": {
+      "description": "STM32F207xx devices"
+    },
+    "stm32f215xx": {
+      "description": "STM32F215xx devices"
+    },
+    "stm32f217xx": {
+      "description": "STM32F217xx devices"
+    },
+    "system": {
+      "description": "Compile system_stm32f2xx.c into the single static library (unofficial::st::cmsis::f2)"
+    }
+  }
+}
