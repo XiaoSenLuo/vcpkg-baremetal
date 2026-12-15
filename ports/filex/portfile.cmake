@@ -10,7 +10,7 @@ vcpkg_from_github(
 
 set(THREADX_ARCH "arm")
 
-if (VCPKG_TARGET_IS_WINDOWS)
+if(VCPKG_TARGET_IS_WINDOWS)
     set(THREADX_ARCH "win64")
 elseif(VCPKG_TARGET_IS_LINUX)
     set(THREADX_ARCH "linux")
@@ -30,12 +30,11 @@ vcpkg_check_features(
         no-local-path FX_NO_LOCAL_PATH
         lba-64bit FX_DRIVER_USE_64BIT_LBA
         single-thread FX_SINGLE_THREAD
-
     INVERTED_FEATURES
         update-open-file FX_DONT_UPDATE_OPEN_FILES
         search-cache FX_MEDIA_DISABLE_SEARCH_CACHE
         direct-read FX_DISABLE_DIRECT_DATA_READ_CACHE_FILL
-        statistics  FX_MEDIA_STATISTICS_DISABLE
+        statistics FX_MEDIA_STATISTICS_DISABLE
         error-checking FX_DISABLE_ERROR_CHECKING
         cache FX_DISABLE_CACHE
         fast-open FX_DISABLE_FAST_OPEN
@@ -47,7 +46,6 @@ set(_fx_option "")
 if(DEFINED FILEX_CUSTOM_USER_FILE AND EXISTS "${FILEX_CUSTOM_USER_FILE}")
     file(COPY_FILE "${FILEX_CUSTOM_USER_FILE}" "${SOURCE_PATH}/common/inc/fx_custom.h")
 else()
-
 endif()
 
 if(DEFINED FILEX_CUSTOM_PORT AND EXISTS "${FILEX_CUSTOM_PORT}")
@@ -55,7 +53,7 @@ if(DEFINED FILEX_CUSTOM_PORT AND EXISTS "${FILEX_CUSTOM_PORT}")
     list(APPEND _fx_option "-DFILEX_CUSTOM_PORT=custom_port")
 endif()
 
-if (FX_STANDALONE_ENABLE)
+if(FX_STANDALONE_ENABLE)
     set(STANDALONE_ENABLE_DEF "FX_STANDALONE_ENABLE") # remove
     list(APPEND _fx_option "-DFX_STANDALONE_ENABLE=ON")
 endif()
@@ -64,11 +62,7 @@ configure_file("${CMAKE_CURRENT_LIST_DIR}/fx_user.h.in" "${SOURCE_PATH}/fx_user.
 
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
-    OPTIONS
-        "-DTHREADX_ARCH=${THREADX_ARCH}"
-        "-DTHREADX_TOOLCHAIN=gnu"
-        "-DFX_USER_FILE=fx_user.h"
-        ${_fx_option}
+    OPTIONS "-DTHREADX_ARCH=${THREADX_ARCH}" "-DTHREADX_TOOLCHAIN=gnu" "-DFX_USER_FILE=fx_user.h" ${_fx_option}
 )
 
 vcpkg_cmake_install()

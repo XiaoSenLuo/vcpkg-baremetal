@@ -134,7 +134,6 @@ vcpkg_check_features(
         vfp-support TX_ENABLE_VFP_SUPPORT
         wfe TX_ENABLE_WFE
         wfi TX_ENABLE_WFI
-
     INVERTED_FEATURES
         error-checking TX_DISABLE_ERROR_CHECKING
         filex-pointer TX_NO_FILEX_POINTER
