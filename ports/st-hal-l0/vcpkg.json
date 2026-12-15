@@ -1,0 +1,24 @@
+{
+  "name": "st-hal-l0",
+  "version": "1.10.7",
+  "description": "ST STM32L0 Series HAL Drivers: peripheral abstraction layer sources and headers",
+  "homepage": "https://github.com/STMicroelectronics/stm32l0xx_hal_driver",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-st-l0",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "assert": {
+      "description": "Enable full assert"
+    }
+  }
+}
