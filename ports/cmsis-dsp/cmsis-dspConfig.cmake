@@ -1,0 +1,3 @@
+get_filename_component(CMSIS_DSP_SHARE_DIR "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+
+include(${CMSIS_DSP_SHARE_DIR}/CMSISDSP/CMSISDSPConfig.cmake)
