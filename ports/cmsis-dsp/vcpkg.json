@@ -1,0 +1,75 @@
+{
+  "name": "cmsis-dsp",
+  "version": "1.18.0",
+  "port-version": 0,
+  "description": "CMSIS-DSP is an optimized compute library for embedded systems",
+  "homepage": "https://github.com/ARM-software/CMSIS-DSP",
+  "license": "Apache-2.0",
+  "supports": "arm",
+  "dependencies": [
+    "cmsis-6",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "default-features": [
+    "loop-unroll",
+    "lax-vector-conversions",
+    "neon-rifft-scaling"
+  ],
+  "features": {
+    "neon": {
+      "description": "Neon acceleration"
+    },
+    "neon-experimental": {
+      "description": "Neon experimental acceleration"
+    },
+    "helium-experimental": {
+      "description": "Helium experimental acceleration"
+    },
+    "loop-unroll": {
+      "description": "Loop unrolling"
+    },
+    "rounding": {
+      "description": "Rounding"
+    },
+    "matrix-check": {
+      "description": "Matrix Checks"
+    },
+    "helium": {
+      "description": "Helium acceleration (MVEF and MVEI supported)"
+    },
+    "mvef": {
+      "description": "MVEF intrinsics supported"
+    },
+    "mvei": {
+      "description": "MVEI intrinsics supported"
+    },
+    "mvef-load16": {
+      "description": "Float16 MVE intrinsics supported"
+    },
+    "float16": {
+      "description": "Enable building float16 kernels"
+    },
+    "host": {
+      "description": "Build for host"
+    },
+    "auto-vectorize": {
+      "description": "Prefer autovectorizable code to one using C intrinsics"
+    },
+    "lax-vector-conversions": {
+      "description": "Lax vector conversions"
+    },
+    "neon-rifft-scaling": {
+      "description": "Scaling of RIFFT with Neon"
+    },
+    "fast-build": {
+      "description": "Use aggregate source files to reduce build time"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+diff --git a/Source/CMakeLists.txt b/Source/CMakeLists.txt
+index 9220426d..82907e35 100755
+--- a/Source/CMakeLists.txt
++++ b/Source/CMakeLists.txt
+@@ -48,11 +48,11 @@ include(ComplexMathFunctions/Config.cmake)
+ include(QuaternionMathFunctions/Config.cmake)
+ 
+ include(ControllerFunctions/Config.cmake)
+- 
++
+ include(FastMathFunctions/Config.cmake)
+- 
++
+ include(FilteringFunctions/Config.cmake)
+- 
++
+ include(MatrixFunctions/Config.cmake)
+ 
+ include(StatisticsFunctions/Config.cmake)
+@@ -60,9 +60,9 @@ include(StatisticsFunctions/Config.cmake)
+ include(SupportFunctions/Config.cmake)
+ 
+ include(TransformFunctions/Config.cmake)
+- 
++
+ include(CommonTables/Config.cmake)
+-  
++
+ include(SVMFunctions/Config.cmake)
+ 
+ include(BayesFunctions/Config.cmake)
+@@ -80,6 +80,9 @@ target_include_directories(CMSISDSP PUBLIC
+ if (DEFINED CMSISCORE)
+ target_include_directories(CMSISDSP PUBLIC
+   $<BUILD_INTERFACE:${CMSISCORE}/Include>)
++else()
++    find_package(cmsis-6 CONFIG REQUIRED)
++    target_link_libraries(CMSISDSP PUBLIC unofficial::cmsis-6::core)
+ endif()
+ 
+ include(configDsp.cmake)
+diff --git a/cmake/CMSISDSPConfig.cmake.in b/cmake/CMSISDSPConfig.cmake.in
+index 82ae63b9..dfb488b2 100644
+--- a/cmake/CMSISDSPConfig.cmake.in
++++ b/cmake/CMSISDSPConfig.cmake.in
+@@ -1,5 +1,8 @@
+ @PACKAGE_INIT@
+ 
++include(CMakeFindDependencyMacro)
++find_dependency(cmsis-6 CONFIG)
++
+ include("${CMAKE_CURRENT_LIST_DIR}/CMSISDSPTargets.cmake")
+ 
+ set(CMSISDSP_LIBRARIES CMSISDSP::CMSISDSP)

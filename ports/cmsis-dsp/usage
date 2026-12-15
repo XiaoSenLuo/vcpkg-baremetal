@@ -1,0 +1,5 @@
+cmsis-dsp provides an optimized compute library for embedded systems as static library:
+
+    find_package(cmsis-dsp CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE CMSISDSP::CMSISDSP)
+
