@@ -1,0 +1,20 @@
+# cmsis-st-{{X}} consumer package: provides unofficial::st::cmsis::{{X}} — a
+# header-only interface target, or with the startup / system features the
+# compiled static library (system/startup objects of the selected series)
+# with one import location per configuration. The target, its series compile
+# definitions{{CONFIG_DUAL_NOTE}} and its cmsis-6 dependency all come from the generated
+# cmsis-st-{{X}}-targets.cmake.
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(cmsis-6 CONFIG)
+
+include("${CMAKE_CURRENT_LIST_DIR}/cmsis-st-{{X}}-targets.cmake")
+
+set(CMSIS_ST_{{XU}}_VERSION "@PROJECT_VERSION@")
+
+# system/startup template sources for consumer-side builds
+set(CMSIS_STM32{{XU}}_SRC_DIR "${PACKAGE_PREFIX_DIR}/src")
+
+check_required_components(cmsis-st-{{X}})

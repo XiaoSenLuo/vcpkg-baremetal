@@ -1,0 +1,14 @@
+st-hal-{{X}} provides the STM32{{XU}} HAL and LL drivers as two static libraries
+(CMSIS device headers via its cmsis-st-{{X}} dependency):
+
+    { "name": "cmsis-st-{{X}}", "features": [ "{{EXAMPLE_FEATURE}}" ] },
+    find_package(st-hal-{{X}} CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::st::hal::{{X}} unofficial::st::ll::{{X}})
+
+The series feature supplies the series macro ({{EXAMPLE_MACRO}}) — no manual
+definition needed; {{POLICY_USAGE}}{{LL_NOTE}}
+
+Optional configuration (set in the triplet):
+
+    set(ST_HAL_LL_CUSTOM_DEFINITIONS "HSE_VALUE=25000000;LSE_VALUE=32768")
+    set(ST_HAL_CUSTOM_CONF_FILE "/path/to/user/custom/stm32{{X}}xx_hal_conf.h")

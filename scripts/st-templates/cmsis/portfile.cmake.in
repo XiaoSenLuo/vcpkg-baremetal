@@ -1,0 +1,52 @@
+# {{CMSIS_REPO}} has no build system of its own; this port installs the
+# CMSIS device headers and the system/startup template sources with its own
+# CMakeLists.txt. The series feature selected in the manifest ({{EXAMPLE_FEATURE}}
+# etc.) becomes an INTERFACE compile definition (-D{{EXAMPLE_MACRO}}) on the
+# unofficial::st::cmsis::{{X}} target, which is picked up by the HAL library build
+# (st-hal-{{X}}) and by applications. The optional startup / system features
+# compile the selected series' templates into one static library
+# (libcmsis-st-{{X}}.a), which unofficial::st::cmsis::{{X}} then exports in place of
+# the header-only interface.
+
+vcpkg_from_github(
+    OUT_SOURCE_PATH SOURCE_PATH
+    REPO STMicroelectronics/{{CMSIS_REPO}}
+    REF {{REF}} # {{REF_COMMENT}}
+    SHA512
+        {{SHA512}}
+    HEAD_REF {{HEAD_REF}}
+)
+
+# FEATURES holds the port's active features (VCPKG_MANIFEST_FEATURES is a
+# consumer-side toolchain variable and is empty in portfiles). Each series
+# feature maps to its exact ST device macro — the placeholder letters keep
+# their case in the macro names ({{MACRO_CASE_EXAMPLE}}, ...), so they are
+# spelled out instead of being derived from the feature name.
+vcpkg_check_features(
+    OUT_FEATURE_OPTIONS FEATURE_OPTIONS
+    FEATURES
+{{FEATURE_TABLE}}        startup WITH_STARTUP
+        system WITH_SYSTEM
+)
+
+# options for the system/startup library build: feature switches{{DUAL_OPTIONS_NOTE}}
+set(ST_CMSIS_OPTIONS "${FEATURE_OPTIONS}")
+
+{{CORE_BLOCK}}
+file(COPY "${CMAKE_CURRENT_LIST_DIR}/CMakeLists.txt" DESTINATION "${SOURCE_PATH}")
+file(COPY "${CMAKE_CURRENT_LIST_DIR}/cmsis-st-{{X}}Config.cmake.in" DESTINATION "${SOURCE_PATH}/cmake")
+
+vcpkg_cmake_configure(SOURCE_PATH "${SOURCE_PATH}" OPTIONS ${ST_CMSIS_OPTIONS})
+vcpkg_cmake_install()
+vcpkg_cmake_config_fixup(PACKAGE_NAME cmsis-st-{{X}} CONFIG_PATH lib/cmake/cmsis-st-{{X}})
+
+file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include")
+
+# header-only build (no system/startup): no library artifact exists, drop the
+# empty lib dirs left behind by the config fixup
+if(NOT EXISTS "${CURRENT_PACKAGES_DIR}/lib/libcmsis-st-{{X}}.a")
+    file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/lib" "${CURRENT_PACKAGES_DIR}/lib")
+endif()
+
+vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/{{LICENSE_FILE}}")
+file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")

@@ -1,0 +1,56 @@
+# {{HAL_REPO}} has no build system of its own; this port builds the
+# HAL and LL sources into two static libraries with its own CMakeLists.txt.
+# The device macros and CMSIS headers come transitively from the
+# unofficial::st::cmsis::{{X}} dependency{{POLICY_COMMENT}} The HAL configuration header
+# (stm32{{X}}xx_hal_conf.h) is NOT provided by this port — it belongs to the
+# application (STM32CubeMX output or a copy of the bundled template); the
+# build uses a placeholder that delegates to the bundled template. LL has no
+# configuration header; its oscillator values arrive as compile definitions
+# from the ST_HAL_LL_CUSTOM_DEFINITIONS triplet variable.
+
+vcpkg_from_github(
+    OUT_SOURCE_PATH SOURCE_PATH
+    REPO STMicroelectronics/{{HAL_REPO}}
+    REF {{REF}} # {{REF_COMMENT}}
+    SHA512
+        {{SHA512}}
+    HEAD_REF {{HEAD_REF}}
+)
+
+vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS FEATURES assert USE_FULL_ASSERT)
+
+file(COPY "${CMAKE_CURRENT_LIST_DIR}/CMakeLists.txt" DESTINATION "${SOURCE_PATH}")
+# user can use custom conf file to build, ST_HAL_CUSTOM_CONF_FILE defined in triplet
+if(DEFINED ST_HAL_CUSTOM_CONF_FILE AND EXISTS "${ST_HAL_CUSTOM_CONF_FILE}")
+    file(COPY_FILE "${ST_HAL_CUSTOM_CONF_FILE}" "${SOURCE_PATH}/Inc/stm32{{X}}xx_hal_conf.h")
+else()
+    file(RENAME "${SOURCE_PATH}/Inc/stm32{{X}}xx_hal_conf_template.h" "${SOURCE_PATH}/Inc/stm32{{X}}xx_hal_conf.h")
+endif()
+
+file(COPY "${CMAKE_CURRENT_LIST_DIR}/st-hal-{{X}}Config.cmake.in" DESTINATION "${SOURCE_PATH}/cmake")
+
+if(USE_FULL_ASSERT)
+    file(RENAME "${SOURCE_PATH}/Inc/stm32_assert_template.h" "${SOURCE_PATH}/Inc/stm32_assert.h")
+endif()
+
+set(ST_HAL_OPTIONS "")
+{{CORE_BLOCK}}
+# LL oscillator values (HSE_VALUE ...) come from the triplet as a list; lists
+# cannot travel through vcpkg_cmake_configure(OPTIONS) — join to a
+# space-separated string, the project side splits it back apart
+if(DEFINED ST_HAL_LL_CUSTOM_DEFINITIONS AND NOT "${ST_HAL_LL_CUSTOM_DEFINITIONS}" STREQUAL "")
+    string(JOIN " " ST_HAL_LL_CUSTOM_DEFINITIONS_JOINED ${ST_HAL_LL_CUSTOM_DEFINITIONS})
+    list(APPEND ST_HAL_OPTIONS "-DST_HAL_LL_CUSTOM_DEFINITIONS=${ST_HAL_LL_CUSTOM_DEFINITIONS_JOINED}")
+endif()
+if(USE_FULL_ASSERT)
+    list(APPEND ST_HAL_OPTIONS "-DUSE_FULL_ASSERT=1")
+endif()
+
+vcpkg_cmake_configure(SOURCE_PATH "${SOURCE_PATH}" OPTIONS ${ST_HAL_OPTIONS})
+vcpkg_cmake_install()
+vcpkg_cmake_config_fixup(PACKAGE_NAME st-hal-{{X}} CONFIG_PATH lib/cmake/st-hal-{{X}})
+
+file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include")
+
+vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/{{LICENSE_FILE}}")
+file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")

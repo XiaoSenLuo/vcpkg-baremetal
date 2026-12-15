@@ -1,0 +1,14 @@
+cmsis-st-{{X}} provides the STM32{{XU}} CMSIS device headers and an optional compiled
+system/startup library:
+
+    find_package(cmsis-st-{{X}} CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE unofficial::st::cmsis::{{X}})
+
+Select the series with a matching port feature ({{EXAMPLE_FEATURE}}, ...); it is
+forwarded as the device macro (e.g. {{EXAMPLE_MACRO}}) on the target. The
+startup / system features compile system_stm32{{X}}xx.c and one startup file
+into the static library the target then is — the highest selected series'
+startup, which also covers lower device identifiers (force the startup object
+into the link with -Wl,-u,Reset_Handler). Without them the target is
+header-only and the template sources are installed for consumer-side builds
+via CMSIS_STM32{{XU}}_SRC_DIR.{{USAGE_DUAL_NOTE}}
