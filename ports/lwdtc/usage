@@ -1,0 +1,12 @@
+lwdtc provides the lightweight date, time and cron library as a static
+library:
+
+    find_package(lwdtc CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::lwdtc)
+
+Optional configuration (set in the triplet):
+
+    set(LWDTC_CUSTOM_CONF_FILE "/path/to/user/custom/lwdtc_opts.h")
+
+The library needs libc struct tm/time_t support (LWDTC_CFG_GET_LOCALTIME
+defaults to localtime_r; overridable in the options file).

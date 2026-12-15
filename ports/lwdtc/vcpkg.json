@@ -1,0 +1,17 @@
+{
+  "name": "lwdtc",
+  "version-date": "2026-11-30",
+  "description": "LwDTC lightweight date, time and cron library (cron expression parsing and next-occurrence search on top of libc struct tm)",
+  "homepage": "https://github.com/MaJerle/lwdtc",
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ]
+}
