@@ -1,0 +1,21 @@
+mbedtls provides CMake targets:
+
+    find_package(mbedtls CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE MbedTLS::mbedtls)
+    # also MbedTLS::mbedx509 and MbedTLS::mbedcrypto
+
+Targets keep their upstream MbedTLS:: names (the build system is
+upstream-provided). This port installs include/mbedtls and include/psa, so
+it cannot be co-installed with st-mw-mbedtls in one installed tree.
+
+Optional configuration (set in the triplet):
+
+    set(MBEDTLS_CUSTOM_CONF_FILE "/path/to/mbedtls_user_conf.h")
+
+The file is compiled and installed as mbedtls/mbedtls_user_conf.h and
+included after the defaults; override knobs with #undef followed by
+#define. On bare-metal (Generic) targets with no custom file the port
+applies MCU defaults — no OS entropy or clock (the application supplies
+an entropy source and an mbedtls_ms_time ALT) and no Unix timer,
+filesystem or PSA file-storage modules; with a custom file all of this
+becomes your responsibility.

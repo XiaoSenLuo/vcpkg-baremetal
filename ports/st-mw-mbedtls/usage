@@ -1,0 +1,26 @@
+st-mw-mbedtls provides CMake targets:
+
+    find_package(st-mw-mbedtls CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE MbedTLS::mbedtls)
+    # also MbedTLS::mbedx509 and MbedTLS::mbedcrypto
+
+ST's fork of Mbed TLS 3.6.6 for STM32Cube: KWE/HUK/SE support and a
+mbedtls_ccm_finish() signature change versus upstream 3.6.6. Targets keep
+the upstream MbedTLS:: names (the build system is upstream-provided).
+Hardware acceleration is not built in: supply your own peripheral
+*_alt.c sources (HAL glue from the MCU package) and enable the
+corresponding MBEDTLS_*_ALT knobs via the custom configuration file.
+This port installs include/mbedtls and include/psa, so it cannot be
+co-installed with mbedtls in one installed tree.
+
+Optional configuration (set in the triplet):
+
+    set(MBEDTLS_CUSTOM_CONF_FILE "/path/to/mbedtls_user_conf.h")
+
+The file is compiled and installed as mbedtls/mbedtls_user_conf.h and
+included after the defaults; override knobs with #undef followed by
+#define. On bare-metal (Generic) targets with no custom file the port
+applies MCU defaults — no OS entropy or clock (the application supplies
+an entropy source and an mbedtls_ms_time ALT) and no Unix timer,
+filesystem or PSA file-storage modules; with a custom file all of this
+becomes your responsibility.
