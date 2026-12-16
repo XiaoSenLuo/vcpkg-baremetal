@@ -1,7 +1,7 @@
 {
   "name": "threadx",
   "version": "6.5.2",
-  "port-version": 8,
+  "port-version": 9,
   "description": "Embedded real-time operating system (Azure RTOS / Eclipse ThreadX)",
   "homepage": "https://github.com/eclipse-threadx/ThreadX",
   "license": "MIT",

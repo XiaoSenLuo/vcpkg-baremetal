@@ -1,0 +1,16 @@
+diff --git a/ports/cortex_m0/gnu/inc/tx_port.h b/ports/cortex_m0/gnu/inc/tx_port.h
+index 7d434448..c0573f5d 100644
+--- a/ports/cortex_m0/gnu/inc/tx_port.h
++++ b/ports/cortex_m0/gnu/inc/tx_port.h
+@@ -77,9 +77,10 @@ typedef int                                     INT;
+ typedef unsigned int                            UINT;
+ typedef long                                    LONG;
+ typedef unsigned long                           ULONG;
++typedef unsigned long long                      ULONG64;
+ typedef short                                   SHORT;
+ typedef unsigned short                          USHORT;
+-
++#define ULONG64_DEFINED
+ 
+ /* Define the TX_MEMSET macro to remove library reference.  */
+ 
