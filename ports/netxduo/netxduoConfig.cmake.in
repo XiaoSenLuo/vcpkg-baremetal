@@ -1,0 +1,52 @@
+# netxduo consumer package: provides unofficial::azrtos::netxduo, linking
+# the ThreadX kernel transitively; FileX joins only when the port was built
+# with the file-servers feature (the upstream FILE_SERVERS link).
+
+include_guard(GLOBAL)
+include(CMakeFindDependencyMacro)
+include(SelectLibraryConfigurations)
+
+find_dependency(threadx CONFIG REQUIRED)
+@NETXDUO_FILE_SERVERS_FIND_DEP@
+
+get_filename_component(NETXDUO_PREFIX "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+
+find_path(netxduo_INCLUDE_DIR nx_api.h PATHS "${NETXDUO_PREFIX}/include" NO_DEFAULT_PATH)
+find_library(netxduo_LIBRARY_RELEASE NAMES netxduo PATHS "${NETXDUO_PREFIX}/lib" NO_DEFAULT_PATH)
+find_library(netxduo_LIBRARY_DEBUG NAMES netxduod netxduo PATHS "${NETXDUO_PREFIX}/debug/lib" NO_DEFAULT_PATH)
+# not found library that debug build type, fallback to release
+if(NOT netxduo_LIBRARY_DEBUG)
+    set(netxduo_LIBRARY_DEBUG netxduo_LIBRARY_RELEASE)
+endif()
+select_library_configurations(netxduo)
+
+if(NOT netxduo_LIBRARY)
+    set(netxduo_FOUND FALSE)
+    set(NETXDUO_FOUND FALSE)
+    unset(NETXDUO_PREFIX)
+    return()
+endif()
+
+mark_as_advanced(netxduo_INCLUDE_DIR netxduo_LIBRARY_RELEASE netxduo_LIBRARY_DEBUG)
+
+if(NOT TARGET unofficial::azrtos::netxduo)
+    add_library(unofficial::azrtos::netxduo STATIC IMPORTED)
+    set_target_properties(
+        unofficial::azrtos::netxduo
+        PROPERTIES
+            IMPORTED_LOCATION "${netxduo_LIBRARY_RELEASE}"
+            IMPORTED_LOCATION_DEBUG "${netxduo_LIBRARY_DEBUG}"
+            MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release
+            MAP_IMPORTED_CONFIG_MINSIZEREL Release
+    )
+    target_include_directories(unofficial::azrtos::netxduo INTERFACE "${netxduo_INCLUDE_DIR}")
+    target_compile_definitions(unofficial::azrtos::netxduo INTERFACE NX_INCLUDE_USER_DEFINE_FILE)
+    target_link_libraries(
+        unofficial::azrtos::netxduo
+        INTERFACE unofficial::azrtos::threadx @NETXDUO_FILEX_PACKAGE_NAME@
+    )
+endif()
+set(NETXDUO_FOUND TRUE)
+set(netxduo_FOUND TRUE)
+
+unset(NETXDUO_PREFIX)

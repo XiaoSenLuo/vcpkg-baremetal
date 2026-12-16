@@ -1,0 +1,18 @@
+netxduo provides the NetX Duo network stack as a static library:
+
+    find_package(netxduo CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::azrtos::netxduo)
+
+ThreadX (unofficial::azrtos::threadx) and FileX (unofficial::azrtos::filex)
+link transitively. Features are one boolean NX_* switch each (see nx_user.h
+installed next to nx_api.h); capabilities default to the nx_api.h defaults —
+drop a default-features entry to apply the matching NX_DISABLE_* reduction.
+The v4-*/v6-*/... group features reproduce the upstream test build matrix —
+install them with default-features:false for an exact match (value knobs and
+the TX_*/TAHI test switches are not port features).
+Replace the whole generated nx_user.h through the triplet:
+
+    set(NETXDUO_CUSTOM_CONF_FILE "/path/to/user/custom/nx_user.h")
+
+The nx_port.h port directory follows the triplet core (cortex-m0..m85,
+cortex-r4/r5, cortex-a5/a7/a8/a9/a15).

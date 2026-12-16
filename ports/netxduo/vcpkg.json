@@ -1,0 +1,2433 @@
+{
+  "name": "netxduo",
+  "version": "6.5.2",
+  "description": "NetX Duo IPv4/IPv6 dual-stack network stack for Eclipse ThreadX (TCP/UDP/ICMP/ARP, BSD sockets, DHCP/DNS/HTTP/FTP/MQTT/SNMP/Telnet/TFTP/SMTP/POP3 addons, optional NX_SECURE TLS)",
+  "homepage": "https://github.com/eclipse-threadx/netxduo",
+  "license": "MIT",
+  "supports": "arm",
+  "dependencies": [
+    "threadx",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    }
+  ],
+  "default-features": [
+    "arp-auto-entry",
+    "arp-info",
+    "assert",
+    "error-checking",
+    "file-servers",
+    "fragmentation",
+    "icmp-info",
+    "icmpv4-rx-checksum",
+    "icmpv4-tx-checksum",
+    "icmpv6-error-message",
+    "icmpv6-redirect-process",
+    "icmpv6-router-advertisement-process",
+    "icmpv6-router-solicitation",
+    "icmpv6-rx-checksum",
+    "icmpv6-tx-checksum",
+    "igmpv2",
+    "ip-info",
+    "ip-rx-checksum",
+    "ip-tx-checksum",
+    "ipv4",
+    "ipv6",
+    "ipv6-dad",
+    "ipv6-purge-unused-cache-entries",
+    "loopback-interface",
+    "mdns-client",
+    "mdns-server",
+    "packet-chain",
+    "packet-info",
+    "rarp-info",
+    "reset-disconnect",
+    "rx-size-checking",
+    "tcp-info",
+    "tcp-rx-checksum",
+    "tcp-tx-checksum",
+    "udp-info",
+    "udp-rx-checksum",
+    "udp-tx-checksum"
+  ],
+  "features": {
+    "arp-auto-entry": {
+      "description": "Automatic ARP entry on outgoing traffic (upstream default); disabling defines NX_DISABLE_ARP_AUTO_ENTRY"
+    },
+    "arp-defend-by-reply": {
+      "description": "Defend the IP address by ARP reply (NX_ARP_DEFEND_BY_REPLY)"
+    },
+    "arp-info": {
+      "description": "ARP statistics (upstream default); disabling defines NX_DISABLE_ARP_INFO"
+    },
+    "assert": {
+      "description": "Internal assert checks (upstream default); disabling defines NX_DISABLE_ASSERT"
+    },
+    "bsd": {
+      "description": "BSD socket API wrapper (NX_BSD_ENABLE); the libc already provides timeval/fd_set/select — the upstream guards skip the header's own copies. Pulls in the upstream BSD bundle's companion switches and builds ThreadX with the per-thread bsd_errno slot",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "bsd-dns",
+            "dns-extended-rr-types",
+            "extended-notify-support"
+          ]
+        },
+        {
+          "name": "threadx",
+          "default-features": false,
+          "features": [
+            "bsd"
+          ]
+        }
+      ]
+    },
+    "bsd-dns": {
+      "description": "BSD DNS support (NX_BSD_ENABLE_DNS)"
+    },
+    "bsd-raw": {
+      "description": "BSD raw socket support (NX_BSD_RAW_SUPPORT)"
+    },
+    "bsd-raw-pppoe": {
+      "description": "BSD raw PPPOE support (NX_BSD_RAW_PPPOE_SUPPORT)"
+    },
+    "default-features": {
+      "description": "Upstream test configuration default_build_coverage (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-path-mtu-discovery",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "dhcp": {
+      "description": "Upstream test configuration dhcp_default_build_coverage (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "dhcp-client-user-create-packet-pool",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-path-mtu-discovery",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "dhcp-client-send-arp-probe": {
+      "description": "DHCP client sends an ARP probe before accepting an address (NX_DHCP_CLIENT_SEND_ARP_PROBE)"
+    },
+    "dhcp-client-user-create-packet-pool": {
+      "description": "The application creates the DHCP client packet pool (NX_DHCP_CLIENT_USER_CREATE_PACKET_POOL)"
+    },
+    "dhcp-restore": {
+      "description": "DHCP client state restore across reboots (NX_DHCP_CLIENT_RESTORE_STATE)"
+    },
+    "dns": {
+      "description": "Upstream test configuration dns_default_build_coverage (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "dns-client-clear-queue",
+            "dns-client-user-create-packet-pool",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-path-mtu-discovery",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "dns-cache": {
+      "description": "DNS client cache (NX_DNS_CACHE_ENABLE)"
+    },
+    "dns-client-clear-queue": {
+      "description": "Clear the DNS client queue on send (NX_DNS_CLIENT_CLEAR_QUEUE)"
+    },
+    "dns-client-user-create-packet-pool": {
+      "description": "The application creates the DNS client packet pool (NX_DNS_CLIENT_USER_CREATE_PACKET_POOL)"
+    },
+    "dns-extended-rr-types": {
+      "description": "Extended DNS resource record types (NX_DNS_ENABLE_EXTENDED_RR_TYPES)"
+    },
+    "dual-packet-pool": {
+      "description": "Auxiliary packet pool for control packets (NX_ENABLE_DUAL_PACKET_POOL)"
+    },
+    "error-checking": {
+      "description": "API parameter and state checking (upstream default); disabling defines NX_DISABLE_ERROR_CHECKING"
+    },
+    "extended-notify-support": {
+      "description": "Extended TCP disconnect/resume notify callbacks (NX_ENABLE_EXTENDED_NOTIFY_SUPPORT)"
+    },
+    "file-servers": {
+      "description": "Link FileX for the file-server protocol handlers (upstream default; NXD_ENABLE_FILE_SERVERS) — web HTTP/HTTP/FTP/TFTP servers and iperf drop out without it",
+      "dependencies": [
+        "filex"
+      ]
+    },
+    "fragment-immediate-assembly": {
+      "description": "Assemble fragments immediately on arrival (NX_FRAGMENT_IMMEDIATE_ASSEMBLY)"
+    },
+    "fragmentation": {
+      "description": "IP fragmentation support (upstream default); disabling defines NX_DISABLE_FRAGMENTATION"
+    },
+    "http-digest": {
+      "description": "HTTP digest authentication (NX_HTTP_DIGEST_ENABLE)"
+    },
+    "http-multipart": {
+      "description": "HTTP multipart handling (NX_HTTP_MULTIPART_ENABLE)"
+    },
+    "http-proxy": {
+      "description": "HTTP proxy client support (NX_ENABLE_HTTP_PROXY)"
+    },
+    "icmp-address-check": {
+      "description": "Reject ICMP requests to non-local addresses (NX_ENABLE_ICMP_ADDRESS_CHECK)"
+    },
+    "icmp-info": {
+      "description": "ICMP statistics (upstream default); disabling defines NX_DISABLE_ICMP_INFO"
+    },
+    "icmpv4-rx-checksum": {
+      "description": "ICMPv4 receive checksum (upstream default); disabling defines NX_DISABLE_ICMPV4_RX_CHECKSUM"
+    },
+    "icmpv4-tx-checksum": {
+      "description": "ICMPv4 transmit checksum (upstream default); disabling defines NX_DISABLE_ICMPV4_TX_CHECKSUM"
+    },
+    "icmpv6-error-message": {
+      "description": "ICMPv6 error messages (upstream default); disabling defines NX_DISABLE_ICMPV6_ERROR_MESSAGE"
+    },
+    "icmpv6-redirect-process": {
+      "description": "ICMPv6 redirect processing (upstream default); disabling defines NX_DISABLE_ICMPV6_REDIRECT_PROCESS"
+    },
+    "icmpv6-router-advertisement-process": {
+      "description": "ICMPv6 router advertisement processing (upstream default); disabling defines NX_DISABLE_ICMPV6_ROUTER_ADVERTISEMENT_PROCESS"
+    },
+    "icmpv6-router-solicitation": {
+      "description": "Send ICMPv6 router solicitations (upstream default); disabling defines NX_DISABLE_ICMPV6_ROUTER_SOLICITATION"
+    },
+    "icmpv6-rx-checksum": {
+      "description": "ICMPv6 receive checksum (upstream default); disabling defines NX_DISABLE_ICMPV6_RX_CHECKSUM"
+    },
+    "icmpv6-tx-checksum": {
+      "description": "ICMPv6 transmit checksum (upstream default); disabling defines NX_DISABLE_ICMPV6_TX_CHECKSUM"
+    },
+    "igmpv2": {
+      "description": "IGMPv2 support (upstream default); disabling defines NX_DISABLE_IGMPV2"
+    },
+    "interface-capability": {
+      "description": "Per-interface checksum capability offload flags (NX_ENABLE_INTERFACE_CAPABILITY)"
+    },
+    "ip-id-randomization": {
+      "description": "Randomize the IP header identification field (NX_ENABLE_IP_ID_RANDOMIZATION)"
+    },
+    "ip-info": {
+      "description": "IP statistics (upstream default); disabling defines NX_DISABLE_IP_INFO"
+    },
+    "ip-packet-filter": {
+      "description": "Application IP packet filter callback (NX_ENABLE_IP_PACKET_FILTER)"
+    },
+    "ip-raw-packet-all-stack": {
+      "description": "Deliver raw packets across all stack layers (NX_ENABLE_IP_RAW_PACKET_ALL_STACK)"
+    },
+    "ip-raw-packet-filter": {
+      "description": "Application raw-packet receive filter (NX_ENABLE_IP_RAW_PACKET_FILTER)"
+    },
+    "ip-rx-checksum": {
+      "description": "IP receive checksum (upstream default); disabling defines NX_DISABLE_IP_RX_CHECKSUM"
+    },
+    "ip-static-routing": {
+      "description": "Static routing table (NX_ENABLE_IP_STATIC_ROUTING)"
+    },
+    "ip-tx-checksum": {
+      "description": "IP transmit checksum (upstream default); disabling defines NX_DISABLE_IP_TX_CHECKSUM"
+    },
+    "ipv4": {
+      "description": "IPv4 processing (upstream default); disabling defines NX_DISABLE_IPV4"
+    },
+    "ipv6": {
+      "description": "IPv6 processing (upstream default; nx_api.h derives FEATURE_NX_IPV6 when not disabled); disabling defines NX_DISABLE_IPV6"
+    },
+    "ipv6-address-change-notify": {
+      "description": "IPv6 address change notification callback (NX_ENABLE_IPV6_ADDRESS_CHANGE_NOTIFY)"
+    },
+    "ipv6-dad": {
+      "description": "IPv6 duplicate address detection (upstream default); disabling defines NX_DISABLE_IPV6_DAD"
+    },
+    "ipv6-multicast": {
+      "description": "IPv6 multicast join (NX_ENABLE_IPV6_MULTICAST)"
+    },
+    "ipv6-path-mtu-discovery": {
+      "description": "IPv6 path MTU discovery (NX_ENABLE_IPV6_PATH_MTU_DISCOVERY)"
+    },
+    "ipv6-purge-unused-cache-entries": {
+      "description": "Periodically purge unused neighbor cache entries (upstream default); disabling defines NX_DISABLE_IPV6_PURGE_UNUSED_CACHE_ENTRIES"
+    },
+    "ipv6-stateless-autoconfig-control": {
+      "description": "Application control over IPv6 stateless autoconfiguration (NX_IPV6_STATELESS_AUTOCONFIG_CONTROL)"
+    },
+    "loopback-interface": {
+      "description": "Loopback interface (upstream default); disabling defines NX_DISABLE_LOOPBACK_INTERFACE"
+    },
+    "low-watermark": {
+      "description": "Packet pool low-watermark callbacks (NX_ENABLE_LOW_WATERMARK)"
+    },
+    "mdns-client": {
+      "description": "mDNS client (upstream default); disabling defines NX_MDNS_DISABLE_CLIENT"
+    },
+    "mdns-ipv6": {
+      "description": "mDNS over IPv6 (NX_MDNS_ENABLE_IPV6)"
+    },
+    "mdns-server": {
+      "description": "mDNS server (upstream default); disabling defines NX_MDNS_DISABLE_SERVER"
+    },
+    "nat": {
+      "description": "Network address translation (NX_NAT_ENABLE)"
+    },
+    "optimize": {
+      "description": "Upstream test configuration optimize_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-path-mtu-discovery",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "packet-chain": {
+      "description": "Chained packets (upstream default); disabling defines NX_DISABLE_PACKET_CHAIN and drops the nx_secure, MQTT, WebSocket and RTP sources, which hard-depend on chaining"
+    },
+    "packet-debug-info": {
+      "description": "Packet debug information (NX_ENABLE_PACKET_DEBUG_INFO)"
+    },
+    "packet-info": {
+      "description": "Packet statistics (upstream default); disabling defines NX_DISABLE_PACKET_INFO"
+    },
+    "ppp-compression": {
+      "description": "PPP protocol compression (NX_PPP_COMPRESSION_ENABLE)"
+    },
+    "ppp-pppoe": {
+      "description": "PPP over Ethernet (NX_PPP_PPPOE_ENABLE)"
+    },
+    "pppoe-client-initialize-driver": {
+      "description": "PPPoE client driver initialization (NX_PPPOE_CLIENT_INITIALIZE_DRIVER_ENABLE)"
+    },
+    "pppoe-server-initialize-driver": {
+      "description": "PPPoE server driver initialization (NX_PPPOE_SERVER_INITIALIZE_DRIVER_ENABLE)"
+    },
+    "pppoe-server-session-control": {
+      "description": "PPPoE server session control (NX_PPPOE_SERVER_SESSION_CONTROL_ENABLE)"
+    },
+    "rarp-info": {
+      "description": "RARP statistics (upstream default); disabling defines NX_DISABLE_RARP_INFO"
+    },
+    "reset-disconnect": {
+      "description": "TCP reset on disconnect (upstream default); disabling defines NX_DISABLE_RESET_DISCONNECT"
+    },
+    "rx-size-checking": {
+      "description": "Receive size checking (upstream default); disabling defines NX_DISABLE_RX_SIZE_CHECKING"
+    },
+    "secure": {
+      "description": "NetX Secure TLS (NX_SECURE_ENABLE; compiles in the nx_secure and crypto components)"
+    },
+    "source-address-check": {
+      "description": "Drop packets with spoofed source addresses (NX_ENABLE_SOURCE_ADDRESS_CHECK)"
+    },
+    "tcp-info": {
+      "description": "TCP statistics (upstream default); disabling defines NX_DISABLE_TCP_INFO"
+    },
+    "tcp-keepalive": {
+      "description": "TCP keepalive timers (NX_ENABLE_TCP_KEEPALIVE)"
+    },
+    "tcp-mss-check": {
+      "description": "Verify the peer's TCP MSS (NX_ENABLE_TCP_MSS_CHECK)"
+    },
+    "tcp-queue-depth-update-notify": {
+      "description": "TCP transmit queue depth notification (NX_ENABLE_TCP_QUEUE_DEPTH_UPDATE_NOTIFY)"
+    },
+    "tcp-rx-checksum": {
+      "description": "TCP receive checksum (upstream default); disabling defines NX_DISABLE_TCP_RX_CHECKSUM"
+    },
+    "tcp-tx-checksum": {
+      "description": "TCP transmit checksum (upstream default); disabling defines NX_DISABLE_TCP_TX_CHECKSUM"
+    },
+    "tcp-window-scaling": {
+      "description": "TCP window scaling (NX_ENABLE_TCP_WINDOW_SCALING)"
+    },
+    "tcpip-offload": {
+      "description": "TCP/IP hardware offload support (NX_ENABLE_TCPIP_OFFLOAD)"
+    },
+    "telnet-server-user-create-packet-pool": {
+      "description": "The application creates the Telnet server packet pool (NX_TELNET_SERVER_USER_CREATE_PACKET_POOL)"
+    },
+    "tsn": {
+      "description": "Upstream test configuration tsn_build_coverage (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-path-mtu-discovery",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum",
+            "vlan"
+          ]
+        }
+      ]
+    },
+    "udp-info": {
+      "description": "UDP statistics (upstream default); disabling defines NX_DISABLE_UDP_INFO"
+    },
+    "udp-rx-checksum": {
+      "description": "UDP receive checksum (upstream default); disabling defines NX_DISABLE_UDP_RX_CHECKSUM"
+    },
+    "udp-tx-checksum": {
+      "description": "UDP transmit checksum (upstream default); disabling defines NX_DISABLE_UDP_TX_CHECKSUM"
+    },
+    "v4": {
+      "description": "Upstream test configuration v4_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "low-watermark",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-debug-info",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v4-address-check": {
+      "description": "Upstream test configuration v4_address_check_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-address-check",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "source-address-check",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v4-dns-cache": {
+      "description": "Upstream test configuration v4_dns_cache_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "dns-cache",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v4-dual-pool": {
+      "description": "Upstream test configuration v4_dual_pool_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "dual-packet-pool",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v4-full": {
+      "description": "Upstream test configuration v4_full_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-defend-by-reply",
+            "arp-info",
+            "assert",
+            "bsd",
+            "bsd-dns",
+            "dhcp-client-send-arp-probe",
+            "dhcp-restore",
+            "dns-cache",
+            "dns-extended-rr-types",
+            "dual-packet-pool",
+            "error-checking",
+            "extended-notify-support",
+            "file-servers",
+            "fragment-immediate-assembly",
+            "fragmentation",
+            "http-multipart",
+            "http-proxy",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-packet-filter",
+            "ip-raw-packet-filter",
+            "ip-rx-checksum",
+            "ip-static-routing",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "low-watermark",
+            "mdns-client",
+            "mdns-server",
+            "nat",
+            "packet-chain",
+            "packet-debug-info",
+            "packet-info",
+            "ppp-compression",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-keepalive",
+            "tcp-mss-check",
+            "tcp-queue-depth-update-notify",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "tcp-window-scaling",
+            "telnet-server-user-create-packet-pool",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v4-link-cap": {
+      "description": "Upstream test configuration v4_link_cap_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "interface-capability",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "tcpip-offload",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v4-no-chain": {
+      "description": "Upstream test configuration v4_no_chain_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v4-no-check": {
+      "description": "Upstream test configuration v4_no_check_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v4-no-checksum": {
+      "description": "Upstream test configuration v4_no_checksum_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "igmpv2",
+            "ip-info",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "udp-info"
+          ]
+        }
+      ]
+    },
+    "v4-no-frag": {
+      "description": "Upstream test configuration v4_no_frag_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v4-no-reset-disconn": {
+      "description": "Upstream test configuration v4_no_reset_disconn_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v4-packet-pad": {
+      "description": "Upstream test configuration v4_packet_pad_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v4-physical-48": {
+      "description": "Upstream test configuration v4_physical_48_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "ppp-pppoe",
+            "pppoe-client-initialize-driver",
+            "pppoe-server-initialize-driver",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v4-small": {
+      "description": "Upstream test configuration v4_small_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "assert",
+            "file-servers",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "ip-id-randomization",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6": {
+      "description": "Upstream test configuration v6_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-address-change": {
+      "description": "Upstream test configuration v6_address_change_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-address-change-notify",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-bsd-raw": {
+      "description": "Upstream test configuration v6_bsd_raw_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "bsd",
+            "bsd-dns",
+            "bsd-raw",
+            "dns-extended-rr-types",
+            "error-checking",
+            "extended-notify-support",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-raw-packet-all-stack",
+            "ip-raw-packet-filter",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-dhcp-tahi": {
+      "description": "Upstream test configuration v6_dhcp_tahi_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-address-change-notify",
+            "ipv6-dad",
+            "ipv6-path-mtu-discovery",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-dual-pool": {
+      "description": "Upstream test configuration v6_dual_pool_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "dual-packet-pool",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-full": {
+      "description": "Upstream test configuration v6_full_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-defend-by-reply",
+            "arp-info",
+            "assert",
+            "bsd",
+            "bsd-dns",
+            "dhcp-client-send-arp-probe",
+            "dhcp-restore",
+            "dns-cache",
+            "dns-extended-rr-types",
+            "dual-packet-pool",
+            "error-checking",
+            "extended-notify-support",
+            "file-servers",
+            "fragment-immediate-assembly",
+            "fragmentation",
+            "http-digest",
+            "http-multipart",
+            "http-proxy",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "interface-capability",
+            "ip-info",
+            "ip-packet-filter",
+            "ip-raw-packet-all-stack",
+            "ip-raw-packet-filter",
+            "ip-rx-checksum",
+            "ip-static-routing",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-address-change-notify",
+            "ipv6-dad",
+            "ipv6-multicast",
+            "ipv6-path-mtu-discovery",
+            "ipv6-purge-unused-cache-entries",
+            "ipv6-stateless-autoconfig-control",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-ipv6",
+            "mdns-server",
+            "nat",
+            "packet-chain",
+            "packet-debug-info",
+            "packet-info",
+            "ppp-compression",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-keepalive",
+            "tcp-mss-check",
+            "tcp-queue-depth-update-notify",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "tcp-window-scaling",
+            "tcpip-offload",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-full-secure": {
+      "description": "Upstream test configuration v6_full_secure_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-defend-by-reply",
+            "arp-info",
+            "assert",
+            "bsd",
+            "bsd-dns",
+            "dhcp-client-send-arp-probe",
+            "dhcp-restore",
+            "dns-cache",
+            "dns-extended-rr-types",
+            "dual-packet-pool",
+            "error-checking",
+            "extended-notify-support",
+            "file-servers",
+            "fragment-immediate-assembly",
+            "fragmentation",
+            "http-digest",
+            "http-multipart",
+            "http-proxy",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "interface-capability",
+            "ip-info",
+            "ip-packet-filter",
+            "ip-raw-packet-all-stack",
+            "ip-raw-packet-filter",
+            "ip-rx-checksum",
+            "ip-static-routing",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-address-change-notify",
+            "ipv6-dad",
+            "ipv6-multicast",
+            "ipv6-path-mtu-discovery",
+            "ipv6-purge-unused-cache-entries",
+            "ipv6-stateless-autoconfig-control",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-ipv6",
+            "mdns-server",
+            "nat",
+            "packet-chain",
+            "packet-debug-info",
+            "packet-info",
+            "ppp-compression",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "secure",
+            "tcp-info",
+            "tcp-keepalive",
+            "tcp-mss-check",
+            "tcp-queue-depth-update-notify",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "tcp-window-scaling",
+            "tcpip-offload",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-link-cap": {
+      "description": "Upstream test configuration v6_link_cap_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "interface-capability",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-multicast": {
+      "description": "Upstream test configuration v6_multicast_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-multicast",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-no-chain": {
+      "description": "Upstream test configuration v6_no_chain_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-server",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-no-check": {
+      "description": "Upstream test configuration v6_no_check_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-path-mtu-discovery",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-no-checksum": {
+      "description": "Upstream test configuration v6_no_checksum_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "igmpv2",
+            "ip-info",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "udp-info"
+          ]
+        }
+      ]
+    },
+    "v6-no-dad": {
+      "description": "Upstream test configuration v6_no_dad_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-no-frag": {
+      "description": "Upstream test configuration v6_no_frag_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-no-icmpv6-error": {
+      "description": "Upstream test configuration v6_no_icmpv6_error_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-no-reset-disconn": {
+      "description": "Upstream test configuration v6_no_reset_disconn_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-path-mtu-discovery",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-no-rs": {
+      "description": "Upstream test configuration v6_no_rs_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "ipv6-stateless-autoconfig-control",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-only": {
+      "description": "Upstream test configuration v6_only_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-only-link-cap": {
+      "description": "Upstream test configuration v6_only_link_cap_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "interface-capability",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-packet-pad": {
+      "description": "Upstream test configuration v6_packet_pad_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-physical-48": {
+      "description": "Upstream test configuration v6_physical_48_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "packet-chain",
+            "packet-info",
+            "ppp-pppoe",
+            "pppoe-client-initialize-driver",
+            "pppoe-server-initialize-driver",
+            "pppoe-server-session-control",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-pmtu-no-frag": {
+      "description": "Upstream test configuration v6_pmtu_no_frag_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "ipv6-path-mtu-discovery",
+            "ipv6-purge-unused-cache-entries",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-small": {
+      "description": "Upstream test configuration v6_small_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "assert",
+            "file-servers",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-id-randomization",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "mdns-client",
+            "packet-chain",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "v6-small-nd-cache": {
+      "description": "Upstream test configuration v6_small_nd_cache_build (install with default-features:false for an exact match; value knobs and the TX_*/TAHI test switches are not port features)",
+      "dependencies": [
+        {
+          "name": "netxduo",
+          "default-features": false,
+          "features": [
+            "arp-auto-entry",
+            "arp-info",
+            "assert",
+            "error-checking",
+            "file-servers",
+            "fragmentation",
+            "icmp-info",
+            "icmpv4-rx-checksum",
+            "icmpv4-tx-checksum",
+            "icmpv6-error-message",
+            "icmpv6-redirect-process",
+            "icmpv6-router-advertisement-process",
+            "icmpv6-router-solicitation",
+            "icmpv6-rx-checksum",
+            "icmpv6-tx-checksum",
+            "igmpv2",
+            "ip-info",
+            "ip-rx-checksum",
+            "ip-tx-checksum",
+            "ipv4",
+            "ipv6",
+            "ipv6-dad",
+            "loopback-interface",
+            "mdns-client",
+            "mdns-server",
+            "packet-chain",
+            "packet-info",
+            "rarp-info",
+            "reset-disconnect",
+            "rx-size-checking",
+            "tcp-info",
+            "tcp-rx-checksum",
+            "tcp-tx-checksum",
+            "udp-info",
+            "udp-rx-checksum",
+            "udp-tx-checksum"
+          ]
+        }
+      ]
+    },
+    "vlan": {
+      "description": "VLAN support (NX_ENABLE_VLAN)"
+    }
+  }
+}

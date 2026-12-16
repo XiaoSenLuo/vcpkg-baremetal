@@ -1,0 +1,362 @@
+/***************************************************************************
+ * Copyright (c) 2026-present Eclipse ThreadX contributors
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the MIT License which is available at
+ * https://opensource.org/licenses/MIT.
+ *
+ * SPDX-License-Identifier: MIT
+ **************************************************************************/
+
+/* Generated from the netxduo port features (one boolean NX_* switch per
+ * feature); consumed through NX_INCLUDE_USER_DEFINE_FILE. */
+
+#ifndef NX_USER_H
+#define NX_USER_H
+
+/* arp-defend-by-reply */
+#cmakedefine NX_ARP_DEFEND_BY_REPLY 1
+
+/* bsd */
+#cmakedefine NX_BSD_ENABLE 1
+
+/* bsd-dns */
+#cmakedefine NX_BSD_ENABLE_DNS 1
+
+/* bsd-raw */
+#cmakedefine NX_BSD_RAW_SUPPORT 1
+
+/* bsd-raw-pppoe */
+#cmakedefine NX_BSD_RAW_PPPOE_SUPPORT 1
+
+/* dhcp-client-send-arp-probe */
+#cmakedefine NX_DHCP_CLIENT_SEND_ARP_PROBE 1
+
+/* dhcp-client-user-create-packet-pool */
+#cmakedefine NX_DHCP_CLIENT_USER_CREATE_PACKET_POOL 1
+
+/* dhcp-restore */
+#cmakedefine NX_DHCP_CLIENT_RESTORE_STATE 1
+
+/* dns-cache */
+#cmakedefine NX_DNS_CACHE_ENABLE 1
+
+/* dns-client-clear-queue */
+#cmakedefine NX_DNS_CLIENT_CLEAR_QUEUE 1
+
+/* dns-client-user-create-packet-pool */
+#cmakedefine NX_DNS_CLIENT_USER_CREATE_PACKET_POOL 1
+
+/* dns-extended-rr-types */
+#cmakedefine NX_DNS_ENABLE_EXTENDED_RR_TYPES 1
+
+/* dual-packet-pool */
+#cmakedefine NX_ENABLE_DUAL_PACKET_POOL 1
+
+/* extended-notify-support */
+#cmakedefine NX_ENABLE_EXTENDED_NOTIFY_SUPPORT 1
+
+/* fragment-immediate-assembly */
+#cmakedefine NX_FRAGMENT_IMMEDIATE_ASSEMBLY 1
+
+/* http-digest */
+#cmakedefine NX_HTTP_DIGEST_ENABLE 1
+
+/* http-multipart */
+#cmakedefine NX_HTTP_MULTIPART_ENABLE 1
+
+/* http-proxy */
+#cmakedefine NX_ENABLE_HTTP_PROXY 1
+
+/* icmp-address-check */
+#cmakedefine NX_ENABLE_ICMP_ADDRESS_CHECK 1
+
+/* interface-capability */
+#cmakedefine NX_ENABLE_INTERFACE_CAPABILITY 1
+
+/* ip-id-randomization */
+#cmakedefine NX_ENABLE_IP_ID_RANDOMIZATION 1
+
+/* ip-packet-filter */
+#cmakedefine NX_ENABLE_IP_PACKET_FILTER 1
+
+/* ip-raw-packet-all-stack */
+#cmakedefine NX_ENABLE_IP_RAW_PACKET_ALL_STACK 1
+
+/* ip-raw-packet-filter */
+#cmakedefine NX_ENABLE_IP_RAW_PACKET_FILTER 1
+
+/* ip-static-routing */
+#cmakedefine NX_ENABLE_IP_STATIC_ROUTING 1
+
+/* ipv6-address-change-notify */
+#cmakedefine NX_ENABLE_IPV6_ADDRESS_CHANGE_NOTIFY 1
+
+/* ipv6-multicast */
+#cmakedefine NX_ENABLE_IPV6_MULTICAST 1
+
+/* ipv6-path-mtu-discovery */
+#cmakedefine NX_ENABLE_IPV6_PATH_MTU_DISCOVERY 1
+
+/* ipv6-stateless-autoconfig-control */
+#cmakedefine NX_IPV6_STATELESS_AUTOCONFIG_CONTROL 1
+
+/* low-watermark */
+#cmakedefine NX_ENABLE_LOW_WATERMARK 1
+
+/* mdns-ipv6 */
+#cmakedefine NX_MDNS_ENABLE_IPV6 1
+
+/* nat */
+#cmakedefine NX_NAT_ENABLE 1
+
+/* packet-debug-info */
+#cmakedefine NX_ENABLE_PACKET_DEBUG_INFO 1
+
+/* ppp-compression */
+#cmakedefine NX_PPP_COMPRESSION_ENABLE 1
+
+/* ppp-pppoe */
+#cmakedefine NX_PPP_PPPOE_ENABLE 1
+
+/* pppoe-client-initialize-driver */
+#cmakedefine NX_PPPOE_CLIENT_INITIALIZE_DRIVER_ENABLE 1
+
+/* pppoe-server-initialize-driver */
+#cmakedefine NX_PPPOE_SERVER_INITIALIZE_DRIVER_ENABLE 1
+
+/* pppoe-server-session-control */
+#cmakedefine NX_PPPOE_SERVER_SESSION_CONTROL_ENABLE 1
+
+/* secure */
+#cmakedefine NX_SECURE_ENABLE 1
+
+/* source-address-check */
+#cmakedefine NX_ENABLE_SOURCE_ADDRESS_CHECK 1
+
+/* tcp-keepalive */
+#cmakedefine NX_ENABLE_TCP_KEEPALIVE 1
+
+/* tcp-mss-check */
+#cmakedefine NX_ENABLE_TCP_MSS_CHECK 1
+
+/* tcp-queue-depth-update-notify */
+#cmakedefine NX_ENABLE_TCP_QUEUE_DEPTH_UPDATE_NOTIFY 1
+
+/* tcp-window-scaling */
+#cmakedefine NX_ENABLE_TCP_WINDOW_SCALING 1
+
+/* tcpip-offload */
+#cmakedefine NX_ENABLE_TCPIP_OFFLOAD 1
+
+/* telnet-server-user-create-packet-pool */
+#cmakedefine NX_TELNET_SERVER_USER_CREATE_PACKET_POOL 1
+
+/* vlan */
+#cmakedefine NX_ENABLE_VLAN 1
+
+/* arp-auto-entry */
+#cmakedefine NX_DISABLE_ARP_AUTO_ENTRY 1
+
+/* arp-info */
+#cmakedefine NX_DISABLE_ARP_INFO 1
+
+/* assert */
+#cmakedefine NX_DISABLE_ASSERT 1
+
+/* error-checking */
+#cmakedefine NX_DISABLE_ERROR_CHECKING 1
+
+/* fragmentation */
+#cmakedefine NX_DISABLE_FRAGMENTATION 1
+
+/* icmp-info */
+#cmakedefine NX_DISABLE_ICMP_INFO 1
+
+/* icmpv4-rx-checksum */
+#cmakedefine NX_DISABLE_ICMPV4_RX_CHECKSUM 1
+
+/* icmpv4-tx-checksum */
+#cmakedefine NX_DISABLE_ICMPV4_TX_CHECKSUM 1
+
+/* icmpv6-error-message */
+#cmakedefine NX_DISABLE_ICMPV6_ERROR_MESSAGE 1
+
+/* icmpv6-redirect-process */
+#cmakedefine NX_DISABLE_ICMPV6_REDIRECT_PROCESS 1
+
+/* icmpv6-router-advertisement-process */
+#cmakedefine NX_DISABLE_ICMPV6_ROUTER_ADVERTISEMENT_PROCESS 1
+
+/* icmpv6-router-solicitation */
+#cmakedefine NX_DISABLE_ICMPV6_ROUTER_SOLICITATION 1
+
+/* icmpv6-rx-checksum */
+#cmakedefine NX_DISABLE_ICMPV6_RX_CHECKSUM 1
+
+/* icmpv6-tx-checksum */
+#cmakedefine NX_DISABLE_ICMPV6_TX_CHECKSUM 1
+
+/* igmpv2 */
+#cmakedefine NX_DISABLE_IGMPV2 1
+
+/* ip-info */
+#cmakedefine NX_DISABLE_IP_INFO 1
+
+/* ip-rx-checksum */
+#cmakedefine NX_DISABLE_IP_RX_CHECKSUM 1
+
+/* ip-tx-checksum */
+#cmakedefine NX_DISABLE_IP_TX_CHECKSUM 1
+
+/* ipv4 */
+#cmakedefine NX_DISABLE_IPV4 1
+
+/* ipv6 */
+#cmakedefine NX_DISABLE_IPV6 1
+
+/* ipv6-dad */
+#cmakedefine NX_DISABLE_IPV6_DAD 1
+
+/* ipv6-purge-unused-cache-entries */
+#cmakedefine NX_DISABLE_IPV6_PURGE_UNUSED_CACHE_ENTRIES 1
+
+/* loopback-interface */
+#cmakedefine NX_DISABLE_LOOPBACK_INTERFACE 1
+
+/* mdns-client */
+#cmakedefine NX_MDNS_DISABLE_CLIENT 1
+
+/* mdns-server */
+#cmakedefine NX_MDNS_DISABLE_SERVER 1
+
+/* packet-chain */
+#cmakedefine NX_DISABLE_PACKET_CHAIN 1
+
+/* packet-info */
+#cmakedefine NX_DISABLE_PACKET_INFO 1
+
+/* rarp-info */
+#cmakedefine NX_DISABLE_RARP_INFO 1
+
+/* reset-disconnect */
+#cmakedefine NX_DISABLE_RESET_DISCONNECT 1
+
+/* rx-size-checking */
+#cmakedefine NX_DISABLE_RX_SIZE_CHECKING 1
+
+/* tcp-info */
+#cmakedefine NX_DISABLE_TCP_INFO 1
+
+/* tcp-rx-checksum */
+#cmakedefine NX_DISABLE_TCP_RX_CHECKSUM 1
+
+/* tcp-tx-checksum */
+#cmakedefine NX_DISABLE_TCP_TX_CHECKSUM 1
+
+/* udp-info */
+#cmakedefine NX_DISABLE_UDP_INFO 1
+
+/* udp-rx-checksum */
+#cmakedefine NX_DISABLE_UDP_RX_CHECKSUM 1
+
+/* udp-tx-checksum */
+#cmakedefine NX_DISABLE_UDP_TX_CHECKSUM 1
+
+/* bsd: the arm-none-eabi libc (picolibc/newlib) already provides struct
+ * timeval, fd_set and select — these upstream test-build guards make
+ * nxd_bsd.h skip its own conflicting definitions */
+#ifdef NX_BSD_ENABLE
+#define __suseconds_t_defined
+#define _STRUCT_TIMEVAL
+#define _SYS_SELECT_H
+#endif
+
+
+#ifndef NX_ARP_EXPIRATION_RATE
+#define NX_ARP_EXPIRATION_RATE 5
+#endif /* NX_ARP_EXPIRATION_RATE */
+
+#ifndef NX_BSD_SOCKET_QUEUE_MAX
+#define NX_BSD_SOCKET_QUEUE_MAX 20
+#endif /* NX_BSD_SOCKET_QUEUE_MAX */
+
+#ifndef NX_DHCP_CLIENT_MAX_RECORDS
+#define NX_DHCP_CLIENT_MAX_RECORDS 2
+#endif /* NX_DHCP_CLIENT_MAX_RECORDS */
+
+#ifndef NX_INTERFACE_CAPABILITY
+#define NX_INTERFACE_CAPABILITY NX_INTERFACE_CAPABILITY_IPV4_RX_CHECKSUM|NX_INTERFACE_CAPABILITY_TCP_RX_CHECKSUM|NX_INTERFACE_CAPABILITY_UDP_RX_CHECKSUM|NX_INTERFACE_CAPABILITY_ICMPV4_RX_CHECKSUM|NX_INTERFACE_CAPABILITY_ICMPV6_RX_CHECKSUM|NX_INTERFACE_CAPABILITY_IGMP_RX_CHECKSUM
+/* alternative: NX_INTERFACE_CAPABILITY=NX_INTERFACE_CAPABILITY_IPV4_TX_CHECKSUM|NX_INTERFACE_CAPABILITY_TCP_TX_CHECKSUM|NX_INTERFACE_CAPABILITY_UDP_TX_CHECKSUM|NX_INTERFACE_CAPABILITY_ICMPV4_TX_CHECKSUM|NX_INTERFACE_CAPABILITY_ICMPV6_TX_CHECKSUM|NX_INTERFACE_CAPABILITY_IGMP_TX_CHECKSUM|NX_INTERFACE_CAPABILITY_IPV4_RX_CHECKSUM|NX_INTERFACE_CAPABILITY_TCP_RX_CHECKSUM|NX_INTERFACE_CAPABILITY_UDP_RX_CHECKSUM|NX_INTERFACE_CAPABILITY_ICMPV4_RX_CHECKSUM|NX_INTERFACE_CAPABILITY_ICMPV6_RX_CHECKSUM|NX_INTERFACE_CAPABILITY_IGMP_RX_CHECKSUM */
+#endif /* NX_INTERFACE_CAPABILITY */
+
+#ifndef NX_IPV6_DESTINATION_TABLE_SIZE
+#define NX_IPV6_DESTINATION_TABLE_SIZE 32
+#endif /* NX_IPV6_DESTINATION_TABLE_SIZE */
+
+#ifndef NX_IPV6_NEIGHBOR_CACHE_SIZE
+#define NX_IPV6_NEIGHBOR_CACHE_SIZE 32
+/* alternative: NX_IPV6_NEIGHBOR_CACHE_SIZE=8 */
+#endif /* NX_IPV6_NEIGHBOR_CACHE_SIZE */
+
+#ifndef NX_IPV6_PREFIX_LIST_TABLE_SIZE
+#define NX_IPV6_PREFIX_LIST_TABLE_SIZE 4
+#endif /* NX_IPV6_PREFIX_LIST_TABLE_SIZE */
+
+#ifndef NX_MAX_PHYSICAL_INTERFACES
+#define NX_MAX_PHYSICAL_INTERFACES 4
+#endif /* NX_MAX_PHYSICAL_INTERFACES */
+
+#ifndef NX_PACKET_ALIGNMENT
+#define NX_PACKET_ALIGNMENT 64
+#endif /* NX_PACKET_ALIGNMENT */
+
+#ifndef NX_PACKET_HEADER_PAD
+#define NX_PACKET_HEADER_PAD 4
+#endif /* NX_PACKET_HEADER_PAD */
+
+#ifndef NX_PHYSICAL_HEADER
+#define NX_PHYSICAL_HEADER 48
+#endif /* NX_PHYSICAL_HEADER */
+
+#ifndef NX_PPP_MAX_IPCP_PROTOCOL_RETRIES
+#define NX_PPP_MAX_IPCP_PROTOCOL_RETRIES 5
+#endif /* NX_PPP_MAX_IPCP_PROTOCOL_RETRIES */
+
+#ifndef NX_PPP_MAX_LCP_PROTOCOL_RETRIES
+#define NX_PPP_MAX_LCP_PROTOCOL_RETRIES 5
+#endif /* NX_PPP_MAX_LCP_PROTOCOL_RETRIES */
+
+#ifndef NX_TCP_ACK_EVERY_N_PACKETS
+#define NX_TCP_ACK_EVERY_N_PACKETS 1
+#endif /* NX_TCP_ACK_EVERY_N_PACKETS */
+
+#ifndef NX_TCP_KEEPALIVE_INITIAL
+#define NX_TCP_KEEPALIVE_INITIAL 60
+#endif /* NX_TCP_KEEPALIVE_INITIAL */
+
+#ifndef NX_TCP_KEEPALIVE_RETRY
+#define NX_TCP_KEEPALIVE_RETRY 10
+#endif /* NX_TCP_KEEPALIVE_RETRY */
+
+#ifndef NX_TCP_MSS_MINIMUM
+#define NX_TCP_MSS_MINIMUM 32
+#endif /* NX_TCP_MSS_MINIMUM */
+
+#ifndef NX_TELNET_ACTIVITY_TIMEOUT
+#define NX_TELNET_ACTIVITY_TIMEOUT 10
+#endif /* NX_TELNET_ACTIVITY_TIMEOUT */
+
+#ifndef NX_TELNET_MAX_CLIENTS
+#define NX_TELNET_MAX_CLIENTS 2
+#endif /* NX_TELNET_MAX_CLIENTS */
+
+#ifndef NX_TELNET_TIMEOUT_PERIOD
+#define NX_TELNET_TIMEOUT_PERIOD 2
+#endif /* NX_TELNET_TIMEOUT_PERIOD */
+
+// user override configuration: the included file
+// overrides knobs with #undef CFG_XXX followed by #define CFG_XXX <value>
+@NX_INCLUDE_CUSTOM_CONF_FILE@
+
+#endif /* NX_USER_H */
