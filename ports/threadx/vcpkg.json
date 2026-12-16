@@ -1,7 +1,7 @@
 {
   "name": "threadx",
   "version": "6.5.2",
-  "port-version": 6,
+  "port-version": 7,
   "description": "Embedded real-time operating system (Azure RTOS / Eclipse ThreadX)",
   "homepage": "https://github.com/eclipse-threadx/ThreadX",
   "license": "MIT",
@@ -25,6 +25,9 @@
   "features": {
     "block-pool-performance-info": {
       "description": "TX_BLOCK_POOL_ENABLE_PERFORMANCE_INFO: collect block-pool performance information"
+    },
+    "bsd": {
+      "description": "Append the per-thread bsd_errno slot NetX Duo's BSD layer requires (TX_THREAD_USER_EXTENSION; the FreeRTOS-compat task-handle field stays)"
     },
     "byte-pool-performance-info": {
       "description": "TX_BYTE_POOL_ENABLE_PERFORMANCE_INFO: collect byte-pool performance information"

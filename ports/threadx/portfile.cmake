@@ -97,6 +97,7 @@ endif()
 vcpkg_check_features(
     OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
+        bsd TX_BSD_THREAD_EXTENSION
         block-pool-performance-info TX_BLOCK_POOL_ENABLE_PERFORMANCE_INFO
         byte-pool-performance-info TX_BYTE_POOL_ENABLE_PERFORMANCE_INFO
         const-names TX_ENABLE_CONST_NAMES

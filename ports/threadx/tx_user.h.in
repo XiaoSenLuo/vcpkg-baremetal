@@ -92,8 +92,15 @@
 
 /* the FreeRTOS compatibility layer stores its task handle in this required
    TX_THREAD extension field (utility/rtos_compatibility_layers/FreeRTOS/
-   readme.md); unused by the plain kernel */
-#define TX_THREAD_USER_EXTENSION VOID *txfr_thread_ptr;
+   readme.md); unused by the plain kernel. The bsd feature appends the
+   per-thread errno slot NetX Duo's BSD layer accesses (its upstream test
+   tx_user.h does the same) into the same extension slot */
+#cmakedefine TX_BSD_THREAD_EXTENSION
+#ifdef TX_BSD_THREAD_EXTENSION
+#define TX_THREAD_USER_EXTENSION VOID *txfr_thread_ptr; int bsd_errno;
+#else
+#define TX_THREAD_USER_EXTENSION VOID *txfr_thread_ptr
+#endif
 
 /* the port always defines the tick rate (upstream default would be 100);
    the tick-100-per-second feature selects 100 instead of the port default */
