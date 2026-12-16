@@ -82,11 +82,43 @@ string(REPLACE "=OFF" "=false" FEATURE_OPTIONS "${FEATURE_OPTIONS}")
 
 set(OPTIONS -Dtests=false -Dspecsdir=lib)
 
+vcpkg_cmake_get_vars(cmake_vars_file)
+include("${cmake_vars_file}")
+
+# ${VCPKG_DETECTED_CMAKE_C_COMPILER} -mcpu=${ARM_NONE_EABI_CPU} -mfloat-abi=${ARM_NONE_EABI_FLOAT_ABI} --print-multi-directory
+if(multilib AND NOT DEFINED PICOLIBC_MULTILIB_LIST)
+    set(_command_args)
+    if(NOT "${ARM_NONE_EABI_CPU}" STREQUAL "")
+        set(_command_args ${_command_args} -mcpu=${ARM_NONE_EABI_CPU})
+    endif()
+    if(NOT "${ARM_NONE_EABI_FPU}" STREQUAL "")
+        set(_command_args ${_command_args} -mfpu=${ARM_NONE_EABI_FPU})
+    endif()
+    if(NOT "${ARM_NONE_EABI_FLOAT_ABI}" STREQUAL "")
+        set(_command_args ${_command_args} -mfloat-abi=${ARM_NONE_EABI_FLOAT_ABI})
+    endif()
+    if(NOT "${_command_args}" STREQUAL "")
+        vcpkg_execute_required_process(
+            COMMAND ${VCPKG_DETECTED_CMAKE_C_COMPILER} ${_command_args} --print-multi-directory
+            ALLOW_IN_DOWNLOAD_MODE
+            OUTPUT_STRIP_TRAILING_WHITESPACE
+            WORKING_DIRECTORY ${CURRENT_BUILDTREES_DIR}
+            OUTPUT_VARIABLE MULTILIB
+            ERROR_VARIABLE MULTILIB_ERR
+            LOGNAME check-multilib-${TARGET_TRIPLET}
+        )
+        if(NOT MULTILIB_ERR)
+            string(REGEX REPLACE "\r\n|\r|\n" "," PICOLIBC_MULTILIB_LIST "${MULTILIB}")
+        endif()
+    endif()
+endif()
+
 # The multilib set can be narrowed from the triplet file: set
 # PICOLIBC_MULTILIB_LIST and/or VCPKG_PICOLIBC_MULTILIB_EXCLUDE as CMake
 # lists of multilib directory names as printed by
 # "arm-none-eabi-gcc --print-multi-lib" (exclude matches substrings).
 if(DEFINED PICOLIBC_MULTILIB_LIST AND NOT PICOLIBC_MULTILIB_LIST STREQUAL "")
+    message(STATUS "multilib: ${PICOLIBC_MULTILIB_LIST}")
     list(JOIN PICOLIBC_MULTILIB_LIST "," _multilib_list)
     list(APPEND OPTIONS "-Dmultilib-list=${_multilib_list}")
 endif()
