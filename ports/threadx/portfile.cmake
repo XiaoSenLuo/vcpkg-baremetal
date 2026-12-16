@@ -153,14 +153,15 @@ endif()
 
 # generate tx_user.h from the feature variables; upstream copies TX_USER_FILE
 # verbatim into its include path, so hand it the configured file
-if(DEFINED THREADX_CUSTOM_USER_FILE AND EXISTS "${THREADX_CUSTOM_USER_FILE}")
-    file(COPY_FILE "${THREADX_CUSTOM_USER_FILE}" "${CURRENT_BUILDTREES_DIR}/tx_user.h")
-else()
-    configure_file("${CMAKE_CURRENT_LIST_DIR}/tx_user.h.in" "${CURRENT_BUILDTREES_DIR}/tx_user.h")
+if(DEFINED THREADX_CUSTOM_CONF_FILE AND EXISTS "${THREADX_CUSTOM_CONF_FILE}")
+    file(COPY_FILE "${THREADX_CUSTOM_CONF_FILE}" "${SOURCE_PATH}/common/inc/tx_custom.h")
+    set(TX_INCLUDE_CUSTOM_CONF_FILE "#include \"tx_custom.h\"")
 endif()
+configure_file("${CMAKE_CURRENT_LIST_DIR}/tx_user.h.in" "${SOURCE_PATH}/tx_user.h")
 
 set(_tx_option "")
 if(DEFINED THREADX_CUSTOM_PORT AND EXISTS "${THREADX_CUSTOM_PORT}")
+    file(MAKE_DIRECTORY "${SOURCE_PATH}/custom_port")
     file(COPY "${THREADX_CUSTOM_PORT}" DESTINATION "${SOURCE_PATH}/custom_port")
     string(APPEND _tx_option "-DTHREADX_CUSTOM_PORT=custom_port")
 endif()
@@ -183,7 +184,7 @@ vcpkg_cmake_configure(
     OPTIONS
         "-DTHREADX_ARCH=${THREADX_ARCH}"
         "-DTHREADX_TOOLCHAIN=gnu"
-        "-DTX_USER_FILE=${CURRENT_BUILDTREES_DIR}/tx_user.h"
+        "-DTX_USER_FILE=${SOURCE_PATH}/tx_user.h"
         ${_tx_option}
 )
 

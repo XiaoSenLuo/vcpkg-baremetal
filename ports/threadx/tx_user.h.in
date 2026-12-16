@@ -106,4 +106,8 @@
    the tick-100-per-second feature selects 100 instead of the port default */
 #define TX_TIMER_TICKS_PER_SECOND @TX_TIMER_TICKS_PER_SECOND@
 
+// user override configuration: the included file
+// overrides knobs with #undef CFG_XXX followed by #define CFG_XXX <value>
+@TX_INCLUDE_CUSTOM_CONF_FILE@
+
 #endif

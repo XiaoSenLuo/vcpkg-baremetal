@@ -11,5 +11,5 @@ The ThreadX port directory is selected from ARM_NONE_EABI_CPU
 
 Optional configuration (set in the triplet):
 
-    set(THREADX_CUSTOM_USER_FILE "/path/to/user/tx_user.h")
+    set(THREADX_CUSTOM_CONF_FILE "/path/to/user/tx_user.h")
     set(THREADX_CUSTOM_PORT "/path/to/user/custom_port")
