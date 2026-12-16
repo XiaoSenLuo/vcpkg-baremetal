@@ -1,6 +1,7 @@
 {
   "name": "filex",
   "version": "6.5.2",
+  "port-version": 1,
   "description": "FileX FAT12/16/32/exFAT-compatible file system for Eclipse ThreadX",
   "homepage": "https://github.com/eclipse-threadx/filex",
   "license": "MIT",

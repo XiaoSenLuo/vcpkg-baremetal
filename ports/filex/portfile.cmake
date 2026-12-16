@@ -43,9 +43,9 @@ vcpkg_check_features(
 
 set(_fx_option "")
 
-if(DEFINED FILEX_CUSTOM_USER_FILE AND EXISTS "${FILEX_CUSTOM_USER_FILE}")
-    file(COPY_FILE "${FILEX_CUSTOM_USER_FILE}" "${SOURCE_PATH}/common/inc/fx_custom.h")
-else()
+if(DEFINED FILEX_CUSTOM_CONF_FILE AND EXISTS "${FILEX_CUSTOM_CONF_FILE}")
+    file(COPY_FILE "${FILEX_CUSTOM_CONF_FILE}" "${SOURCE_PATH}/common/inc/fx_custom.h")
+    set(FX_INCLUDE_CUSTOM_CONF_FILE "#include \"fx_custom.h\"")
 endif()
 
 if(DEFINED FILEX_CUSTOM_PORT AND EXISTS "${FILEX_CUSTOM_PORT}")

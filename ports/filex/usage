@@ -14,5 +14,5 @@ On bare-metal targets the generic port headers are used.
 
 Optional configuration (set in the triplet):
 
-    set(FILEX_CUSTOM_USER_FILE "/path/to/user/fx_user.h")
+    set(FILEX_CUSTOM_CONF_FILE "/path/to/user/fx_user.h")
     set(FILEX_CUSTOM_PORT "/path/to/user/custom_port")
