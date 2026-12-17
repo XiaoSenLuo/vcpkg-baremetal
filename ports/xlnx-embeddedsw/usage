@@ -1,0 +1,15 @@
+xlnx-embeddedsw provides the platform BSP as one static library:
+
+    { "dependencies": [{ "name": "xlnx-embeddedsw", "features": ["zynq"] }] },
+    find_package(xlnx-embeddedsw CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::xlnx::xil)
+
+Select exactly one platform feature for the triplet core: zynq (a9),
+zynqmp (a53/r5), versal (a72/a78/r5/r52), versalnet (a78/r52). Override
+single xparameters.h values through the triplet:
+
+    set(XLNX_EMBEDDEDSW_CUSTOM_CONF_FILE "/path/to/xparameters_custom.h")
+
+crt/syscall (defaults) add the upstream startup files and newlib syscall
+stubs to libxil; drop them to supply your own (e.g. picolibc semihost).
+PL drivers, FreeRTOS and lwIP are not included — use the overlay ports.

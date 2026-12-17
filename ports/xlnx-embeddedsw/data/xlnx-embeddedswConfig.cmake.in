@@ -1,0 +1,11 @@
+# xlnx-embeddedsw consumer package: provides unofficial::xlnx::xil — the
+# platform BSP (standalone + the SoC generation's PS drivers) as one static
+# library with upstream's archive name, with one import location per
+# configuration. The platform stamp and every peripheral base address ride
+# inside the installed xparameters.h.
+
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/xlnx-embeddedsw-targets.cmake")
+
+set(XLNX_EMBEDDEDSW_VERSION "@PROJECT_VERSION@")

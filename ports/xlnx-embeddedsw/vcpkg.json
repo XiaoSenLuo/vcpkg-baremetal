@@ -1,0 +1,38 @@
+{
+  "name": "xlnx-embeddedsw",
+  "version": "2026.2",
+  "description": "Xilinx embeddedsw platform BSP: the standalone sources and every PS driver of the selected SoC generation (zynq / zynqmp / versal / versalnet) in one libxil.a",
+  "homepage": "https://github.com/Xilinx/embeddedsw",
+  "license": "MIT",
+  "supports": "arm",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "features": {
+    "zynq": {
+      "description": "Zynq-7000 (Cortex-A9): SCU/GIC, DMAC, GEM, GPIO/I2C/SPI/CAN/QSPI/NAND/SD/USB/UART/TTC/XADC/WDT — PS drivers only, no PL"
+    },
+    "zynqmp": {
+      "description": "Zynq UltraScale+ (Cortex-A53/R5): GIC-400, GEMx3, GPIO/I2C/CAN/QSPI/NAND/SD/USB3/UART/TTC/SysMon/RTC/DDR/IPI/ADMA — PS drivers only"
+    },
+    "versal": {
+      "description": "Versal (Cortex-A72/A78/R5/R52): LPD/FPD/PMC peripherals (UART, I3C, OSPI, SD, TTC, SysMon/PMon, RTC, IPI, DDR MC, clock/reset, TRNG) — PS drivers only"
+    },
+    "versalnet": {
+      "description": "Versal Net (Cortex-A78/R52): the versal peripheral set plus the PSX TRNG hard block — PS drivers only"
+    },
+    "crt": {
+      "description": "Compile the upstream startup files (boot.S, xil-crt0.S, the vector table and the MMU translation table) into libxil (upstream default). Without it the application supplies its own startup — e.g. a picolibc crt0 — and links libxil purely as a peripheral library"
+    },
+    "syscall": {
+      "description": "Compile the newlib syscall stubs (_sbrk/_read/_write/...) into libxil (upstream default). Without them the application provides its own syscall layer — e.g. picolibc's semihost backend"
+    }
+  }
+}
