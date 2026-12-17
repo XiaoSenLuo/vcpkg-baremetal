@@ -1,0 +1,4 @@
+zep provides CMake targets:
+
+    find_package(zep CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE zep::zep)
