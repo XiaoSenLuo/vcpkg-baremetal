@@ -284,6 +284,9 @@ __pycache__/
 tmp/
 .vscode/
 *.code-workspace
+# per-port test build trees (test-logs/*.log covered by *.log above)
+test/*/build/
+test/*/test-logs/
 /buildtrees/
 /build*/
 /downloads/
