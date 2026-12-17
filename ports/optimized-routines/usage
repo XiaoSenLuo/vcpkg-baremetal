@@ -1,0 +1,20 @@
+optimized-routines provides Arm's namespaced optimized routines as a static
+library:
+
+    find_package(optimized-routines CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::optimized-routines)
+
+No public headers — declare what you call. The shipped source sets follow
+the triplet core:
+
+    a/r-profile : full string set (memcpy/memset/memchr/strcmp/strlen as
+                  __*_arm symbols) + the at32 FP set
+    v6-m        : strcmp (Thumb-1) + the armv6-m FP set (add/sub/mul/compare)
+    thumb-2 m   : FP only, the full at32 set (conversions, divisions) — the
+                  remaining string sources use a/r-profile-only instructions
+
+FP symbols (arm_fp_fadd, arm_fp_f2d, ...) use the soft-float AAPCS calling
+convention — call them from soft-float ABI code, or under a hard-float ABI
+declare them with __attribute__((pcs("aapcs"))). All symbols are namespaced
+and never conflict with libc/libgcc; alias them (__aeabi_*, memcpy, ...)
+yourself to override the runtime.

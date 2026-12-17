@@ -1,0 +1,18 @@
+{
+  "name": "optimized-routines",
+  "version": "26.7.0",
+  "description": "Arm optimized-routines: namespaced optimized string routines (__memcpy_arm, ...) and soft-float FP building blocks (arm_fp_*), with the source sets selected per target core (a/r-profile, v6-M, thumb-2 M-profile); the math/networking subprojects target aarch64/x86_64 and are not included",
+  "homepage": "https://github.com/ARM-software/optimized-routines",
+  "license": "MIT OR Apache-2.0 WITH LLVM-exception",
+  "supports": "arm",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ]
+}
