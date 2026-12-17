@@ -1,0 +1,12 @@
+@echo off
+rem Ceedling launcher: runs the gem installed by the vcpkg-tool-ceedling
+rem port on a Ruby >= 3.0 interpreter. GEM_PATH stays unset so the running
+rem interpreter's own default gems (rake, benchmark) remain visible.
+set "GEM_HOME=%~dp0"
+where ruby.exe >nul 2>nul
+if errorlevel 1 (
+    echo ceedling needs ruby.exe on PATH: add the tools/ruby/bin directory
+    echo of the vcpkg-tool-ruby installation, or provide any Ruby ^>= 3.0.
+    exit /b 1
+)
+ruby.exe "%~dp0bin\ceedling" %*

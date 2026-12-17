@@ -1,0 +1,15 @@
+{
+  "name": "vcpkg-tool-ceedling",
+  "version": "1.2.3",
+  "port-version": 0,
+  "description": "Test-centered build system for C, orchestrating Unity, CMock and CException (host tool)",
+  "homepage": "https://github.com/ThrowTheSwitch/Ceedling",
+  "license": "MIT",
+  "supports": "native",
+  "dependencies": [
+    {
+      "name": "vcpkg-tool-ruby",
+      "host": true
+    }
+  ]
+}

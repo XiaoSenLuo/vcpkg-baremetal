@@ -1,0 +1,23 @@
+{
+  "name": "ceedling",
+  "version": "1.2.3",
+  "port-version": 0,
+  "description": "Unit testing and build system for C projects",
+  "homepage": "https://github.com/ThrowTheSwitch/Ceedling",
+  "license": "MIT",
+  "supports": "native",
+  "dependencies": [
+    {
+      "name": "vcpkg-tool-ceedling",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ]
+}

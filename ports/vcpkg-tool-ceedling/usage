@@ -1,0 +1,24 @@
+vcpkg-tool-ceedling installs the Ceedling gem with a private gem home and a
+launcher under tools/ceedling. Run it with the vcpkg-tool-ruby interpreter
+on PATH:
+
+    tools/ceedling/ceedling.bat test:all   (needs the tools/ruby/bin of
+    vcpkg-tool-ruby, or any Ruby >= 3.0, on PATH)
+
+Typical workflow inside a Ceedling project (project.yml with
+:which_ceedling: gem):
+
+    ceedling new <project>      scaffold src/, test/, project.yml
+    ceedling test:all           compile and run the unit tests
+
+A C toolchain (gcc from MinGW-w64) must be on PATH. Ceedling compiles the
+Unity/CMock/CException sources vendored inside its gem - the vcpkg "unity"
+and "cmock" ports serve hand-written CMake test projects instead and are
+not used by Ceedling.
+
+From CMake, invoke the tool directly instead of relying on PATH:
+
+    find_program(CMOCK_RUBY ... ${VCPKG_INSTALLED_DIR}/*/tools/ruby/bin)
+    execute_process(COMMAND ${CMAKE_COMMAND} -E env
+        GEM_HOME=<prefix>/tools/ceedling/gems
+        ${CMOCK_RUBY} <prefix>/tools/ceedling/gems/bin/ceedling test:all)
