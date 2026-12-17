@@ -1,0 +1,59 @@
+/***************************************************************************
+ * Copyright (c) 2026-present Eclipse ThreadX contributors
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the MIT License which is available at
+ * https://opensource.org/licenses/MIT.
+ *
+ * SPDX-License-Identifier: MIT
+ **************************************************************************/
+
+/* Generated from the levelx port features; consumed through
+ * LX_INCLUDE_USER_DEFINE_FILE. */
+
+#ifndef LX_USER_H
+#define LX_USER_H
+
+/* direct-read */
+#cmakedefine LX_DIRECT_READ 1
+
+/* free-sector-data-verify */
+#cmakedefine LX_FREE_SECTOR_DATA_VERIFY 1
+
+/* nor-mapping-bitmap */
+#cmakedefine LX_NOR_ENABLE_MAPPING_BITMAP 1
+
+/* nor-obsolete-count-cache */
+#cmakedefine LX_NOR_ENABLE_OBSOLETE_COUNT_CACHE 1
+
+/* thread-safe */
+#cmakedefine LX_THREAD_SAFE_ENABLE 1
+
+/* nor-extended-cache */
+#cmakedefine LX_NOR_DISABLE_EXTENDED_CACHE 1
+
+/* value knobs from lx_user_sample.h (all commented out upstream — shown
+ * here with the sample's example values as overridable defaults) */
+#ifndef LX_NAND_FLASH_MAX_METADATA_BLOCKS
+#define LX_NAND_FLASH_MAX_METADATA_BLOCKS 4
+#endif /* LX_NAND_FLASH_MAX_METADATA_BLOCKS */
+
+#ifndef LX_NOR_EXTENDED_CACHE_SIZE
+#define LX_NOR_EXTENDED_CACHE_SIZE 8
+#endif /* LX_NOR_EXTENDED_CACHE_SIZE */
+
+#ifndef LX_NOR_SECTOR_MAPPING_CACHE_SIZE
+#define LX_NOR_SECTOR_MAPPING_CACHE_SIZE 16
+#endif /* LX_NOR_SECTOR_MAPPING_CACHE_SIZE */
+
+#ifndef LX_NOR_OBSOLETE_COUNT_CACHE_TYPE
+#define LX_NOR_OBSOLETE_COUNT_CACHE_TYPE UCHAR
+#endif /* LX_NOR_OBSOLETE_COUNT_CACHE_TYPE */
+
+#ifndef LX_NOR_SECTOR_SIZE
+#define LX_NOR_SECTOR_SIZE (512 / sizeof(ULONG))
+#endif /* LX_NOR_SECTOR_SIZE */
+
+@LX_INCLUDE_CUSTOM_CONF_FILE@
+
+#endif /* LX_USER_H */

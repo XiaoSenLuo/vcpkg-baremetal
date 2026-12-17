@@ -1,0 +1,58 @@
+{
+  "name": "levelx",
+  "version": "6.5.2",
+  "description": "LevelX NAND/NOR flash wear-leveling middleware for Eclipse ThreadX (Microsoft NOR LevelX extensions, NAND bad-block management)",
+  "homepage": "https://github.com/eclipse-threadx/levelx",
+  "license": "MIT",
+  "supports": "arm",
+  "dependencies": [
+    "filex",
+    {
+      "name": "threadx",
+      "default-features": false
+    },
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    }
+  ],
+  "default-features": [
+    "nor-extended-cache",
+    "threadx"
+  ],
+  "features": {
+    "direct-read": {
+      "description": "Read directly from the flash instead of the cache (LX_DIRECT_READ)"
+    },
+    "free-sector-data-verify": {
+      "description": "Verify the data of free sectors during erasure (LX_FREE_SECTOR_DATA_VERIFY)"
+    },
+    "nor-mapping-bitmap": {
+      "description": "Keep an in-memory bitmap of mapped sectors (LX_NOR_ENABLE_MAPPING_BITMAP; requires the NOR extended cache)",
+      "dependencies": [
+        "nor-extended-cache"
+      ]
+    },
+    "nor-obsolete-count-cache": {
+      "description": "Keep an in-memory cache of obsolete-sector counts (LX_NOR_ENABLE_OBSOLETE_COUNT_CACHE; requires the NOR extended cache)",
+      "dependencies": [
+        "nor-extended-cache"
+      ]
+    },
+    "nor-extended-cache": {
+      "description": "NOR extended cache (upstream lx_api.h default); disabling defines LX_NOR_DISABLE_EXTENDED_CACHE"
+    },
+    "standalone": {
+      "description": "Build LevelX without ThreadX (LX_STANDALONE_ENABLE)"
+    },
+    "threadx": {
+      "description": "Build LevelX on ThreadX",
+      "dependencies": [
+        {
+          "name": "threadx",
+          "default-features": false
+        }
+      ]
+    }
+  }
+}

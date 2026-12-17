@@ -1,0 +1,49 @@
+# levelx consumer package: provides unofficial::azrtos::levelx — the NAND/NOR
+# flash wear-leveling static library with one import location per
+# configuration, linking ThreadX and FileX transitively.
+
+include_guard(GLOBAL)
+include(CMakeFindDependencyMacro)
+include(SelectLibraryConfigurations)
+
+find_dependency(threadx CONFIG REQUIRED)
+find_dependency(filex CONFIG REQUIRED)
+
+get_filename_component(LEVELX_PREFIX "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+
+find_path(levelx_INCLUDE_DIR lx_api.h PATHS "${LEVELX_PREFIX}/include" NO_DEFAULT_PATH)
+find_library(levelx_LIBRARY_RELEASE NAMES levelx PATHS "${LEVELX_PREFIX}/lib" NO_DEFAULT_PATH)
+find_library(levelx_LIBRARY_DEBUG NAMES levelxd levelx PATHS "${LEVELX_PREFIX}/debug/lib" NO_DEFAULT_PATH)
+# not found library that debug build type, fallback to release
+if(NOT levelx_LIBRARY_DEBUG)
+    set(levelx_LIBRARY_DEBUG levelx_LIBRARY_RELEASE)
+endif()
+select_library_configurations(levelx)
+
+if(NOT levelx_LIBRARY)
+    set(levelx_FOUND FALSE)
+    set(LEVELX_FOUND FALSE)
+    unset(LEVELX_PREFIX)
+    return()
+endif()
+
+mark_as_advanced(levelx_INCLUDE_DIR levelx_LIBRARY_RELEASE levelx_LIBRARY_DEBUG)
+
+if(NOT TARGET unofficial::azrtos::levelx)
+    add_library(unofficial::azrtos::levelx STATIC IMPORTED)
+    set_target_properties(
+        unofficial::azrtos::levelx
+        PROPERTIES
+            IMPORTED_LOCATION "${levelx_LIBRARY_RELEASE}"
+            IMPORTED_LOCATION_DEBUG "${levelx_LIBRARY_DEBUG}"
+            MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release
+            MAP_IMPORTED_CONFIG_MINSIZEREL Release
+    )
+    target_include_directories(unofficial::azrtos::levelx INTERFACE "${levelx_INCLUDE_DIR}")
+    target_compile_definitions(unofficial::azrtos::levelx INTERFACE LX_INCLUDE_USER_DEFINE_FILE)
+    target_link_libraries(unofficial::azrtos::levelx INTERFACE unofficial::azrtos::threadx unofficial::azrtos::filex)
+endif()
+set(LEVELX_FOUND TRUE)
+set(levelx_FOUND TRUE)
+
+unset(LEVELX_PREFIX)

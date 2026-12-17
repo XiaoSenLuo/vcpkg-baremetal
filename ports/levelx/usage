@@ -1,0 +1,12 @@
+levelx provides the NAND/NOR flash wear-leveling middleware as a static
+library:
+
+    find_package(levelx CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::azrtos::levelx)
+
+ThreadX and FileX link transitively. Features map to the lx_user_sample.h
+switches (the sample's defaults are the port defaults); value knobs keep
+their sample defaults in the generated lx_user.h — override the whole file
+through the triplet:
+
+    set(LEVELX_CUSTOM_USER_FILE "/path/to/user/custom/lx_user.h")
