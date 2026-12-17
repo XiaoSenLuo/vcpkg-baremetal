@@ -8,7 +8,7 @@ See also [patching](docs\produce-package\patching-example.md)
 
 ## Exported targets
 
-- Ports that provide their own CMakeLists.txt and export CMake targets MUST name those targets inside the `unofficial::` namespace (vcpkg convention for non-upstream ports). Hard rule. export examples:
+- Ports whose CMakeLists.txt is written by this overlay (upstream has no CMake packaging) MUST name their exported targets inside the `unofficial::` namespace (vcpkg convention for non-upstream exports). Hard rule. export examples:
   - cmsis-6 → `unofficial::cmsis-6::core`
   - cmsis-st-f4 → `unofficial::st::cmsis::f4`
   - cmsis-st-g0 → `unofficial::st::cmsis::g0`
@@ -16,6 +16,8 @@ See also [patching](docs\produce-package\patching-example.md)
   - st-hal-g0 → `unofficial::st::hal::g0`
   - picolibc → `unofficial::picolibc`
   - cmock → `unofficial::cmock::cmock`
+- When upstream itself ships a proper CMake package (its own Config/Targets export), keep the upstream namespace unchanged.
+- Intentional deviation from the official rule ("Add CMake exports in an unofficial- namespace", docs/concepts/maintainer-guide.md): the official docs additionally prefix the config name (`find_package(unofficial-<port>)`), but this overlay keeps plain port names (`find_package(cmsis-6)`, `vcpkg_cmake_config_fixup(PACKAGE_NAME <port>)`). The `unofficial::` target namespace already isolates collisions; a config rename would churn every consumer for no practical risk. Do not "fix" this without asking.
 
 ## Host tools installed by other ports
 
