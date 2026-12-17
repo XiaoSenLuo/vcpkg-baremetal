@@ -1,0 +1,30 @@
+The package cmock provides CMake targets:
+
+    find_package(cmock CONFIG REQUIRED)
+    target_link_libraries(tests PRIVATE unofficial::cmock::cmock)
+
+The mock runtime links unity::framework automatically; generated mocks
+(#include "Mockheader.h") link it together with the code under test.
+
+Mocks are generated at build time from your headers with the bundled Ruby
+generator. CMOCK_GENERATOR_COMMAND is the list "ruby.exe cmock.rb":
+
+    add_custom_command(
+        OUTPUT mocks/Mockgreeter.c
+        COMMAND ${CMOCK_GENERATOR_COMMAND}
+                ${CMAKE_SOURCE_DIR}/greeter.h --mock_path=mocks
+        DEPENDS ${CMAKE_SOURCE_DIR}/greeter.h
+    )
+
+Pass generator options as arguments (--mock_path=, --prefix=, -oconfig.yml;
+see CMock's docs for the full set). The generator runs on the Ruby
+interpreter from the vcpkg-tool-ruby host dependency; set
+RUBY_EXECUTABLE or VCPKG_USE_HOST_TOOLS to use a different Ruby >= 3.0.
+
+The runtime source is also installed as ${CMOCK_PREFIX}/src/cmock.c (the
+gtest port convention); compile it directly into the test build when the
+prebuilt library does not fit, e.g. baremetal cross builds that need the
+project's own flags:
+
+    add_executable(tests test_x.c Mockgreeter.c ${CMOCK_PREFIX}/src/cmock.c)
+    target_link_libraries(tests PRIVATE unity::framework)

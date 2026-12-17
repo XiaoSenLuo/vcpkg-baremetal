@@ -1,0 +1,36 @@
+# cmock consumer package: provides unofficial::cmock::cmock (the mock runtime
+# static library, linking unity::framework) and CMOCK_GENERATOR_COMMAND (the
+# list "ruby.exe cmock.rb" for add_custom_command invocations of the mock
+# generator). The interpreter is the one from the vcpkg-tool-ruby host
+# dependency (any Ruby >= 3.0 works); override it with CMOCK_RUBY_EXECUTABLE.
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+set(CMOCK_VERSION "@VERSION@")
+
+# the mock runtime needs Unity
+find_dependency(unity CONFIG)
+
+if(NOT TARGET unofficial::cmock::cmock)
+    include("${CMAKE_CURRENT_LIST_DIR}/cmockTargets.cmake")
+endif()
+
+cmake_path(SET CMOCK_PREFIX NORMALIZE "${CMAKE_CURRENT_LIST_DIR}/../..")
+
+# locate a Ruby >= 3.0 interpreter: explicit override first, then the
+# vcpkg-tool-ruby installations under every installed triplet tree, then PATH
+
+if(NOT RUBY_EXECUTABLE)
+    find_program(RUBY_EXECUTABLE NAMES ruby ruby.exe REQUIRED)
+endif()
+if(NOT RUBY_EXECUTABLE)
+    message(
+        FATAL_ERROR
+        "cmock needs a Ruby >= 3.0 interpreter for its mock generator: install the vcpkg-tool-ruby host dependency or set RUBY_EXECUTABLE"
+    )
+endif()
+
+set(CMOCK_GENERATOR_COMMAND "${RUBY_EXECUTABLE}" "${CMOCK_PREFIX}/tools/cmock/lib/cmock.rb")
+
+set(CMOCK_FOUND TRUE)

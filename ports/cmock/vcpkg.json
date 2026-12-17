@@ -1,0 +1,23 @@
+{
+  "name": "cmock",
+  "version": "2.7.0",
+  "port-version": 0,
+  "description": "Mock generation framework for C (Unity family)",
+  "homepage": "https://github.com/ThrowTheSwitch/CMock",
+  "license": "MIT",
+  "dependencies": [
+    "unity",
+    {
+      "name": "vcpkg-tool-ruby",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ]
+}
