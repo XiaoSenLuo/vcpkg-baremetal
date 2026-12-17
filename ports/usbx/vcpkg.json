@@ -1,0 +1,35 @@
+{
+  "name": "usbx",
+  "version": "6.5.2",
+  "description": "Eclipse ThreadX USB host/device/class stack (usbx): host controllers, device classes, PictBridge and the USB network layer for CDC-ECM/RNDIS",
+  "homepage": "https://github.com/eclipse-threadx/usbx",
+  "license": "MIT",
+  "supports": "arm",
+  "dependencies": [
+    {
+      "name": "filex",
+      "default-features": false
+    },
+    {
+      "name": "netxduo",
+      "default-features": false
+    },
+    "threadx",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    }
+  ],
+  "default-features": [
+    "assert",
+    "error-checking"
+  ],
+  "features": {
+    "assert": {
+      "description": "Compile UX_ASSERT in the stack (UX_ENABLE_ASSERT; upstream sample default)"
+    },
+    "error-checking": {
+      "description": "API parameter and state checking (UX_ENABLE_ERROR_CHECKING; upstream sample default)"
+    }
+  }
+}

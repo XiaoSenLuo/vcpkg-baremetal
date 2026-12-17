@@ -1,0 +1,53 @@
+# usbx consumer package: provides unofficial::azrtos::usbx — the USB
+# host/device/class static library with one import location per
+# configuration, linking ThreadX, FileX and NetX Duo transitively.
+
+include_guard(GLOBAL)
+include(CMakeFindDependencyMacro)
+include(SelectLibraryConfigurations)
+
+find_dependency(threadx CONFIG REQUIRED)
+find_dependency(filex CONFIG REQUIRED)
+find_dependency(netxduo CONFIG REQUIRED)
+
+get_filename_component(USBX_PREFIX "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+
+find_path(usbx_INCLUDE_DIR ux_api.h PATHS "${USBX_PREFIX}/include" NO_DEFAULT_PATH)
+find_library(usbx_LIBRARY_RELEASE NAMES usbx PATHS "${USBX_PREFIX}/lib" NO_DEFAULT_PATH)
+find_library(usbx_LIBRARY_DEBUG NAMES usbxd usbx PATHS "${USBX_PREFIX}/debug/lib" NO_DEFAULT_PATH)
+# not found library that debug build type, fallback to release
+if(NOT usbx_LIBRARY_DEBUG)
+    set(usbx_LIBRARY_DEBUG usbx_LIBRARY_RELEASE)
+endif()
+select_library_configurations(usbx)
+
+if(NOT usbx_LIBRARY)
+    set(usbx_FOUND FALSE)
+    set(USBX_FOUND FALSE)
+    unset(USBX_PREFIX)
+    return()
+endif()
+
+mark_as_advanced(usbx_INCLUDE_DIR usbx_LIBRARY_RELEASE usbx_LIBRARY_DEBUG)
+
+if(NOT TARGET unofficial::azrtos::usbx)
+    add_library(unofficial::azrtos::usbx STATIC IMPORTED)
+    set_target_properties(
+        unofficial::azrtos::usbx
+        PROPERTIES
+            IMPORTED_LOCATION "${usbx_LIBRARY_RELEASE}"
+            IMPORTED_LOCATION_DEBUG "${usbx_LIBRARY_DEBUG}"
+            MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release
+            MAP_IMPORTED_CONFIG_MINSIZEREL Release
+    )
+    target_include_directories(unofficial::azrtos::usbx INTERFACE "${usbx_INCLUDE_DIR}")
+    target_compile_definitions(unofficial::azrtos::usbx INTERFACE UX_INCLUDE_USER_DEFINE_FILE)
+    target_link_libraries(
+        unofficial::azrtos::usbx
+        INTERFACE unofficial::azrtos::threadx unofficial::azrtos::filex unofficial::azrtos::netxduo
+    )
+endif()
+set(USBX_FOUND TRUE)
+set(usbx_FOUND TRUE)
+
+unset(USBX_PREFIX)

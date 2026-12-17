@@ -1,0 +1,14 @@
+usbx provides the ThreadX USB host/device/class stack as a static library:
+
+    find_package(usbx CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::azrtos::usbx)
+
+ThreadX, FileX and NetX Duo link transitively. The assert and error-checking
+features default to the upstream sample; the ux_user_sample.h value knobs
+keep their sample defaults in the generated ux_user.h — override the whole
+file through the triplet:
+
+    set(USBX_CUSTOM_USER_FILE "/path/to/user/custom/ux_user.h")
+
+The usb_port.h port directory follows the triplet core (cortex-m0..m33,
+cortex-r4/r5, cortex-a5/a7/a8/a9/a15).

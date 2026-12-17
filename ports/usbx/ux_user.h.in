@@ -1,0 +1,96 @@
+/***************************************************************************
+ * Copyright (c) 2026-present Eclipse ThreadX contributors
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the MIT License which is available at
+ * https://opensource.org/licenses/MIT.
+ *
+ * SPDX-License-Identifier: MIT
+ **************************************************************************/
+
+/* Generated from the usbx port features; consumed through
+ * UX_INCLUDE_USER_DEFINE_FILE. */
+
+#ifndef UX_USER_H
+#define UX_USER_H
+
+/* assert */
+#cmakedefine UX_ENABLE_ASSERT 1
+
+/* error-checking */
+#cmakedefine UX_ENABLE_ERROR_CHECKING 1
+
+/* value knobs from ux_user_sample.h (upstream defaults) */
+#ifndef UX_HOST_ENUM_THREAD_STACK_SIZE
+#define UX_HOST_ENUM_THREAD_STACK_SIZE UX_THREAD_STACK_SIZE
+#endif /* UX_HOST_ENUM_THREAD_STACK_SIZE */
+
+#ifndef UX_HOST_HCD_THREAD_STACK_SIZE
+#define UX_HOST_HCD_THREAD_STACK_SIZE UX_THREAD_STACK_SIZE
+#endif /* UX_HOST_HCD_THREAD_STACK_SIZE */
+
+#ifndef UX_HOST_HNP_POLLING_THREAD_STACK
+#define UX_HOST_HNP_POLLING_THREAD_STACK UX_THREAD_STACK_SIZE
+#endif /* UX_HOST_HNP_POLLING_THREAD_STACK */
+
+#ifndef UX_PERIODIC_RATE
+#define UX_PERIODIC_RATE (TX_TIMER_TICKS_PER_SECOND)
+#endif /* UX_PERIODIC_RATE */
+
+#ifndef UX_CONTROL_TRANSFER_TIMEOUT
+#define UX_CONTROL_TRANSFER_TIMEOUT 10000
+#endif /* UX_CONTROL_TRANSFER_TIMEOUT */
+
+#ifndef UX_NON_CONTROL_TRANSFER_TIMEOUT
+#define UX_NON_CONTROL_TRANSFER_TIMEOUT 50000
+#endif /* UX_NON_CONTROL_TRANSFER_TIMEOUT */
+
+#ifndef UX_DEVICE_ENDPOINT_BUFFER_OWNER
+#define UX_DEVICE_ENDPOINT_BUFFER_OWNER 0
+#endif /* UX_DEVICE_ENDPOINT_BUFFER_OWNER */
+
+#ifndef UX_SLAVE_REQUEST_DATA_MAX_LENGTH
+#define UX_SLAVE_REQUEST_DATA_MAX_LENGTH (1024 * 2)
+#endif /* UX_SLAVE_REQUEST_DATA_MAX_LENGTH */
+
+#ifndef UX_HOST_CLASS_STORAGE_MEMORY_BUFFER_SIZE
+#define UX_HOST_CLASS_STORAGE_MEMORY_BUFFER_SIZE (1024 * 8)
+#endif /* UX_HOST_CLASS_STORAGE_MEMORY_BUFFER_SIZE */
+
+#ifndef UX_MAX_ED
+#define UX_MAX_ED 80
+#endif /* UX_MAX_ED */
+
+#ifndef UX_MAX_TD
+#define UX_MAX_TD 128
+#endif /* UX_MAX_TD */
+
+#ifndef UX_MAX_ISO_TD
+#define UX_MAX_ISO_TD 1
+#endif /* UX_MAX_ISO_TD */
+
+#ifndef UX_HOST_CLASS_HID_DECOMPRESSION_BUFFER
+#define UX_HOST_CLASS_HID_DECOMPRESSION_BUFFER 4096
+#endif /* UX_HOST_CLASS_HID_DECOMPRESSION_BUFFER */
+
+#ifndef UX_HOST_CLASS_HID_USAGES
+#define UX_HOST_CLASS_HID_USAGES 2048
+#endif /* UX_HOST_CLASS_HID_USAGES */
+
+#ifndef UX_HOST_CLASS_STORAGE_MAX_MEDIA
+#define UX_HOST_CLASS_STORAGE_MAX_MEDIA 2
+#endif /* UX_HOST_CLASS_STORAGE_MAX_MEDIA */
+
+#ifndef UX_DEVICE_CLASS_CDC_ECM_NX_PKPOOL_ENTRIES
+#define UX_DEVICE_CLASS_CDC_ECM_NX_PKPOOL_ENTRIES 4
+#endif /* UX_DEVICE_CLASS_CDC_ECM_NX_PKPOOL_ENTRIES */
+
+#ifndef UX_HOST_CLASS_STORAGE_MAX_TRANSFER_SIZE
+#define UX_HOST_CLASS_STORAGE_MAX_TRANSFER_SIZE (1024 * 1)
+#endif /* UX_HOST_CLASS_STORAGE_MAX_TRANSFER_SIZE */
+
+#ifndef UX_DEBUG_LOG_SIZE
+#define UX_DEBUG_LOG_SIZE (1024 * 16)
+#endif /* UX_DEBUG_LOG_SIZE */
+
+#endif /* UX_USER_H */
