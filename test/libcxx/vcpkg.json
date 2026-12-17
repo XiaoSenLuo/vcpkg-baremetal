@@ -1,0 +1,59 @@
+{
+  "name": "libcxx-test",
+  "version": "1.0.0",
+  "dependencies": [
+    {
+      "name": "picolibc",
+      "features": [
+        "enable-malloc"
+      ]
+    }
+  ],
+  "features": {
+    "test-defaults": {
+      "description": "libcxx with default features: no exceptions, no RTTI",
+      "dependencies": [
+        {
+          "name": "libcxx"
+        }
+      ]
+    },
+    "test-exceptions": {
+      "description": "libcxx with the exceptions feature (adds libunwind)",
+      "dependencies": [
+        {
+          "name": "libcxx",
+          "default-features": false,
+          "features": [
+            "exceptions"
+          ]
+        }
+      ]
+    },
+    "test-rtti": {
+      "description": "libcxx with the rtti feature",
+      "dependencies": [
+        {
+          "name": "libcxx",
+          "default-features": false,
+          "features": [
+            "rtti"
+          ]
+        }
+      ]
+    },
+    "test-exceptions-rtti": {
+      "description": "libcxx with both the exceptions and rtti features",
+      "dependencies": [
+        {
+          "name": "libcxx",
+          "default-features": false,
+          "features": [
+            "exceptions",
+            "rtti"
+          ]
+        }
+      ]
+    }
+  }
+}

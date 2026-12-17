@@ -1,0 +1,26 @@
+{
+  "name": "libcxx",
+  "version": "18.1.8",
+  "description": "LLVM C++ standard library and C++ ABI runtime (libc++ and libc++abi, plus LLVM libunwind when exceptions are enabled) built against this overlay's picolibc for bare-metal ARM targets",
+  "homepage": "https://libcxx.llvm.org/",
+  "license": "Apache-2.0 WITH LLVM-exception",
+  "supports": "arm",
+  "dependencies": [
+    {
+      "name": "picolibc",
+      "default-features": false
+    },
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    }
+  ],
+  "features": {
+    "exceptions": {
+      "description": "Build with C++ exception support; adds LLVM libunwind and merges the unwinder into libc++abi (LIBCXXABI_ENABLE_STATIC_UNWINDER)"
+    },
+    "rtti": {
+      "description": "Build libc++ with RTTI support (typeid and dynamic_cast); libc++abi always keeps its internal RTTI, which implements those facilities"
+    }
+  }
+}

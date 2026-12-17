@@ -1,0 +1,15 @@
+libcxx provides CMake targets:
+
+    find_package(libcxx CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE unofficial::libcxx)
+
+unofficial::libcxx compiles with -nostdinc++ and this port's libc++ headers
+(under include/c++/v1) and links libc++ + libc++abi. Keep linking picolibc
+(specs, crt0 and OS layer) as described in picolibc's usage.
+
+The triplet toolchain compiles C++ with -fno-exceptions -fno-rtti, matching the
+default library build. When installed with the `exceptions` or `rtti` feature,
+opt in per target:
+
+    target_compile_options(main PRIVATE -fexceptions -funwind-tables)  # exceptions
+    target_compile_options(main PRIVATE -frtti)                        # rtti
