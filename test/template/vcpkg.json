@@ -1,0 +1,30 @@
+{
+  "name": "template",
+  "version": "1.0.0",
+  "dependencies": [
+    {
+      "name": "picolibc",
+      "features": [
+        "enable-malloc"
+      ]
+    }
+  ],
+  "features": {
+    "test-defaults": {
+      "description": "port under test with default features; while the template demos picolibc, the root dependencies stand in for the port",
+      "dependencies": []
+    },
+    "test-posix-console": {
+      "description": "example defaults-off variant: exactly one feature of the port under test",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "default-features": false,
+          "features": [
+            "posix-console"
+          ]
+        }
+      ]
+    }
+  }
+}
