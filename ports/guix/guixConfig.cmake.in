@@ -1,0 +1,48 @@
+# guix consumer package: provides unofficial::azrtos::guix — the GUIX GUI
+# framework static library with one import location per configuration,
+# linking ThreadX transitively.
+
+include_guard(GLOBAL)
+include(CMakeFindDependencyMacro)
+include(SelectLibraryConfigurations)
+
+find_dependency(threadx CONFIG REQUIRED)
+
+get_filename_component(GUIX_PREFIX "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+
+find_path(guix_INCLUDE_DIR gx_api.h PATHS "${GUIX_PREFIX}/include" NO_DEFAULT_PATH)
+find_library(guix_LIBRARY_RELEASE NAMES guix PATHS "${GUIX_PREFIX}/lib" NO_DEFAULT_PATH)
+find_library(guix_LIBRARY_DEBUG NAMES guixd guix PATHS "${GUIX_PREFIX}/debug/lib" NO_DEFAULT_PATH)
+# not found library that debug build type, fallback to release
+if(NOT guix_LIBRARY_DEBUG)
+    set(guix_LIBRARY_DEBUG guix_LIBRARY_RELEASE)
+endif()
+select_library_configurations(guix)
+
+if(NOT guix_LIBRARY)
+    set(guix_FOUND FALSE)
+    set(GUIX_FOUND FALSE)
+    unset(GUIX_PREFIX)
+    return()
+endif()
+
+mark_as_advanced(guix_INCLUDE_DIR guix_LIBRARY_RELEASE guix_LIBRARY_DEBUG)
+
+if(NOT TARGET unofficial::azrtos::guix)
+    add_library(unofficial::azrtos::guix STATIC IMPORTED)
+    set_target_properties(
+        unofficial::azrtos::guix
+        PROPERTIES
+            IMPORTED_LOCATION "${guix_LIBRARY_RELEASE}"
+            IMPORTED_LOCATION_DEBUG "${guix_LIBRARY_DEBUG}"
+            MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release
+            MAP_IMPORTED_CONFIG_MINSIZEREL Release
+    )
+    target_include_directories(unofficial::azrtos::guix INTERFACE "${guix_INCLUDE_DIR}")
+    target_compile_definitions(unofficial::azrtos::guix INTERFACE GX_INCLUDE_USER_DEFINE_FILE)
+    target_link_libraries(unofficial::azrtos::guix INTERFACE unofficial::azrtos::threadx)
+endif()
+set(GUIX_FOUND TRUE)
+set(guix_FOUND TRUE)
+
+unset(GUIX_PREFIX)

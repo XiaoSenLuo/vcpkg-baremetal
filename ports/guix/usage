@@ -1,0 +1,13 @@
+guix provides the GUIX embedded GUI framework as a static library:
+
+    find_package(guix CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::azrtos::guix)
+
+ThreadX links transitively. The upstream gx_user_sample.h ships empty — no
+boolean build switches — so the port has no features; override the whole
+generated gx_user.h through the triplet:
+
+    set(GUIX_CUSTOM_USER_FILE "/path/to/user/custom/gx_user.h")
+
+The gx_port.h port directory follows the triplet core (cortex-m0..m7,
+cortex-r4/r5, cortex-a5/a7/a8/a9/a15).
