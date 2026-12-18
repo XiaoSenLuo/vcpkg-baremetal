@@ -1,0 +1,125 @@
+# libcxx consumer package: provides unofficial::libcxx, the imported libc++
+# static archive (headers under include/c++/v1 replacing the toolchain's
+# bundled libstdc++) linking libc++abi, plus libunwind when the exceptions
+# feature installed it. On bare-metal ARM built against picolibc the archives
+# pull its libc at link time, so picolibc becomes a find-time dependency
+# (link unofficial::picolibc alongside; its usage); on other C libraries it is
+# not.
+include_guard(GLOBAL)
+include(CMakeFindDependencyMacro)
+include(SelectLibraryConfigurations)
+
+@LIBCXX_PICOLIBC_FIND_DEP@
+
+set(LIBCXX_VERSION "${VERSION}")
+
+get_filename_component(LIBCXX_PREFIX "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+
+find_path(libcxx_INCLUDE_DIR __config PATHS "${LIBCXX_PREFIX}/include/c++/v1" NO_DEFAULT_PATH)
+# find_library prepends the platform "lib" prefix to every name: c++ -> libc++.a
+find_library(libcxx_LIBRARY_RELEASE NAMES c++ PATHS "${LIBCXX_PREFIX}/lib" NO_DEFAULT_PATH)
+find_library(libcxx_LIBRARY_DEBUG NAMES c++d c++ PATHS "${LIBCXX_PREFIX}/debug/lib" NO_DEFAULT_PATH)
+# not found library that debug build type, fallback to release
+if(NOT libcxx_LIBRARY_DEBUG)
+    set(libcxx_LIBRARY_DEBUG "${libcxx_LIBRARY_RELEASE}")
+endif()
+select_library_configurations(libcxx)
+
+find_library(libcxxabi_LIBRARY_RELEASE NAMES c++abi PATHS "${LIBCXX_PREFIX}/lib" NO_DEFAULT_PATH)
+find_library(libcxxabi_LIBRARY_DEBUG NAMES c++abid c++abi PATHS "${LIBCXX_PREFIX}/debug/lib" NO_DEFAULT_PATH)
+# not found library that debug build type, fallback to release
+if(NOT libcxxabi_LIBRARY_DEBUG)
+    set(libcxxabi_LIBRARY_DEBUG "${libcxxabi_LIBRARY_RELEASE}")
+endif()
+select_library_configurations(libcxxabi)
+
+# libunwind.a exists only when the exceptions feature was selected
+find_library(libunwind_LIBRARY_RELEASE NAMES unwind PATHS "${LIBCXX_PREFIX}/lib" NO_DEFAULT_PATH)
+find_library(libunwind_LIBRARY_DEBUG NAMES unwindd unwind PATHS "${LIBCXX_PREFIX}/debug/lib" NO_DEFAULT_PATH)
+# not found library that debug build type, fallback to release
+if(NOT libunwind_LIBRARY_DEBUG)
+    set(libunwind_LIBRARY_DEBUG "${libunwind_LIBRARY_RELEASE}")
+endif()
+select_library_configurations(libunwind)
+
+if(NOT libcxx_LIBRARY OR NOT libcxxabi_LIBRARY)
+    set(libcxx_FOUND FALSE)
+    set(LIBCXX_FOUND FALSE)
+    unset(LIBCXX_PREFIX)
+    return()
+endif()
+
+# consumers use this to decide -fexceptions/-funwind-tables
+if(libunwind_LIBRARY)
+    set(LIBCXX_EXCEPTIONS TRUE)
+else()
+    set(LIBCXX_EXCEPTIONS FALSE)
+endif()
+
+mark_as_advanced(
+    libcxx_INCLUDE_DIR
+    libcxx_LIBRARY_RELEASE
+    libcxx_LIBRARY_DEBUG
+    libcxxabi_LIBRARY_RELEASE
+    libcxxabi_LIBRARY_DEBUG
+    libunwind_LIBRARY_RELEASE
+    libunwind_LIBRARY_DEBUG
+)
+
+if(NOT TARGET unofficial::libcxx)
+    # libc++abi (and libunwind) become per-config imported targets: the
+    # optimized/debug keyword lists select_library_configurations builds are
+    # only recognized inside a target_link_libraries call, not when they ride
+    # along an imported target's INTERFACE — as targets they propagate cleanly
+    if(NOT TARGET unofficial::libcxx::abi)
+        add_library(unofficial::libcxx::abi STATIC IMPORTED)
+        set_target_properties(
+            unofficial::libcxx::abi
+            PROPERTIES
+                IMPORTED_LOCATION "${libcxxabi_LIBRARY_RELEASE}"
+                IMPORTED_LOCATION_DEBUG "${libcxxabi_LIBRARY_DEBUG}"
+                MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release
+                MAP_IMPORTED_CONFIG_MINSIZEREL Release
+        )
+    endif()
+    if(LIBCXX_EXCEPTIONS AND NOT TARGET unofficial::libcxx::unwind)
+        add_library(unofficial::libcxx::unwind STATIC IMPORTED)
+        set_target_properties(
+            unofficial::libcxx::unwind
+            PROPERTIES
+                IMPORTED_LOCATION "${libunwind_LIBRARY_RELEASE}"
+                IMPORTED_LOCATION_DEBUG "${libunwind_LIBRARY_DEBUG}"
+                MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release
+                MAP_IMPORTED_CONFIG_MINSIZEREL Release
+        )
+    endif()
+
+    add_library(unofficial::libcxx STATIC IMPORTED)
+    set_target_properties(
+        unofficial::libcxx
+        PROPERTIES
+            IMPORTED_LOCATION "${libcxx_LIBRARY_RELEASE}"
+            IMPORTED_LOCATION_DEBUG "${libcxx_LIBRARY_DEBUG}"
+            MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release
+            MAP_IMPORTED_CONFIG_MINSIZEREL Release
+    )
+    # -nostdinc++ drops the toolchain's libstdc++ headers; the port's libc++
+    # headers come back through the include directory (a SYSTEM dir, so
+    # -nostdinc++ suppressing the default include paths does not affect it).
+    target_compile_options(unofficial::libcxx INTERFACE "-nostdinc++")
+    target_include_directories(unofficial::libcxx SYSTEM INTERFACE "${libcxx_INCLUDE_DIR}")
+    # libc++abi after libc++: libc++ references its EH/ABI symbols; with
+    # LIBCXXABI_ENABLE_STATIC_UNWINDER the unwinder already lives inside
+    # libc++abi, the standalone libunwind archive fills any remaining gap
+    target_link_libraries(unofficial::libcxx INTERFACE unofficial::libcxx::abi)
+    if(LIBCXX_EXCEPTIONS)
+        target_link_libraries(unofficial::libcxx INTERFACE unofficial::libcxx::unwind)
+    endif()
+    # No linker script here on purpose: projects drive the layout, and those
+    # with their own ld already place their C++ sections. Exceptions builds
+    # additionally need .ARM.exidx/.ARM.extab bounded by __exidx_start/__exidx_end
+    # (see usage).
+endif()
+
+set(libcxx_FOUND TRUE)
+set(LIBCXX_FOUND TRUE)

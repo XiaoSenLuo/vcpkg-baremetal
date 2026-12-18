@@ -1,0 +1,13 @@
+diff --git a/libcxx/include/ctime b/libcxx/include/ctime
+index b61e19d..6e217de 100644
+--- a/libcxx/include/ctime
++++ b/libcxx/include/ctime
+@@ -78,7 +78,7 @@ using ::ctime _LIBCPP_USING_IF_EXISTS;
+ using ::gmtime _LIBCPP_USING_IF_EXISTS;
+ using ::localtime _LIBCPP_USING_IF_EXISTS;
+ using ::strftime _LIBCPP_USING_IF_EXISTS;
+-#if _LIBCPP_STD_VER >= 17
++#if _LIBCPP_STD_VER >= 17 && !defined(_LIBCPP_HAS_NO_TIMESPEC_GET)
+ using ::timespec_get _LIBCPP_USING_IF_EXISTS;
+ #endif
+ 

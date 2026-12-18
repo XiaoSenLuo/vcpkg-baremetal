@@ -1,0 +1,124 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VCPKG_TARGET_TRIPLET": "arm-none-baremetal",
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/../../toolchains/arm-none-eabi-gcc.cmake",
+        "VCPKG_MANIFEST_FEATURES": "test-defaults"
+      },
+      "environment": {
+        "ARM_NONE_EABI_INSTRUCTION_SET": "thumb"
+      }
+    },
+    {
+      "name": "m4-default",
+      "inherits": "base",
+      "displayName": "Cortex-M4 soft-float / libcxx defaults",
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4f-default",
+      "inherits": "base",
+      "displayName": "Cortex-M4F hard-float / libcxx defaults",
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "fpv4-sp-d16",
+        "ARM_NONE_EABI_FLOAT_ABI": "hard"
+      }
+    },
+    {
+      "name": "m4-core",
+      "inherits": "base",
+      "displayName": "Cortex-M4 soft-float / libcxx[core] (newlib backend)",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_FEATURES": "test-core"
+      },
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4-exceptions",
+      "inherits": "base",
+      "displayName": "Cortex-M4 soft-float / libcxx[exceptions]",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_FEATURES": "test-exceptions"
+      },
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4-rtti",
+      "inherits": "base",
+      "displayName": "Cortex-M4 soft-float / libcxx[rtti]",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_FEATURES": "test-rtti"
+      },
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4-exceptions-rtti",
+      "inherits": "base",
+      "displayName": "Cortex-M4 soft-float / libcxx[exceptions,rtti]",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_FEATURES": "test-exceptions-rtti"
+      },
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "m4-default",
+      "configurePreset": "m4-default"
+    },
+    {
+      "name": "m4-core",
+      "configurePreset": "m4-core"
+    },
+    {
+      "name": "m4f-default",
+      "configurePreset": "m4f-default"
+    },
+    {
+      "name": "m4-exceptions",
+      "configurePreset": "m4-exceptions"
+    },
+    {
+      "name": "m4-rtti",
+      "configurePreset": "m4-rtti"
+    },
+    {
+      "name": "m4-exceptions-rtti",
+      "configurePreset": "m4-exceptions-rtti"
+    }
+  ]
+}

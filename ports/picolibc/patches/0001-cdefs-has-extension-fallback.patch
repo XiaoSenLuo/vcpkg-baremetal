@@ -1,0 +1,14 @@
+diff --git a/libc/include/sys/cdefs.h b/libc/include/sys/cdefs.h
+index dc72e19..a8ededc 100644
+--- a/libc/include/sys/cdefs.h
++++ b/libc/include/sys/cdefs.h
+@@ -81,6 +81,9 @@
+ #ifndef __has_builtin
+ #define __has_builtin(x) 0
+ #endif
++#ifndef __has_extension
++#define __has_extension(x) 0
++#endif
+ 
+ /*
+  * Attributes.

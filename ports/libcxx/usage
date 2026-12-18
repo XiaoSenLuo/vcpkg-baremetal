@@ -1,0 +1,31 @@
+libcxx provides CMake targets:
+
+    find_package(libcxx CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE unofficial::libcxx)
+
+unofficial::libcxx compiles with -nostdinc++ and this port's libc++ headers
+(under include/c++/v1) and links libc++ + libc++abi. On bare-metal ARM link
+picolibc alongside as described in picolibc's usage (the default build binds
+to it; the find of picolibc is conditional on it being installed). On hosted
+targets the platform C library applies.
+
+libcxx[core] on bare-metal ARM binds to the toolchain's bundled newlib: an
+image mixing it with the picolibc runtime is not supported (the two C
+libraries carry different reentrancy globals, e.g. _impure_ptr) — use it with
+a newlib runtime (such as the toolchain's rdimon semihosting).
+
+The triplet toolchain compiles C++ with -fno-exceptions -fno-rtti, matching the
+default library build. When installed with the `exceptions` or `rtti` feature,
+opt in per target:
+
+    target_compile_options(main PRIVATE -fexceptions -funwind-tables)  # exceptions
+    target_compile_options(main PRIVATE -frtti)                        # rtti
+
+On ARM, the exceptions feature needs the .ARM.exidx/.ARM.extab sections placed
+and bounded by __exidx_start/__exidx_end (libunwind references them). Projects
+with their own linker script place them there; picolibc.ld users switch to
+picolibc's C++ variant, which carries the sections and honors the same --defsym
+overrides:
+
+    find_package(picolibc CONFIG REQUIRED)  # also implied by find_package(libcxx)
+    target_link_options(main PRIVATE "-T${PICOLIBC_PREFIX}/lib/picolibcpp.ld")
