@@ -1,0 +1,18 @@
+// Minimal Cortex-M4 platform mirroring the QEMU mps2-an386 machine memory
+// map (code SRAM at 0x0, data SRAM at 0x20000000, 4 MB each), so the same
+// ELF runs under both runners. Console output comes from ARM semihosting.
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    -> cpu@0
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m4"
+    nvic: nvic
+
+semihosting: CPU.SemihostingHandler @ cpu
+console: UART.SemihostingUart @ semihosting
+
+flash: Memory.MappedMemory @ sysbus 0x0
+    size: 0x400000
+
+ram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x400000

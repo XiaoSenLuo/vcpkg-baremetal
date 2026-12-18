@@ -1,0 +1,70 @@
+{
+  "name": "picolibc-test",
+  "version": "1.0.0",
+  "dependencies": [],
+  "features": {
+    "test-defaults": {
+      "description": "picolibc default features plus enable-malloc for the runtime demo",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "features": [
+            "enable-malloc"
+          ]
+        }
+      ]
+    },
+    "test-posix-console": {
+      "description": "defaults-off single feature: POSIX stdio instead of semihosting (build tier)",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "default-features": false,
+          "features": [
+            "posix-console"
+          ]
+        }
+      ]
+    },
+    "test-io-wchar": {
+      "description": "defaults-off single feature: wide-char printf/scanf, implies mb-capable (build tier)",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "default-features": false,
+          "features": [
+            "io-wchar"
+          ]
+        }
+      ]
+    },
+    "test-malloc": {
+      "description": "defaults plus malloc-error-abort, which implies enable-malloc",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "features": [
+            "malloc-error-abort"
+          ]
+        }
+      ]
+    },
+    "test-minimal": {
+      "description": "defaults-off composition that is still a runnable semihosting runtime",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "default-features": false,
+          "features": [
+            "semihost",
+            "picocrt",
+            "picocrt-lib",
+            "multilib",
+            "enable-malloc",
+            "single-thread"
+          ]
+        }
+      ]
+    }
+  }
+}

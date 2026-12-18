@@ -1,0 +1,98 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VCPKG_TARGET_TRIPLET": "arm-none-baremetal",
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/../../toolchains/arm-none-eabi-gcc.cmake",
+        "VCPKG_MANIFEST_FEATURES": "test-defaults"
+      },
+      "environment": {
+        "ARM_NONE_EABI_INSTRUCTION_SET": "thumb"
+      }
+    },
+    {
+      "name": "m0p-default",
+      "inherits": "base",
+      "displayName": "Cortex-M0+ / defaults",
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m0plus",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4-default",
+      "inherits": "base",
+      "displayName": "Cortex-M4 / defaults",
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4f-default",
+      "inherits": "base",
+      "displayName": "Cortex-M4F hard-float / defaults",
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "fpv4-sp-d16",
+        "ARM_NONE_EABI_FLOAT_ABI": "hard"
+      }
+    },
+    {
+      "name": "m7f-default",
+      "inherits": "base",
+      "displayName": "Cortex-M7F hard-float / defaults",
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m7",
+        "ARM_NONE_EABI_FPU": "fpv5-d16",
+        "ARM_NONE_EABI_FLOAT_ABI": "hard"
+      }
+    },
+    {
+      "name": "m33-default",
+      "inherits": "base",
+      "displayName": "Cortex-M33 / defaults",
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m33",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "m0p-default",
+      "configurePreset": "m0p-default"
+    },
+    {
+      "name": "m4-default",
+      "configurePreset": "m4-default"
+    },
+    {
+      "name": "m4f-default",
+      "configurePreset": "m4f-default"
+    },
+    {
+      "name": "m7f-default",
+      "configurePreset": "m7f-default"
+    },
+    {
+      "name": "m33-default",
+      "configurePreset": "m33-default"
+    }
+  ]
+}
