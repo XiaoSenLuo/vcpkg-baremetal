@@ -1,8 +1,8 @@
 # libc++ built through LLVM's "runtimes" bootstrap. On bare-metal ARM it binds
 # to this overlay's picolibc (the picolibc feature, default there) or to the
 # toolchain's bundled newlib (libcxx[core]); on hosted targets it binds to the
-# platform C library. 18.1.x is the newest LLVM whose headers still accept
-# GCC 13: LLVM 19 uses __has_feature unguarded, which only GCC 15 provides.
+# platform C library. LLVM 19 headers query __has_feature unguarded (GCC only
+# provides it from 14.1), and LLVM's own CI builds the runtimes with gcc-14.
 
 vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
 
@@ -16,12 +16,12 @@ include("${cmake_vars_file}")
 
 if("${VCPKG_DETECTED_CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
     if(
-        "${VCPKG_DETECTED_CMAKE_CXX_COMPILER_VERSION}" VERSION_LESS "13.0.0"
-        OR "${VCPKG_DETECTED_CMAKE_CXX_COMPILER_VERSION}" VERSION_GREATER_EQUAL "14.0.0"
+        "${VCPKG_DETECTED_CMAKE_CXX_COMPILER_VERSION}" VERSION_LESS "14.0.0"
+        OR "${VCPKG_DETECTED_CMAKE_CXX_COMPILER_VERSION}" VERSION_GREATER_EQUAL "15.0.0"
     )
         message(
             FATAL_ERROR
-            "Detected gcc ${VCPKG_DETECTED_CMAKE_CXX_COMPILER_VERSION}, llvm ${VERSION} only support gcc 13, (see llvm ci workflow)"
+            "Detected gcc ${VCPKG_DETECTED_CMAKE_CXX_COMPILER_VERSION}, llvm ${VERSION} only support gcc 14, (see llvm ci workflow)"
         )
     endif()
 endif()
@@ -34,9 +34,9 @@ vcpkg_add_to_path(PREPEND "${PYTHON3_DIR}")
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO llvm/llvm-project
-    REF llvmorg-18.1.8
+    REF llvmorg-19.1.7
     SHA512
-        a2b5e4d52dbddc47b4e10e3c8acb1b04b7ef97b723d160d591cb83ccff6edc0433a2dbca55074d42b533b406647b34dc0df1791b6a33879902addbe67735d1cc
+        775a3f7cdcc71c7a104f25d33094d82534f4d9fe0a227adeab12c51d3d579f7fdae2b8ba78c9c30b59ee55934d542241c8d2a090215adf14678354bd83aec9c7
     HEAD_REF main
     PATCHES patches/0001-ctime-timespec-get-guard.patch
 )
