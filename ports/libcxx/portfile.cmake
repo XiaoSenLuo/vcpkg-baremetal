@@ -11,6 +11,20 @@ if(VCPKG_CROSSCOMPILING)
     set(VCPKG_POLICY_SKIP_ARCHITECTURE_CHECK enabled)
 endif()
 
+vcpkg_cmake_get_vars(cmake_vars_file)
+include("${cmake_vars_file}")
+
+if("${VCPKG_DETECTED_CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
+    if(
+        "${VCPKG_DETECTED_CMAKE_CXX_COMPILER_VERSION}" VERSION_LESS "13.0.0"
+        OR "${VCPKG_DETECTED_CMAKE_CXX_COMPILER_VERSION}" VERSION_GREATER_EQUAL "14.0.0"
+    )
+        message(
+            FATAL_ERROR
+            "Detected gcc ${VCPKG_DETECTED_CMAKE_CXX_COMPILER_VERSION}, llvm ${VERSION} only support gcc 13, (see llvm ci workflow)"
+        )
+    endif()
+endif()
 # LLVM's CMake find_package(Python3 COMPONENTS Interpreter); provide a
 # vcpkg-managed interpreter instead of relying on whatever the host PATH has
 vcpkg_find_acquire_program(PYTHON3)
@@ -22,7 +36,7 @@ vcpkg_from_github(
     REPO llvm/llvm-project
     REF llvmorg-18.1.8
     SHA512
-    a2b5e4d52dbddc47b4e10e3c8acb1b04b7ef97b723d160d591cb83ccff6edc0433a2dbca55074d42b533b406647b34dc0df1791b6a33879902addbe67735d1cc
+        a2b5e4d52dbddc47b4e10e3c8acb1b04b7ef97b723d160d591cb83ccff6edc0433a2dbca55074d42b533b406647b34dc0df1791b6a33879902addbe67735d1cc
     HEAD_REF main
     PATCHES patches/0001-ctime-timespec-get-guard.patch
 )
@@ -31,9 +45,6 @@ vcpkg_check_features(
     OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES exceptions WITH_EXCEPTIONS rtti WITH_RTTI picolibc WITH_PICOLIBC
 )
-
-vcpkg_cmake_get_vars(cmake_vars_file)
-include("${cmake_vars_file}")
 
 set(_libcxx_runtimes libcxx;libcxxabi)
 set(_libcxx_options
@@ -92,7 +103,7 @@ list(JOIN _libcxx_runtimes "\\;" _runtimes_arg)
 list(APPEND _libcxx_options "-DLLVM_ENABLE_RUNTIMES=${_runtimes_arg}" "-DPython3_EXECUTABLE=${PYTHON3}")
 
 # GNU toolchains need flag surgery; MSVC and clang need none of this
-if("${VCPKG_DETECTED_CMAKE_C_COMPILER_ID}" STREQUAL "GNU")
+if("${VCPKG_DETECTED_CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
     # picolibc's installed specs + prefix route the build at the picolibc
     # port's headers instead of the toolchain's bundled newlib (same contract
     # as unofficial::picolibc). Space-separated, not a CMake list: these are
@@ -135,13 +146,13 @@ vcpkg_cmake_configure(SOURCE_PATH "${SOURCE_PATH}/runtimes" OPTIONS ${_libcxx_op
 
 vcpkg_cmake_install()
 
-configure_file("${CMAKE_CURRENT_LIST_DIR}/libcxxConfig.cmake.in" "${CURRENT_PACKAGES_DIR}/share/${PORT}/libcxxConfig.cmake" @ONLY)
+configure_file(
+    "${CMAKE_CURRENT_LIST_DIR}/libcxxConfig.cmake.in"
+    "${CURRENT_PACKAGES_DIR}/share/${PORT}/libcxxConfig.cmake"
+    @ONLY
+)
 
 file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include" "${CURRENT_PACKAGES_DIR}/debug/share")
 
-vcpkg_install_copyright(
-    FILE_LIST
-        "${SOURCE_PATH}/libcxx/LICENSE.TXT"
-        "${SOURCE_PATH}/libcxxabi/LICENSE.TXT"
-)
+vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/libcxx/LICENSE.TXT" "${SOURCE_PATH}/libcxxabi/LICENSE.TXT")
 file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")
