@@ -3,13 +3,6 @@
 
 set(VCPKG_POLICY_ALLOW_RESTRICTED_HEADERS enabled)
 
-if(NOT VCPKG_CHAINLOAD_TOOLCHAIN_FILE MATCHES "arm-none-eabi")
-    message(
-        FATAL_ERROR
-        "picolibc needs a triplet that chains the arm-none-eabi-gcc toolchain, such as arm-neon-baremetal"
-    )
-endif()
-
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO picolibc/picolibc
@@ -17,6 +10,7 @@ vcpkg_from_github(
     SHA512
         59018428869229f750b75361fd7c9a75cea20f1932b025c43e1d9b647aad4587fe23d9dd5d3e5a36076cc0c0c3f7c7e0867618331962babfeb54722a51bf99ba
     HEAD_REF main
+    PATCHES patches/0001-cdefs-has-extension-fallback.patch
 )
 
 # Meson >=1.11 parses prefix with the target system's path rules and rejects

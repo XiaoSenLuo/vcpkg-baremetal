@@ -1,7 +1,7 @@
 {
   "name": "picolibc",
   "version": "1.8.12",
-  "port-version": 5,
+  "port-version": 6,
   "description": "A C library designed for embedded 32-bit systems with limited memory",
   "homepage": "https://picolibc.org",
   "license": "BSD-3-Clause",
@@ -69,11 +69,11 @@
     "io-long-long": {
       "description": "Enable long long support in the integer printf/scanf"
     },
-    "io-pos-args": {
-      "description": "Enable positional argument support in the printf family"
-    },
     "io-percent-b": {
       "description": "Support the %b/%B formats in printf and scanf"
+    },
+    "io-pos-args": {
+      "description": "Enable positional argument support in the printf family"
     },
     "io-wchar": {
       "description": "Enable wide character support in printf/scanf (requires multi-byte support)",
