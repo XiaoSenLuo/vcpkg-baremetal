@@ -43,6 +43,19 @@
       }
     },
     {
+      "name": "m4-core",
+      "inherits": "base",
+      "displayName": "Cortex-M4 soft-float / libcxx[core] (newlib backend)",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_FEATURES": "test-core"
+      },
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
       "name": "m4-exceptions",
       "inherits": "base",
       "displayName": "Cortex-M4 soft-float / libcxx[exceptions]",
@@ -86,6 +99,10 @@
     {
       "name": "m4-default",
       "configurePreset": "m4-default"
+    },
+    {
+      "name": "m4-core",
+      "configurePreset": "m4-core"
     },
     {
       "name": "m4f-default",

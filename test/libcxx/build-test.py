@@ -27,6 +27,8 @@ CASES = [
     dict(name="m4f-default", preset="m4f-default", expect="ok",
          assert_file="vcpkg_installed/arm-none-baremetal/include/c++/v1/vector",
          assert_no_file="vcpkg_installed/arm-none-baremetal/lib/libunwind.a"),
+    dict(name="m4-core", preset="m4-core", expect="ok",
+         assert_file="vcpkg_installed/arm-none-baremetal/lib/libc++.a"),
     dict(name="m4-exceptions", preset="m4-exceptions", expect="ok",
          assert_file="vcpkg_installed/arm-none-baremetal/lib/libunwind.a"),
     dict(name="m4-rtti", preset="m4-rtti", expect="ok",

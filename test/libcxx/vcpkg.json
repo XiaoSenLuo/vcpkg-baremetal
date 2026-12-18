@@ -10,46 +10,50 @@
     }
   ],
   "features": {
-    "test-defaults": {
-      "description": "libcxx with default features: no exceptions, no RTTI",
-      "dependencies": [
-        {
-          "name": "libcxx"
-        }
-      ]
-    },
-    "test-exceptions": {
-      "description": "libcxx with the exceptions feature (adds libunwind)",
+    "test-core": {
+      "description": "libcxx[core]: the toolchain's bundled newlib backend instead of picolibc",
       "dependencies": [
         {
           "name": "libcxx",
-          "default-features": false,
+          "default-features": false
+        }
+      ]
+    },
+    "test-defaults": {
+      "description": "libcxx with default features: picolibc backend, no exceptions, no RTTI",
+      "dependencies": [
+        "libcxx"
+      ]
+    },
+    "test-exceptions": {
+      "description": "libcxx with the exceptions feature on the picolibc backend (adds libunwind)",
+      "dependencies": [
+        {
+          "name": "libcxx",
           "features": [
             "exceptions"
           ]
         }
       ]
     },
-    "test-rtti": {
-      "description": "libcxx with the rtti feature",
+    "test-exceptions-rtti": {
+      "description": "libcxx with both the exceptions and rtti features on the picolibc backend",
       "dependencies": [
         {
           "name": "libcxx",
-          "default-features": false,
           "features": [
+            "exceptions",
             "rtti"
           ]
         }
       ]
     },
-    "test-exceptions-rtti": {
-      "description": "libcxx with both the exceptions and rtti features",
+    "test-rtti": {
+      "description": "libcxx with the rtti feature on the picolibc backend",
       "dependencies": [
         {
           "name": "libcxx",
-          "default-features": false,
           "features": [
-            "exceptions",
             "rtti"
           ]
         }

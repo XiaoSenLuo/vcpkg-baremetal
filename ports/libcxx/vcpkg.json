@@ -1,23 +1,44 @@
 {
   "name": "libcxx",
   "version": "18.1.8",
-  "description": "LLVM C++ standard library and C++ ABI runtime (libc++ and libc++abi, plus LLVM libunwind when exceptions are enabled) built against this overlay's picolibc for bare-metal ARM targets",
+  "description": "LLVM C++ standard library and C++ ABI runtime (libc++ and libc++abi, plus LLVM libunwind when exceptions are enabled). On bare-metal ARM it binds to the overlay's picolibc (default) or the toolchain's bundled newlib; on hosted targets it binds to the platform C library",
   "homepage": "https://libcxx.llvm.org/",
   "license": "Apache-2.0 WITH LLVM-exception",
-  "supports": "arm",
   "dependencies": [
-    {
-      "name": "picolibc",
-      "default-features": false
-    },
     {
       "name": "vcpkg-cmake",
       "host": true
+    },
+    {
+      "name": "vcpkg-cmake-get-vars",
+      "host": true
     }
+  ],
+  "default-features": [
+    "picolibc"
   ],
   "features": {
     "exceptions": {
-      "description": "Build with C++ exception support; adds LLVM libunwind and merges the unwinder into libc++abi (LIBCXXABI_ENABLE_STATIC_UNWINDER)"
+      "description": "Build with C++ exception support; adds LLVM libunwind and merges the unwinder into libc++abi (LIBCXXABI_ENABLE_STATIC_UNWINDER). Implies rtti: upstream forbids exceptions without RTTI (llvm-project#66117)",
+      "dependencies": [
+        {
+          "name": "libcxx",
+          "default-features": false,
+          "features": [
+            "rtti"
+          ]
+        }
+      ]
+    },
+    "picolibc": {
+      "description": "Build against the overlay's picolibc instead of the toolchain's C library (bare-metal ARM only; skipped as a default elsewhere)",
+      "supports": "arm",
+      "dependencies": [
+        {
+          "name": "picolibc",
+          "default-features": false
+        }
+      ]
     },
     "rtti": {
       "description": "Build libc++ with RTTI support (typeid and dynamic_cast); libc++abi always keeps its internal RTTI, which implements those facilities"
