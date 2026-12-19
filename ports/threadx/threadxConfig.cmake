@@ -64,7 +64,6 @@ select_library_configurations(freertos-threadx)
 if(NOT freertos-threadx_LIBRARY)
     set(freertos-threadx_FOUND FALSE)
     set(FREERTOS-THREADX_FOUND FALSE)
-    unset(THREADX_PREFIX)
     return()
 endif()
 
@@ -88,4 +87,42 @@ if(NOT TARGET unofficial::azrtos::freertos-threadx)
     target_link_libraries(unofficial::azrtos::freertos-threadx INTERFACE unofficial::azrtos::threadx)
 endif()
 
-unset(THREADX_PREFIX)
+set(posix-threadx_INCLUDE_DIR ${threadx_INCLUDE_DIR})
+find_library(posix-threadx_LIBRARY_RELEASE NAMES posix-threadx PATHS "${THREADX_PREFIX}/lib" NO_DEFAULT_PATH)
+find_library(
+    posix-threadx_LIBRARY_DEBUG
+    NAMES posix-threadxd posix-threadx
+    PATHS "${THREADX_PREFIX}/debug/lib"
+    NO_DEFAULT_PATH
+)
+# not found library that debug build type, fallback to release
+if(NOT posix-threadx_LIBRARY_DEBUG)
+    set(posix-threadx_LIBRARY_DEBUG posix-threadx_LIBRARY_RELEASE)
+endif()
+select_library_configurations(posix-threadx)
+
+if(NOT posix-threadx_LIBRARY)
+    set(posix-threadx_FOUND FALSE)
+    set(POSIX-THREADX_FOUND FALSE)
+    return()
+endif()
+
+mark_as_advanced(posix-threadx_INCLUDE_DIR posix-threadx_LIBRARY_RELEASE posix-threadx_LIBRARY_DEBUG)
+
+if(NOT TARGET unofficial::azrtos::posix-threadx)
+    add_library(unofficial::azrtos::posix-threadx STATIC IMPORTED)
+    set_target_properties(
+        unofficial::azrtos::posix-threadx
+        PROPERTIES
+            IMPORTED_LOCATION "${posix-threadx_LIBRARY_RELEASE}"
+            IMPORTED_LOCATION_DEBUG "${posix-threadx_LIBRARY_DEBUG}"
+            MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release
+            MAP_IMPORTED_CONFIG_MINSIZEREL Release
+    )
+    target_include_directories(
+        unofficial::azrtos::posix-threadx
+        INTERFACE "${THREADX_PREFIX}/include" "${THREADX_PREFIX}/include/posix-threadx"
+    )
+    target_compile_definitions(unofficial::azrtos::posix-threadx INTERFACE "TX_INCLUDE_USER_DEFINE_FILE")
+    target_link_libraries(unofficial::azrtos::posix-threadx INTERFACE unofficial::azrtos::threadx)
+endif()

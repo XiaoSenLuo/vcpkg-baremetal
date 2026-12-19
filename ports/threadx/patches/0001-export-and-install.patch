@@ -1,8 +1,17 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 940717df..b7d616e3 100644
+index 940717df..30f370aa 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -61,8 +61,10 @@ add_library("azrtos::${PROJECT_NAME}" ALIAS ${PROJECT_NAME})
+@@ -23,6 +23,8 @@ if(NOT ((THREADX_ARCH STREQUAL "win32") OR (THREADX_ARCH STREQUAL "win64")))
+ endif()
+ 
+ option(THREADX_SMP "Build ThreadX SMP version" OFF)
++option(THREADX_ENABLE_FREERTOS_COMPATIBILITY "Build FreeRTOS compatibility layer" OFF)
++option(THREADX_ENABLE_POSIX_COMPATIBILITY "Build POSIX API compatibility layer" OFF)
+ 
+ # Enable testing at the top level so that tests registered by ports and
+ # example builds further down the tree are discoverable with ctest from the
+@@ -61,8 +63,10 @@ add_library("azrtos::${PROJECT_NAME}" ALIAS ${PROJECT_NAME})
  set(CUSTOM_INC_DIR ${CMAKE_CURRENT_BINARY_DIR}/custom_inc)
  
  # Pick up the port specific variables and apply them
@@ -13,32 +22,94 @@ index 940717df..b7d616e3 100644
  else()
      add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/${TX_PORT_DIR}/${TX_ARCH_DIR}/${THREADX_TOOLCHAIN})
  endif()
-@@ -71,7 +73,11 @@ endif()
+@@ -71,17 +75,24 @@ endif()
  add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/${TX_COMMON_DIR})
  
  # Define the FreeRTOS adaptation layer
 -add_library(freertos-threadx EXCLUDE_FROM_ALL)
-+if(THREADX_SMP)
-+    add_library(freertos-threadx EXCLUDE_FROM_ALL)
-+else()
-+    add_library(freertos-threadx)
+-target_include_directories(freertos-threadx
+-    SYSTEM
+-    PUBLIC
+-    ${CMAKE_CURRENT_LIST_DIR}/utility/rtos_compatibility_layers/FreeRTOS
+-)
+-target_sources(freertos-threadx
+-    PRIVATE
+-    ${CMAKE_CURRENT_LIST_DIR}/utility/rtos_compatibility_layers/FreeRTOS/tx_freertos.c
+-)
+-target_link_libraries(freertos-threadx PUBLIC threadx)
++if(THREADX_ENABLE_FREERTOS_COMPATIBILITY)
++    if(THREADX_SMP)
++        add_library(freertos-threadx EXCLUDE_FROM_ALL)
++        set(THREADX_ENABLE_FREERTOS_COMPATIBILITY OFF CACHE BOOL "" FORCE)
++    else()
++        add_library(freertos-threadx)
++    endif()
++    target_include_directories(freertos-threadx
++        SYSTEM
++        PUBLIC
++        ${CMAKE_CURRENT_LIST_DIR}/utility/rtos_compatibility_layers/FreeRTOS
++    )
++    target_sources(freertos-threadx
++        PRIVATE
++        ${CMAKE_CURRENT_LIST_DIR}/utility/rtos_compatibility_layers/FreeRTOS/tx_freertos.c
++    )
++    target_link_libraries(freertos-threadx PUBLIC threadx)
 +endif()
- target_include_directories(freertos-threadx
-     SYSTEM
-     PUBLIC
-@@ -82,6 +88,11 @@ target_sources(freertos-threadx
-     ${CMAKE_CURRENT_LIST_DIR}/utility/rtos_compatibility_layers/FreeRTOS/tx_freertos.c
- )
- target_link_libraries(freertos-threadx PUBLIC threadx)
-+# vcpkg overlay port: the layer is prebuilt, so it compiles against the
-+# shipped config template; consumers supply their own FreeRTOSConfig.h
-+target_include_directories(freertos-threadx PRIVATE
-+    ${CMAKE_CURRENT_LIST_DIR}/utility/rtos_compatibility_layers/FreeRTOS/config_template
-+)
  
  # Define the POSIX compatibility layer.  It supplies its own errno.h, fcntl.h,
  # pthread.h, sched.h, signal.h and time.h, so it cannot be combined with the
-@@ -140,3 +151,17 @@ set(CPACK_SOURCE_IGNORE_FILES
+@@ -95,14 +106,19 @@ target_link_libraries(freertos-threadx PUBLIC threadx)
+ # build, and the layer has no notion of which core it is running on.
+ if(THREADX_ARCH MATCHES "^(linux|win32|win64)$")
+     message(STATUS "POSIX compatibility layer not available for ${THREADX_ARCH}")
++    set(THREADX_ENABLE_POSIX_COMPATIBILITY OFF FORCE BOOL "" FORCE)
+ elseif(THREADX_SMP)
+     message(STATUS "POSIX compatibility layer not available for SMP builds")
++    set(THREADX_ENABLE_POSIX_COMPATIBILITY OFF FORCE BOOL "" FORCE)
+ else()
+-    add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/utility/rtos_compatibility_layers/posix)
++    if(THREADX_ENABLE_POSIX_COMPATIBILITY)
++        add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/utility/rtos_compatibility_layers/posix)
++        set_target_properties(posix-threadx PROPERTIES EXCLUDE_FROM_ALL FALSE)
++    endif()
+ endif()
+ 
+ # If the user provided an override, copy it to the custom directory
+-if (NOT TX_USER_FILE)
++if(NOT TX_USER_FILE)
+     message(STATUS "Using default tx_user.h file")
+     set(TX_USER_FILE ${CMAKE_CURRENT_LIST_DIR}/${TX_COMMON_DIR}/inc/tx_user_sample.h)
+ else()
+@@ -114,9 +130,9 @@ target_include_directories(${PROJECT_NAME}
+     PUBLIC
+     ${CUSTOM_INC_DIR}
+ )
+-target_compile_definitions(${PROJECT_NAME} PUBLIC "TX_INCLUDE_USER_DEFINE_FILE" )
++target_compile_definitions(${PROJECT_NAME} PUBLIC "TX_INCLUDE_USER_DEFINE_FILE")
+ if(THREADX_SMP)
+-    target_compile_definitions(${PROJECT_NAME} PUBLIC "TX_MPCORE" )
++    target_compile_definitions(${PROJECT_NAME} PUBLIC "TX_MPCORE")
+ endif()
+ 
+ # Optional: build for S-mode (Supervisor mode) instead of M-mode (Machine mode).
+@@ -130,13 +146,32 @@ endif()
+ # Enable a build target that produces a ZIP file of all sources
+ set(CPACK_SOURCE_GENERATOR "ZIP")
+ set(CPACK_SOURCE_IGNORE_FILES
+-  \\.git/
+-  \\.github/
+-  _build/
+-  \\.git
+-  \\.gitattributes
+-  \\.gitignore
+-  ".*~$"
++    \\.git/
++    \\.github/
++    _build/
++    \\.git
++    \\.gitattributes
++    \\.gitignore
++    ".*~$"
  )
  set(CPACK_VERBATIM_VARIABLES YES)
  include(CPack)
@@ -46,13 +117,18 @@ index 940717df..b7d616e3 100644
 +# vcpkg overlay port: upstream ships no install rules. The exported names are
 +# assembled by the port's threadxConfig.cmake as unofficial::azrtos::*.
 +install(TARGETS threadx ARCHIVE DESTINATION lib)
-+if(NOT THREADX_SMP)
-+    install(TARGETS freertos-threadx ARCHIVE DESTINATION lib)
-+endif()
 +install(DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/${TX_COMMON_DIR}/inc/ DESTINATION include FILES_MATCHING PATTERN "*.h")
 +install(DIRECTORY ${PORT_INC_DIR}/ DESTINATION include FILES_MATCHING PATTERN "*.h")
 +install(FILES ${CUSTOM_INC_DIR}/tx_user.h DESTINATION include)
-+if(NOT THREADX_SMP)
-+    install(DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/utility/rtos_compatibility_layers/FreeRTOS/ DESTINATION include/freertos-threadx FILES_MATCHING PATTERN "*.h")
-+    install(DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/utility/rtos_compatibility_layers/FreeRTOS/config_template DESTINATION include/freertos-threadx)
++
++if(THREADX_ENABLE_FREERTOS_COMPATIBILITY)
++    if(NOT THREADX_SMP)
++        install(TARGETS freertos-threadx ARCHIVE DESTINATION lib)
++        install(DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/utility/rtos_compatibility_layers/FreeRTOS/ DESTINATION include/freertos-threadx FILES_MATCHING PATTERN "*.h" PATTERN "config_template" EXCLUDE)
++    endif()
++endif()
++
++if(THREADX_ENABLE_POSIX_COMPATIBILITY)
++    install(TARGETS posix-threadx ARCHIVE DESTINATION lib)
++    install(DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/utility/rtos_compatibility_layers/posix/ DESTINATION include/posix-threadx FILES_MATCHING PATTERN "*.h")
 +endif()

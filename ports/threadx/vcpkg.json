@@ -1,7 +1,7 @@
 {
   "name": "threadx",
   "version": "6.5.2",
-  "port-version": 9,
+  "port-version": 10,
   "description": "Embedded real-time operating system (Azure RTOS / Eclipse ThreadX)",
   "homepage": "https://github.com/eclipse-threadx/ThreadX",
   "license": "MIT",
@@ -17,6 +17,7 @@
     }
   ],
   "default-features": [
+    "const-names",
     "filex-pointer",
     "inline",
     "not-interruptable",
@@ -62,6 +63,17 @@
     "fiq-support": {
       "description": "TX_ENABLE_FIQ_SUPPORT: manage FIQ context (ARM9/ARM11/Cortex-A ports)"
     },
+    "freertos-compatibility": {
+      "description": "build FreeRTOS compatibility layer",
+      "dependencies": [
+        {
+          "name": "threadx",
+          "features": [
+            "const-names"
+          ]
+        }
+      ]
+    },
     "fpu-support": {
       "description": "TX_ENABLE_FPU_SUPPORT: enable FPU context handling in the scheduler (ARMv8-M ports)"
     },
@@ -102,6 +114,7 @@
           "name": "threadx",
           "default-features": false,
           "features": [
+            "const-names",
             "error-checking",
             "filex-pointer",
             "inline",
@@ -120,6 +133,7 @@
           "name": "threadx",
           "default-features": false,
           "features": [
+            "const-names",
             "error-checking",
             "inline",
             "not-interruptable",
@@ -131,6 +145,9 @@
     },
     "port-use-basepri": {
       "description": "TX_PORT_USE_BASEPRI: use BASEPRI instead of PRIMASK for interrupt locking (Cortex-M ports)"
+    },
+    "posix-compatibility": {
+      "description": "Build Posix API compatibility layer"
     },
     "preemption-threshold": {
       "description": "Preemption-threshold scheduling (upstream default); disabling applies TX_DISABLE_PREEMPTION_THRESHOLD: smaller, faster"

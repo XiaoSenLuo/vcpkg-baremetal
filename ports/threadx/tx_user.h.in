@@ -95,12 +95,23 @@
    readme.md); unused by the plain kernel. The bsd feature appends the
    per-thread errno slot NetX Duo's BSD layer accesses (its upstream test
    tx_user.h does the same) into the same extension slot */
+#cmakedefine TX_ENABLE_FREERTOS_COMPATIBILITY
+#cmakedefine TX_ENABLE_POSIX_COMPATIBILITY
 #cmakedefine TX_BSD_THREAD_EXTENSION
-#ifdef TX_BSD_THREAD_EXTENSION
-#define TX_THREAD_USER_EXTENSION VOID *txfr_thread_ptr; int bsd_errno;
+
+#ifdef TX_ENABLE_FREERTOS_COMPATIBILITY
+#define TX_THREAD_USER_EXTENSION_FR VOID *txfr_thread_ptr;
 #else
-#define TX_THREAD_USER_EXTENSION VOID *txfr_thread_ptr
+#define TX_THREAD_USER_EXTENSION_FR
 #endif
+
+#ifdef TX_BSD_THREAD_EXTENSION
+#define TX_THREAD_USER_EXTENSION_BSD int bsd_errno;
+#else
+#define TX_THREAD_USER_EXTENSION_BSD
+#endif
+
+#define TX_THREAD_USER_EXTENSION TX_THREAD_USER_EXTENSION_FR TX_THREAD_USER_EXTENSION_BSD
 
 /* the port always defines the tick rate (upstream default would be 100);
    the tick-100-per-second feature selects 100 instead of the port default */

@@ -108,6 +108,7 @@ vcpkg_check_features(
         execution-profile TX_EXECUTION_PROFILE_ENABLE
         fiq-nesting TX_ENABLE_FIQ_NESTING
         fiq-support TX_ENABLE_FIQ_SUPPORT
+        freertos-compatibility THREADX_ENABLE_FREERTOS_COMPATIBILITY
         fpu-support TX_ENABLE_FPU_SUPPORT
         inline-thread-resume-suspend TX_INLINE_THREAD_RESUME_SUSPEND
         irq-nesting TX_ENABLE_IRQ_NESTING
@@ -118,6 +119,7 @@ vcpkg_check_features(
         no-timer TX_NO_TIMER
         not-interruptable TX_NOT_INTERRUPTABLE
         port-use-basepri TX_PORT_USE_BASEPRI
+        posix-compatibility THREADX_ENABLE_POSIX_COMPATIBILITY
         queue-performance-info TX_QUEUE_ENABLE_PERFORMANCE_INFO
         random-number-stack-filling TX_ENABLE_RANDOM_NUMBER_STACK_FILLING
         reactivate-inline TX_REACTIVATE_INLINE
@@ -157,15 +159,36 @@ if(DEFINED THREADX_CUSTOM_CONF_FILE AND EXISTS "${THREADX_CUSTOM_CONF_FILE}")
     file(COPY_FILE "${THREADX_CUSTOM_CONF_FILE}" "${SOURCE_PATH}/common/inc/tx_custom.h")
     set(TX_INCLUDE_CUSTOM_CONF_FILE "#include \"tx_custom.h\"")
 endif()
-configure_file("${CMAKE_CURRENT_LIST_DIR}/tx_user.h.in" "${SOURCE_PATH}/tx_user.h")
 
 set(_tx_option "")
 if(DEFINED THREADX_CUSTOM_PORT AND EXISTS "${THREADX_CUSTOM_PORT}")
     file(MAKE_DIRECTORY "${SOURCE_PATH}/custom_port")
     file(COPY "${THREADX_CUSTOM_PORT}" DESTINATION "${SOURCE_PATH}/custom_port")
-    string(APPEND _tx_option "-DTHREADX_CUSTOM_PORT=custom_port")
+    list(APPEND _tx_option "-DTHREADX_CUSTOM_PORT=custom_port")
 endif()
-
+if(THREADX_ENABLE_FREERTOS_COMPATIBILITY)
+    list(APPEND _tx_option "-DTHREADX_ENABLE_FREERTOS_COMPATIBILITY=ON")
+    set(TX_ENABLE_FREERTOS_COMPATIBILITY ON)
+    if(DEFINED FREERTOS_CUSTOM_CONF_FILE AND EXISTS "${FREERTOS_CUSTOM_CONF_FILE}")
+        file(
+            COPY_FILE "${FREERTOS_CUSTOM_CONF_FILE}"
+            "${SOURCE_PATH}/utility/rtos_compatibility_layers/FreeRTOS/FreeRTOSConfig.h"
+        )
+    else()
+        file(
+            COPY_FILE "${SOURCE_PATH}/utility/rtos_compatibility_layers/FreeRTOS/config_template/FreeRTOSConfig.h"
+            "${SOURCE_PATH}/utility/rtos_compatibility_layers/FreeRTOS/FreeRTOSConfig.h"
+        )
+    endif()
+else()
+    list(APPEND _tx_option "-DTHREADX_ENABLE_FREERTOS_COMPATIBILITY=OFF")
+endif()
+if(THREADX_ENABLE_POSIX_COMPATIBILITY)
+    list(APPEND _tx_option "-DTHREADX_ENABLE_POSIX_COMPATIBILITY=ON")
+    set(TX_ENABLE_POSIX_COMPATIBILITY ON)
+else()
+    list(APPEND _tx_option "-DTHREADX_ENABLE_POSIX_COMPATIBILITY=OFF")
+endif()
 if(THREADX_SMP)
     set(THREADX_PORT_DIR "ports_smp/${THREADX_ARCH}_smp")
 else()
@@ -178,6 +201,8 @@ if(NOT IS_DIRECTORY "${SOURCE_PATH}/${THREADX_PORT_DIR}")
     list(JOIN THREADX_AVAILABLE " " THREADX_AVAILABLE)
     message(FATAL_ERROR "threadx port directory '${THREADX_PORT_DIR}' does not exist; available: ${THREADX_AVAILABLE}")
 endif()
+
+configure_file("${CMAKE_CURRENT_LIST_DIR}/tx_user.h.in" "${SOURCE_PATH}/tx_user.h")
 
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
