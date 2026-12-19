@@ -1,6 +1,6 @@
 {
   "name": "libcxx",
-  "version": "20.1.8",
+  "version": "21.1.8",
   "description": "LLVM C++ standard library and C++ ABI runtime (libc++ and libc++abi, plus LLVM libunwind when exceptions are enabled). On bare-metal ARM it binds to the overlay's picolibc (default) or the toolchain's bundled newlib; on hosted targets it binds to the platform C library",
   "homepage": "https://libcxx.llvm.org/",
   "license": "Apache-2.0 WITH LLVM-exception",
