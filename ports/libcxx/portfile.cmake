@@ -35,14 +35,11 @@ vcpkg_add_to_path(PREPEND "${PYTHON3_DIR}")
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO llvm/llvm-project
-    REF llvmorg-22.1.8
+    REF llvmorg-23.1.8
     SHA512
-        5669b5722e6e829001d7227bfdc61b910e1d7784fe366a9cbcea96a0957fee7dfaa7bdaecc64c8dadfddc2fce91372f66628006f974611adf9415d2fbc156ede
+        dbb24becc9cfa76588d19e4ce277989e1a13a8018a1783e9a7945c1d112d1cc00672c5dcf244fb706eec841bab2d62e994020ce8154c00374a9fea3f810a51e9
     HEAD_REF main
-    PATCHES
-        patches/0001-ctime-timespec-get-guard.patch
-        patches/0002-limits-macros-llong-fallback.patch
-        patches/0003-stdfix-fixed-point-probe-gcc-cxx.patch
+    PATCHES patches/0001-ctime-timespec-get-guard.patch patches/0002-limits-macros-llong-fallback.patch
 )
 
 vcpkg_check_features(
