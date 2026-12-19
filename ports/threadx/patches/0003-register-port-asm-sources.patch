@@ -1,0 +1,719 @@
+diff --git a/ports/cortex_m3/gnu/CMakeLists.txt b/ports/cortex_m3/gnu/CMakeLists.txt
+index 1507e736..efcec124 100755
+--- a/ports/cortex_m3/gnu/CMakeLists.txt
++++ b/ports/cortex_m3/gnu/CMakeLists.txt
+@@ -2,9 +2,12 @@
+ target_sources(${PROJECT_NAME}
+     PRIVATE
+     # {{BEGIN_TARGET_SOURCES}}
++	${CMAKE_CURRENT_LIST_DIR}/src/tx_misra.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_context_restore.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_context_save.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_interrupt_control.S
++	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_interrupt_disable.S
++	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_interrupt_restore.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_schedule.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_stack_build.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_system_return.S
+diff --git a/ports/cortex_m3/gnu/src/tx_misra.S b/ports/cortex_m3/gnu/src/tx_misra.S
+index 10548671..1c84ee79 100644
+--- a/ports/cortex_m3/gnu/src/tx_misra.S
++++ b/ports/cortex_m3/gnu/src/tx_misra.S
+@@ -232,43 +232,79 @@ _tx_misra_uchar_pointer_dif:
+         .text
+         .thumb_func
+ _tx_misra_pointer_to_ulong_convert:
++        .thumb_func
+ _tx_misra_ulong_to_pointer_convert:
++        .thumb_func
+ _tx_misra_indirect_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_block_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_byte_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_align_type_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_event_flags_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_ulong_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_mutex_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_queue_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_semaphore_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_ulong_to_thread_pointer_convert:
++        .thumb_func
+ _tx_misra_timer_indirect_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_const_char_to_char_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_thread_pointer_convert:
+ #ifdef TX_ENABLE_EVENT_TRACE
++        .thumb_func
+ _tx_misra_object_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_object_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_header_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_entry_pointer_convert:
++        .thumb_func
+ _tx_misra_entry_to_uchar_pointer_convert:
+ #endif
++        .thumb_func
+ _tx_misra_char_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_event_flags_group_not_used:
++        .thumb_func
+ _tx_misra_event_flags_set_notify_not_used:
++        .thumb_func
+ _tx_misra_queue_not_used:
++        .thumb_func
+ _tx_misra_queue_send_notify_not_used:
++        .thumb_func
+ _tx_misra_semaphore_not_used:
++        .thumb_func
+ _tx_misra_semaphore_put_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_entry_exit_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_not_used:
+ 
+         BX       LR               // return
+diff --git a/ports/cortex_m33/gnu/CMakeLists.txt b/ports/cortex_m33/gnu/CMakeLists.txt
+index a8e45b82..8b62632f 100644
+--- a/ports/cortex_m33/gnu/CMakeLists.txt
++++ b/ports/cortex_m33/gnu/CMakeLists.txt
+@@ -1,6 +1,7 @@
+ target_sources(${PROJECT_NAME}
+     PRIVATE
+     # {{BEGIN_TARGET_SOURCES}}
++    ${CMAKE_CURRENT_LIST_DIR}/src/tx_misra.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/txe_thread_secure_stack_allocate.c
+     ${CMAKE_CURRENT_LIST_DIR}/src/txe_thread_secure_stack_free.c
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_context_restore.S
+@@ -12,6 +13,7 @@ target_sources(${PROJECT_NAME}
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack.c
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack_allocate.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack_free.S
++    ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack_initialize.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_stack_build.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_system_return.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_timer_interrupt.S
+diff --git a/ports/cortex_m33/gnu/src/tx_misra.S b/ports/cortex_m33/gnu/src/tx_misra.S
+index 10548671..1c84ee79 100644
+--- a/ports/cortex_m33/gnu/src/tx_misra.S
++++ b/ports/cortex_m33/gnu/src/tx_misra.S
+@@ -232,43 +232,79 @@ _tx_misra_uchar_pointer_dif:
+         .text
+         .thumb_func
+ _tx_misra_pointer_to_ulong_convert:
++        .thumb_func
+ _tx_misra_ulong_to_pointer_convert:
++        .thumb_func
+ _tx_misra_indirect_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_block_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_byte_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_align_type_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_event_flags_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_ulong_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_mutex_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_queue_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_semaphore_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_ulong_to_thread_pointer_convert:
++        .thumb_func
+ _tx_misra_timer_indirect_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_const_char_to_char_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_thread_pointer_convert:
+ #ifdef TX_ENABLE_EVENT_TRACE
++        .thumb_func
+ _tx_misra_object_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_object_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_header_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_entry_pointer_convert:
++        .thumb_func
+ _tx_misra_entry_to_uchar_pointer_convert:
+ #endif
++        .thumb_func
+ _tx_misra_char_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_event_flags_group_not_used:
++        .thumb_func
+ _tx_misra_event_flags_set_notify_not_used:
++        .thumb_func
+ _tx_misra_queue_not_used:
++        .thumb_func
+ _tx_misra_queue_send_notify_not_used:
++        .thumb_func
+ _tx_misra_semaphore_not_used:
++        .thumb_func
+ _tx_misra_semaphore_put_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_entry_exit_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_not_used:
+ 
+         BX       LR               // return
+diff --git a/ports/cortex_m4/gnu/CMakeLists.txt b/ports/cortex_m4/gnu/CMakeLists.txt
+index 1507e736..efcec124 100755
+--- a/ports/cortex_m4/gnu/CMakeLists.txt
++++ b/ports/cortex_m4/gnu/CMakeLists.txt
+@@ -2,9 +2,12 @@
+ target_sources(${PROJECT_NAME}
+     PRIVATE
+     # {{BEGIN_TARGET_SOURCES}}
++	${CMAKE_CURRENT_LIST_DIR}/src/tx_misra.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_context_restore.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_context_save.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_interrupt_control.S
++	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_interrupt_disable.S
++	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_interrupt_restore.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_schedule.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_stack_build.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_system_return.S
+diff --git a/ports/cortex_m4/gnu/src/tx_misra.S b/ports/cortex_m4/gnu/src/tx_misra.S
+index 10548671..1c84ee79 100644
+--- a/ports/cortex_m4/gnu/src/tx_misra.S
++++ b/ports/cortex_m4/gnu/src/tx_misra.S
+@@ -232,43 +232,79 @@ _tx_misra_uchar_pointer_dif:
+         .text
+         .thumb_func
+ _tx_misra_pointer_to_ulong_convert:
++        .thumb_func
+ _tx_misra_ulong_to_pointer_convert:
++        .thumb_func
+ _tx_misra_indirect_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_block_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_byte_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_align_type_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_event_flags_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_ulong_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_mutex_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_queue_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_semaphore_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_ulong_to_thread_pointer_convert:
++        .thumb_func
+ _tx_misra_timer_indirect_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_const_char_to_char_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_thread_pointer_convert:
+ #ifdef TX_ENABLE_EVENT_TRACE
++        .thumb_func
+ _tx_misra_object_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_object_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_header_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_entry_pointer_convert:
++        .thumb_func
+ _tx_misra_entry_to_uchar_pointer_convert:
+ #endif
++        .thumb_func
+ _tx_misra_char_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_event_flags_group_not_used:
++        .thumb_func
+ _tx_misra_event_flags_set_notify_not_used:
++        .thumb_func
+ _tx_misra_queue_not_used:
++        .thumb_func
+ _tx_misra_queue_send_notify_not_used:
++        .thumb_func
+ _tx_misra_semaphore_not_used:
++        .thumb_func
+ _tx_misra_semaphore_put_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_entry_exit_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_not_used:
+ 
+         BX       LR               // return
+diff --git a/ports/cortex_m52/gnu/CMakeLists.txt b/ports/cortex_m52/gnu/CMakeLists.txt
+index a8e45b82..8b62632f 100644
+--- a/ports/cortex_m52/gnu/CMakeLists.txt
++++ b/ports/cortex_m52/gnu/CMakeLists.txt
+@@ -1,6 +1,7 @@
+ target_sources(${PROJECT_NAME}
+     PRIVATE
+     # {{BEGIN_TARGET_SOURCES}}
++    ${CMAKE_CURRENT_LIST_DIR}/src/tx_misra.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/txe_thread_secure_stack_allocate.c
+     ${CMAKE_CURRENT_LIST_DIR}/src/txe_thread_secure_stack_free.c
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_context_restore.S
+@@ -12,6 +13,7 @@ target_sources(${PROJECT_NAME}
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack.c
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack_allocate.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack_free.S
++    ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack_initialize.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_stack_build.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_system_return.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_timer_interrupt.S
+diff --git a/ports/cortex_m52/gnu/src/tx_misra.S b/ports/cortex_m52/gnu/src/tx_misra.S
+index 10548671..1c84ee79 100644
+--- a/ports/cortex_m52/gnu/src/tx_misra.S
++++ b/ports/cortex_m52/gnu/src/tx_misra.S
+@@ -232,43 +232,79 @@ _tx_misra_uchar_pointer_dif:
+         .text
+         .thumb_func
+ _tx_misra_pointer_to_ulong_convert:
++        .thumb_func
+ _tx_misra_ulong_to_pointer_convert:
++        .thumb_func
+ _tx_misra_indirect_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_block_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_byte_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_align_type_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_event_flags_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_ulong_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_mutex_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_queue_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_semaphore_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_ulong_to_thread_pointer_convert:
++        .thumb_func
+ _tx_misra_timer_indirect_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_const_char_to_char_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_thread_pointer_convert:
+ #ifdef TX_ENABLE_EVENT_TRACE
++        .thumb_func
+ _tx_misra_object_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_object_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_header_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_entry_pointer_convert:
++        .thumb_func
+ _tx_misra_entry_to_uchar_pointer_convert:
+ #endif
++        .thumb_func
+ _tx_misra_char_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_event_flags_group_not_used:
++        .thumb_func
+ _tx_misra_event_flags_set_notify_not_used:
++        .thumb_func
+ _tx_misra_queue_not_used:
++        .thumb_func
+ _tx_misra_queue_send_notify_not_used:
++        .thumb_func
+ _tx_misra_semaphore_not_used:
++        .thumb_func
+ _tx_misra_semaphore_put_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_entry_exit_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_not_used:
+ 
+         BX       LR               // return
+diff --git a/ports/cortex_m55/gnu/CMakeLists.txt b/ports/cortex_m55/gnu/CMakeLists.txt
+index a8e45b82..8b62632f 100644
+--- a/ports/cortex_m55/gnu/CMakeLists.txt
++++ b/ports/cortex_m55/gnu/CMakeLists.txt
+@@ -1,6 +1,7 @@
+ target_sources(${PROJECT_NAME}
+     PRIVATE
+     # {{BEGIN_TARGET_SOURCES}}
++    ${CMAKE_CURRENT_LIST_DIR}/src/tx_misra.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/txe_thread_secure_stack_allocate.c
+     ${CMAKE_CURRENT_LIST_DIR}/src/txe_thread_secure_stack_free.c
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_context_restore.S
+@@ -12,6 +13,7 @@ target_sources(${PROJECT_NAME}
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack.c
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack_allocate.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack_free.S
++    ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack_initialize.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_stack_build.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_system_return.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_timer_interrupt.S
+diff --git a/ports/cortex_m55/gnu/src/tx_misra.S b/ports/cortex_m55/gnu/src/tx_misra.S
+index 10548671..1c84ee79 100644
+--- a/ports/cortex_m55/gnu/src/tx_misra.S
++++ b/ports/cortex_m55/gnu/src/tx_misra.S
+@@ -232,43 +232,79 @@ _tx_misra_uchar_pointer_dif:
+         .text
+         .thumb_func
+ _tx_misra_pointer_to_ulong_convert:
++        .thumb_func
+ _tx_misra_ulong_to_pointer_convert:
++        .thumb_func
+ _tx_misra_indirect_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_block_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_byte_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_align_type_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_event_flags_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_ulong_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_mutex_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_queue_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_semaphore_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_ulong_to_thread_pointer_convert:
++        .thumb_func
+ _tx_misra_timer_indirect_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_const_char_to_char_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_thread_pointer_convert:
+ #ifdef TX_ENABLE_EVENT_TRACE
++        .thumb_func
+ _tx_misra_object_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_object_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_header_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_entry_pointer_convert:
++        .thumb_func
+ _tx_misra_entry_to_uchar_pointer_convert:
+ #endif
++        .thumb_func
+ _tx_misra_char_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_event_flags_group_not_used:
++        .thumb_func
+ _tx_misra_event_flags_set_notify_not_used:
++        .thumb_func
+ _tx_misra_queue_not_used:
++        .thumb_func
+ _tx_misra_queue_send_notify_not_used:
++        .thumb_func
+ _tx_misra_semaphore_not_used:
++        .thumb_func
+ _tx_misra_semaphore_put_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_entry_exit_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_not_used:
+ 
+         BX       LR               // return
+diff --git a/ports/cortex_m7/gnu/CMakeLists.txt b/ports/cortex_m7/gnu/CMakeLists.txt
+index 7285f9d4..6720f59e 100755
+--- a/ports/cortex_m7/gnu/CMakeLists.txt
++++ b/ports/cortex_m7/gnu/CMakeLists.txt
+@@ -1,9 +1,12 @@
+ 
+ target_sources(${PROJECT_NAME} PRIVATE
+     # {{BEGIN_TARGET_SOURCES}}
++	${CMAKE_CURRENT_LIST_DIR}/src/tx_misra.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_context_restore.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_context_save.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_interrupt_control.S
++	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_interrupt_disable.S
++	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_interrupt_restore.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_schedule.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_stack_build.S
+ 	${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_system_return.S
+diff --git a/ports/cortex_m7/gnu/src/tx_misra.S b/ports/cortex_m7/gnu/src/tx_misra.S
+index 10548671..1c84ee79 100644
+--- a/ports/cortex_m7/gnu/src/tx_misra.S
++++ b/ports/cortex_m7/gnu/src/tx_misra.S
+@@ -232,43 +232,79 @@ _tx_misra_uchar_pointer_dif:
+         .text
+         .thumb_func
+ _tx_misra_pointer_to_ulong_convert:
++        .thumb_func
+ _tx_misra_ulong_to_pointer_convert:
++        .thumb_func
+ _tx_misra_indirect_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_block_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_byte_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_align_type_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_event_flags_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_ulong_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_mutex_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_queue_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_semaphore_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_ulong_to_thread_pointer_convert:
++        .thumb_func
+ _tx_misra_timer_indirect_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_const_char_to_char_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_thread_pointer_convert:
+ #ifdef TX_ENABLE_EVENT_TRACE
++        .thumb_func
+ _tx_misra_object_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_object_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_header_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_entry_pointer_convert:
++        .thumb_func
+ _tx_misra_entry_to_uchar_pointer_convert:
+ #endif
++        .thumb_func
+ _tx_misra_char_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_event_flags_group_not_used:
++        .thumb_func
+ _tx_misra_event_flags_set_notify_not_used:
++        .thumb_func
+ _tx_misra_queue_not_used:
++        .thumb_func
+ _tx_misra_queue_send_notify_not_used:
++        .thumb_func
+ _tx_misra_semaphore_not_used:
++        .thumb_func
+ _tx_misra_semaphore_put_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_entry_exit_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_not_used:
+ 
+         BX       LR               // return
+diff --git a/ports/cortex_m85/gnu/CMakeLists.txt b/ports/cortex_m85/gnu/CMakeLists.txt
+index a8e45b82..8b62632f 100644
+--- a/ports/cortex_m85/gnu/CMakeLists.txt
++++ b/ports/cortex_m85/gnu/CMakeLists.txt
+@@ -1,6 +1,7 @@
+ target_sources(${PROJECT_NAME}
+     PRIVATE
+     # {{BEGIN_TARGET_SOURCES}}
++    ${CMAKE_CURRENT_LIST_DIR}/src/tx_misra.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/txe_thread_secure_stack_allocate.c
+     ${CMAKE_CURRENT_LIST_DIR}/src/txe_thread_secure_stack_free.c
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_context_restore.S
+@@ -12,6 +13,7 @@ target_sources(${PROJECT_NAME}
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack.c
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack_allocate.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack_free.S
++    ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_secure_stack_initialize.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_stack_build.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_thread_system_return.S
+     ${CMAKE_CURRENT_LIST_DIR}/src/tx_timer_interrupt.S
+diff --git a/ports/cortex_m85/gnu/src/tx_misra.S b/ports/cortex_m85/gnu/src/tx_misra.S
+index 10548671..1c84ee79 100644
+--- a/ports/cortex_m85/gnu/src/tx_misra.S
++++ b/ports/cortex_m85/gnu/src/tx_misra.S
+@@ -232,43 +232,79 @@ _tx_misra_uchar_pointer_dif:
+         .text
+         .thumb_func
+ _tx_misra_pointer_to_ulong_convert:
++        .thumb_func
+ _tx_misra_ulong_to_pointer_convert:
++        .thumb_func
+ _tx_misra_indirect_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_block_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_block_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_indirect_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_byte_pool_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_align_type_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_indirect_byte_pool_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_event_flags_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_ulong_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_mutex_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_queue_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_semaphore_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_ulong_to_thread_pointer_convert:
++        .thumb_func
+ _tx_misra_timer_indirect_to_void_pointer_convert:
++        .thumb_func
+ _tx_misra_const_char_to_char_pointer_convert:
++        .thumb_func
+ _tx_misra_void_to_thread_pointer_convert:
+ #ifdef TX_ENABLE_EVENT_TRACE
++        .thumb_func
+ _tx_misra_object_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_object_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_header_pointer_convert:
++        .thumb_func
+ _tx_misra_uchar_to_entry_pointer_convert:
++        .thumb_func
+ _tx_misra_entry_to_uchar_pointer_convert:
+ #endif
++        .thumb_func
+ _tx_misra_char_to_uchar_pointer_convert:
++        .thumb_func
+ _tx_misra_event_flags_group_not_used:
++        .thumb_func
+ _tx_misra_event_flags_set_notify_not_used:
++        .thumb_func
+ _tx_misra_queue_not_used:
++        .thumb_func
+ _tx_misra_queue_send_notify_not_used:
++        .thumb_func
+ _tx_misra_semaphore_not_used:
++        .thumb_func
+ _tx_misra_semaphore_put_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_entry_exit_notify_not_used:
++        .thumb_func
+ _tx_misra_thread_not_used:
+ 
+         BX       LR               // return

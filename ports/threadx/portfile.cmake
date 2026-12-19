@@ -12,7 +12,10 @@ vcpkg_from_github(
     SHA512
         35671785fc023abb71b8dc1d3733ab67757409107179032ba029d68af63b2250a75bcdfa40ffcba5273bd447dc949fc000b5b500b737d09d0a4a007af30e3277
     HEAD_REF master
-    PATCHES patches/0001-export-and-install.patch patches/0002-fix-cortex-m0-ulong64.patch
+    PATCHES
+        patches/0001-export-and-install.patch
+        patches/0002-fix-cortex-m0-ulong64.patch
+        patches/0003-register-port-asm-sources.patch
 )
 
 # map the toolchain's CPU selection onto the upstream port directory names

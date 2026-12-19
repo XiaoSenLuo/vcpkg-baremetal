@@ -1,0 +1,115 @@
+{
+  "name": "threadx-test",
+  "version": "1.0.0",
+  "dependencies": [
+    {
+      "name": "picolibc",
+      "features": [
+        "enable-malloc"
+      ]
+    }
+  ],
+  "features": {
+    "test-defaults": {
+      "description": "threadx with default features",
+      "dependencies": [
+        {
+          "name": "threadx"
+        }
+      ]
+    },
+    "test-m33": {
+      "description": "threadx defaults plus TX_SINGLE_MODE_SECURE: the ARMv8-M ports build TrustZone dual-mode by default and tx_thread_stack_build then seeds EXC_RETURN for a non-secure return (0xFFFFFFBC), which dead-ends a single-world secure boot",
+      "dependencies": [
+        {
+          "name": "threadx",
+          "features": [
+            "single-mode-secure"
+          ]
+        }
+      ]
+    },
+    "test-core": {
+      "description": "defaults-off: every INVERTED_FEATURES reduction applied (TX_DISABLE_ERROR_CHECKING, TX_NO_FILEX_POINTER, TX_DISABLE_INLINE, TX_DISABLE_NOTIFY_CALLBACKS, TX_DISABLE_PREEMPTION_THRESHOLD, TX_DISABLE_REDUNDANT_CLEARING, TX_DISABLE_STACK_FILLING)",
+      "dependencies": [
+        {
+          "name": "threadx",
+          "default-features": false
+        }
+      ]
+    },
+    "test-capability": {
+      "description": "defaults-off with the upstream-default capabilities kept: txe_ error checking, notify callbacks, preemption threshold, redundant clearing",
+      "dependencies": [
+        {
+          "name": "threadx",
+          "default-features": false,
+          "features": [
+            "error-checking",
+            "notify-callbacks",
+            "preemption-threshold",
+            "redundant-clearing"
+          ]
+        }
+      ]
+    },
+    "test-min-size": {
+      "description": "defaults-off plus ThreadX's recommended min-size option set (includes timer-process-in-isr)",
+      "dependencies": [
+        {
+          "name": "threadx",
+          "default-features": false,
+          "features": [
+            "optimize-min-size"
+          ]
+        }
+      ]
+    },
+    "test-misra": {
+      "description": "defaults-off plus the MISRA-compliant library helpers (tx_misra.c)",
+      "dependencies": [
+        {
+          "name": "threadx",
+          "default-features": false,
+          "features": [
+            "misra"
+          ]
+        }
+      ]
+    },
+    "test-freertos": {
+      "description": "threadx defaults plus the FreeRTOS API compatibility layer",
+      "dependencies": [
+        {
+          "name": "threadx",
+          "features": [
+            "freertos-compatibility"
+          ]
+        }
+      ]
+    },
+    "test-posix": {
+      "description": "threadx defaults plus the POSIX compatibility layer (build tier)",
+      "dependencies": [
+        {
+          "name": "threadx",
+          "features": [
+            "posix-compatibility"
+          ]
+        }
+      ]
+    },
+    "test-smp": {
+      "description": "SMP build: only valid on Cortex-A class cores (negative cases run it on Cortex-M)",
+      "dependencies": [
+        {
+          "name": "threadx",
+          "default-features": false,
+          "features": [
+            "smp"
+          ]
+        }
+      ]
+    }
+  }
+}

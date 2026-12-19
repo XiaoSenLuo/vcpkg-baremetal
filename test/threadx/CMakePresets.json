@@ -1,0 +1,222 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VCPKG_TARGET_TRIPLET": "arm-none-baremetal",
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/../../toolchains/arm-none-eabi-gcc.cmake",
+        "VCPKG_MANIFEST_FEATURES": "test-defaults"
+      },
+      "environment": {
+        "ARM_NONE_EABI_INSTRUCTION_SET": "thumb"
+      }
+    },
+    {
+      "name": "m0p-default",
+      "inherits": "base",
+      "displayName": "Cortex-M0+ / defaults (ports/cortex_m0)",
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m0plus",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4-default",
+      "inherits": "base",
+      "displayName": "Cortex-M4 soft-float / defaults",
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4f-default",
+      "inherits": "base",
+      "displayName": "Cortex-M4F hard-float / defaults",
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "fpv4-sp-d16",
+        "ARM_NONE_EABI_FLOAT_ABI": "hard"
+      }
+    },
+    {
+      "name": "m7-default",
+      "inherits": "base",
+      "displayName": "Cortex-M7 soft-float / defaults (ports/cortex_m7)",
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m7",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m33-default",
+      "inherits": "base",
+      "displayName": "Cortex-M33 soft-float / defaults + single-mode-secure (ARMv8-M port)",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_FEATURES": "test-m33",
+        "THREADX_TEST_FLASH_BASE": "0x10000000",
+        "THREADX_TEST_RAM_BASE": "0x28000000",
+        "THREADX_TEST_RAM_SIZE": "0x00200000"
+      },
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m33",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4-core",
+      "inherits": "base",
+      "displayName": "Cortex-M4 / defaults-off, all reductions",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_FEATURES": "test-core"
+      },
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4-capability",
+      "inherits": "base",
+      "displayName": "Cortex-M4 / defaults-off with upstream-default capabilities",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_FEATURES": "test-capability"
+      },
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4-min-size",
+      "inherits": "base",
+      "displayName": "Cortex-M4 / ThreadX recommended min-size option set",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_FEATURES": "test-min-size"
+      },
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4-misra",
+      "inherits": "base",
+      "displayName": "Cortex-M4 / MISRA library helpers",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_FEATURES": "test-misra"
+      },
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4-freertos",
+      "inherits": "base",
+      "displayName": "Cortex-M4 / FreeRTOS compatibility layer",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_FEATURES": "test-freertos"
+      },
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft",
+        "ARM_NONE_TRIPLETS_OPTION_FILE": "${sourceDir}/conf/freertos-conf.cmake"
+      }
+    },
+    {
+      "name": "m4-posix",
+      "inherits": "base",
+      "displayName": "Cortex-M4 / POSIX compatibility layer (build tier)",
+      "cacheVariables": {
+        "VCPKG_MANIFEST_FEATURES": "test-posix"
+      },
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft"
+      }
+    },
+    {
+      "name": "m4-custom-conf",
+      "inherits": "base",
+      "displayName": "Cortex-M4 / defaults + project config through ARM_NONE_TRIPLETS_OPTION_FILE",
+      "environment": {
+        "ARM_NONE_EABI_CPU": "cortex-m4",
+        "ARM_NONE_EABI_FPU": "auto",
+        "ARM_NONE_EABI_FLOAT_ABI": "soft",
+        "ARM_NONE_TRIPLETS_OPTION_FILE": "${sourceDir}/conf/threadx-conf.cmake"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "m0p-default",
+      "configurePreset": "m0p-default"
+    },
+    {
+      "name": "m4-default",
+      "configurePreset": "m4-default"
+    },
+    {
+      "name": "m4f-default",
+      "configurePreset": "m4f-default"
+    },
+    {
+      "name": "m7-default",
+      "configurePreset": "m7-default"
+    },
+    {
+      "name": "m33-default",
+      "configurePreset": "m33-default"
+    },
+    {
+      "name": "m4-core",
+      "configurePreset": "m4-core"
+    },
+    {
+      "name": "m4-capability",
+      "configurePreset": "m4-capability"
+    },
+    {
+      "name": "m4-min-size",
+      "configurePreset": "m4-min-size"
+    },
+    {
+      "name": "m4-misra",
+      "configurePreset": "m4-misra"
+    },
+    {
+      "name": "m4-freertos",
+      "configurePreset": "m4-freertos"
+    },
+    {
+      "name": "m4-posix",
+      "configurePreset": "m4-posix"
+    },
+    {
+      "name": "m4-custom-conf",
+      "configurePreset": "m4-custom-conf"
+    }
+  ]
+}
