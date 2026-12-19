@@ -1,0 +1,21 @@
+diff --git a/libc/hdr/limits_macros.h b/libc/hdr/limits_macros.h
+index 2dc13b0..fa5bd80 100644
+--- a/libc/hdr/limits_macros.h
++++ b/libc/hdr/limits_macros.h
+@@ -17,6 +17,16 @@
+ 
+ #include <limits.h>
+ 
++// Newlib-family limits.h hands the LLONG_* macros to the compiler's
++// limits.h when building with GCC, but that only defines them in C mode
++// (__STDC_VERSION__ based); in C++ they are missing, breaking libc++'s
++// charconv build which compiles these headers in overlay mode
++#ifndef LLONG_MAX
++#define LLONG_MAX __LONG_LONG_MAX__
++#define LLONG_MIN (-__LONG_LONG_MAX__ - 1)
++#define ULLONG_MAX (__LONG_LONG_MAX__ * 2ULL + 1)
++#endif
++
+ #endif // LLVM_LIBC_FULL_BUILD
+ 
+ #endif // LLVM_LIBC_HDR_LIMITS_MACROS_H
