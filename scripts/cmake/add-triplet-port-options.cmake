@@ -33,4 +33,4 @@ function(add_triplet_port_options port)
     endif()
 endfunction()
 
-include(add-triplet-st-port-options.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/add-triplet-st-port-options.cmake)
