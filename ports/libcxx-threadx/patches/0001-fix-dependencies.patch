@@ -1,0 +1,34 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index f9f7ed8..1409d7d 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -49,8 +49,10 @@ set(LIBCXX_THREADX_ARM_TP_FLAGS ON
+     CACHE BOOL "Add -mtp=soft to this library and to consumers via INTERFACE (ARM32 ELF TLS in r9)")
+ option(LIBCXX_THREADX_INSTALL_HEADER_ONLY "Install only the <__external_threading> header" ON)
+ 
++find_package(threadx CONFIG REQUIRED)
+ 
+ if(NOT LIBCXX_THREADX_INSTALL_HEADER_ONLY)
++    find_package(libcxx CONFIG REQUIRED)
+     if(NOT LIBCXX_THREADX_PORT_INC_DIR)
+         message(FATAL_ERROR "LIBCXX_THREADX_PORT_INC_DIR is required (directory holding tx_port.h)")
+     endif()
+@@ -70,6 +72,7 @@ target_include_directories(libcxx-threadx-header-only
+     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+ add_library(libcxx-threadx::header-only ALIAS libcxx-threadx-header-only)
+ set_target_properties(libcxx-threadx-header-only PROPERTIES EXPORT_NAME header-only)
++target_link_libraries(libcxx-threadx-header-only INTERFACE unofficial::azrtos::threadx)
+ 
+ # Keep the TLS thread-pointer ABI consistent between this library,
+ # libc++/libc++abi builds and application code (r9 on ARM32, picolibc
+@@ -91,6 +94,10 @@ else()
+     set_target_properties(libcxx-threadx PROPERTIES EXCLUDE_FROM_ALL FALSE)
+ endif()
+ 
++if(NOT LIBCXX_THREADX_INSTALL_HEADER_ONLY)
++    target_link_libraries(libcxx-threadx PUBLIC unofficial::libcxx)
++endif()
++
+ target_link_libraries(libcxx-threadx PUBLIC libcxx-threadx-header-only)
+ target_include_directories(libcxx-threadx PRIVATE
+     ${LIBCXX_THREADX_INC_DIR}

@@ -1,0 +1,4 @@
+libcxx-threadx provides CMake targets:
+
+    find_package(libcxx-threadx CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE libcxx-threadx::libcxx-threadx)
