@@ -1,6 +1,6 @@
 {
   "name": "libcxx-threadx",
-  "version": "22.1.8",
+  "version": "23.1.8",
   "port-version": 0,
   "description": "Native Eclipse ThreadX backend for libc++'s threading API",
   "homepage": "https://github.com/XiaoSenLuo/libcxx-threadx",
