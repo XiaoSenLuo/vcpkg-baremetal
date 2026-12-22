@@ -1,5 +1,5 @@
 diff --git a/libc/hdr/limits_macros.h b/libc/hdr/limits_macros.h
-index 2dc13b0..fa5bd80 100644
+index 2dc13b0cc..fa5bd8038 100644
 --- a/libc/hdr/limits_macros.h
 +++ b/libc/hdr/limits_macros.h
 @@ -17,6 +17,16 @@
