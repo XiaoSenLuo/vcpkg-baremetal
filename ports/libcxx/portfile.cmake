@@ -1,7 +1,7 @@
 # libc++ built through LLVM's "runtimes" bootstrap. On bare-metal ARM it binds
 # to this overlay's picolibc (the picolibc feature, default there) or to the
 # toolchain's bundled newlib (libcxx[core]); on hosted targets it binds to the
-# platform C library. LLVM 21 headers use the GCC 15 built-in type traits
+# platform C library. LLVM 21+ headers use the GCC 15 built-in type traits
 # (__is_pointer, __decay, ...) unguarded, and LLVM's own CI builds the
 # runtimes with gcc-15.
 
@@ -35,9 +35,9 @@ vcpkg_add_to_path(PREPEND "${PYTHON3_DIR}")
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO llvm/llvm-project
-    REF llvmorg-21.1.8
+    REF llvmorg-22.1.8
     SHA512
-        86366a476d29db48460bd75ac58e6b8af97f670dcd1a1f188bb900fb4b3d2cf66e56712ae0f66e4bd8399f1eba837a26f838b4e46bb2e95357a9c0d768668379
+        5669b5722e6e829001d7227bfdc61b910e1d7784fe366a9cbcea96a0957fee7dfaa7bdaecc64c8dadfddc2fce91372f66628006f974611adf9415d2fbc156ede
     HEAD_REF main
     PATCHES
         patches/0001-ctime-timespec-get-guard.patch
