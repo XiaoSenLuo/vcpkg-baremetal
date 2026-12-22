@@ -34,11 +34,14 @@ vcpkg_add_to_path(PREPEND "${PYTHON3_DIR}")
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO llvm/llvm-project
-    REF llvmorg-19.1.7
+    REF llvmorg-20.1.8
     SHA512
-        775a3f7cdcc71c7a104f25d33094d82534f4d9fe0a227adeab12c51d3d579f7fdae2b8ba78c9c30b59ee55934d542241c8d2a090215adf14678354bd83aec9c7
+        3db4660b629bd1b45fb5c3a10bb1bf4d78133dda60e44a9a34d3bc797b833985b94153195e3fcec31b6413ed0ed61439322a8da51d58629d0bf47e52e4c8ad94
     HEAD_REF main
-    PATCHES patches/0001-ctime-timespec-get-guard.patch patches/0002-libcxxabi-empty-thread-api-defines.patch
+    PATCHES
+        patches/0001-ctime-timespec-get-guard.patch
+        patches/0002-limits-macros-llong-fallback.patch
+        patches/0003-stdfix-fixed-point-probe-gcc-cxx.patch
 )
 
 vcpkg_check_features(
@@ -61,6 +64,15 @@ set(_libcxx_options
     -DLIBCXX_ENABLE_UNICODE=OFF
     -DLIBCXX_ENABLE_TIME_ZONE_DATABASE=OFF
     -DLIBCXX_INCLUDE_BENCHMARKS=OFF
+    # Since LLVM 20 the *_shared runtime targets are created unconditionally
+    # (only excluded from the build); on a toolchain without shared-library
+    # support CMake silently builds them as STATIC instead, colliding with
+    # the *_static targets on the same archive ("multiple rules generate
+    # lib/libc++.a"). A distinct output name keeps the unused target out of
+    # the way — same workaround as upstream's Armv7M-picolibc CI cache
+    # (kitware/cmake#25759)
+    -DLIBCXX_SHARED_OUTPUT_NAME=c++-shared
+    -DLIBCXXABI_SHARED_OUTPUT_NAME=c++abi-shared
 )
 if(VCPKG_DETECTED_CMAKE_SYSTEM_NAME STREQUAL "Generic")
     # bare-metal: no OS below the C library, and nothing can link executables
@@ -77,10 +89,12 @@ if(WITH_EXCEPTIONS)
         -DLIBCXXABI_ENABLE_EXCEPTIONS=ON
         -DLIBCXXABI_USE_LLVM_UNWINDER=ON
         -DLIBCXXABI_ENABLE_STATIC_UNWINDER=ON
-        # BUILD_SHARED_LIBS=OFF (from the static linkage) would also flip
-        # libunwind's untyped unwind_shared target to STATIC, colliding with
-        # unwind_static on lib/libunwind.a ("multiple rules generate")
+        # ENABLE_SHARED=OFF keeps the always-created (LLVM 20+) unwind_shared
+        # target out of the build; the distinct output name below additionally
+        # keeps its CMake-implied STATIC fallback off lib/libunwind.a on this
+        # shared-library-less toolchain (see the note in _libcxx_options)
         -DLIBUNWIND_ENABLE_SHARED=OFF
+        -DLIBUNWIND_SHARED_OUTPUT_NAME=unwind-shared
         -DLIBUNWIND_ENABLE_THREADS=OFF
     )
     if(VCPKG_DETECTED_CMAKE_SYSTEM_NAME STREQUAL "Generic")
