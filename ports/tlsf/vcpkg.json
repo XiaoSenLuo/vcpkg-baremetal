@@ -1,0 +1,16 @@
+{
+  "name": "tlsf",
+  "version-date": "2026-12-22",
+  "description": "Two-Level Segregated Fit memory allocator implementation",
+  "homepage": "https://github.com/espressif/tlsf",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ]
+}

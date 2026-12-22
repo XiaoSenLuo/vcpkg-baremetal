@@ -1,0 +1,4 @@
+The package tlsf provides CMake targets:
+
+    find_package(tlsf CONFIG REQUIRED)
+    target_link_libraries(app PRIVATE unofficial::tlsf::tlsf)
