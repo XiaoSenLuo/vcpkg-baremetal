@@ -6,9 +6,9 @@ set(VCPKG_POLICY_ALLOW_RESTRICTED_HEADERS enabled)
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO picolibc/picolibc
-    REF 2ae376c6cdf4fef90ca2388ecf7a07457fa63cff # 1.8.12
+    REF 1.8.12
     SHA512
-        59018428869229f750b75361fd7c9a75cea20f1932b025c43e1d9b647aad4587fe23d9dd5d3e5a36076cc0c0c3f7c7e0867618331962babfeb54722a51bf99ba
+        b61117a57f398fd88ba24fdddd5853c824bfabf69596f04be26cdbb1002157f2f039d41d012a5cc50c524755ea33c3fe55365fc83f3d530dafd9025b815fc8db
     HEAD_REF main
     PATCHES patches/0001-cdefs-has-extension-fallback.patch
 )
