@@ -8,9 +8,9 @@
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO eclipse-threadx/threadx
-    REF b2868c3d2849aab95d04cedcf8885d3f81798c86 # v6.5.2.202603b_rel
+    REF v6.5.2.202603b_rel
     SHA512
-        35671785fc023abb71b8dc1d3733ab67757409107179032ba029d68af63b2250a75bcdfa40ffcba5273bd447dc949fc000b5b500b737d09d0a4a007af30e3277
+        e9260a0ef42e0a812613422e67b9bfe3ecb9106a6dc458f57111f45c6a79ec6191de22015c4cdf31ba19413429a5dfef80c3b385d203100ca4eef16f1e00c12f
     HEAD_REF master
     PATCHES
         patches/0001-export-and-install.patch
