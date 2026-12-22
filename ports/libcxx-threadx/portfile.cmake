@@ -23,9 +23,9 @@ endif()
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO XiaoSenLuo/libcxx-threadx
-    REF 19.1.7
+    REF 20.1.8
     SHA512
-        a4f236289344370bddcfaae0c43b4c680b72c8b6e3e48748b60d30e826bb6dcee183eebb1d99f55ebf4f88060b5fb905669fa9067c84f07c8434f09f976b5ca2
+        61e8cefed200884340096a3b418f07368ee7448cd41085506c156eaa160af6448caf86d329eff441c117c0fcf7cb9e6f4ea073a5c10142ece419990e5c7e7a50
     HEAD_REF main
 )
 
