@@ -1,0 +1,27 @@
+diff --git a/libcxxabi/CMakeLists.txt b/libcxxabi/CMakeLists.txt
+index 43400c6..d8c5f79 100644
+--- a/libcxxabi/CMakeLists.txt
++++ b/libcxxabi/CMakeLists.txt
+@@ -370,15 +370,19 @@ if (LIBCXXABI_HAS_UNDEFINED_SYMBOLS)
+ endif()
+ 
+ if (LIBCXXABI_HAS_PTHREAD_API)
+-  add_definitions(-D_LIBCPP_HAS_THREAD_API_PTHREAD)
++  # The trailing '=' defines the macro with an empty body, matching the plain
++  # #cmakedefine in libcxx's __config_site; a valueless -D would expand to 1
++  # and trigger a macro-redefinition warning in every translation unit
++  # (same pattern as _LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS in src/CMakeLists.txt).
++  add_definitions(-D_LIBCPP_HAS_THREAD_API_PTHREAD=)
+ endif()
+ 
+ if (LIBCXXABI_HAS_WIN32_THREAD_API)
+-  add_definitions(-D_LIBCPP_HAS_THREAD_API_WIN32)
++  add_definitions(-D_LIBCPP_HAS_THREAD_API_WIN32=)
+ endif()
+ 
+ if (LIBCXXABI_HAS_EXTERNAL_THREAD_API)
+-  add_definitions(-D_LIBCPP_HAS_THREAD_API_EXTERNAL)
++  add_definitions(-D_LIBCPP_HAS_THREAD_API_EXTERNAL=)
+ endif()
+ 
+ if (MSVC)

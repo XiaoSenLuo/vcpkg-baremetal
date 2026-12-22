@@ -10,6 +10,7 @@ include(CMakeFindDependencyMacro)
 include(SelectLibraryConfigurations)
 
 @LIBCXX_PICOLIBC_FIND_DEP@
+@LIBCXX_THREAD_FIND_DEF@
 
 set(LIBCXX_VERSION "${VERSION}")
 

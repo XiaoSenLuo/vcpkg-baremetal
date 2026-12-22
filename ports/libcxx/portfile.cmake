@@ -38,24 +38,28 @@ vcpkg_from_github(
     SHA512
         775a3f7cdcc71c7a104f25d33094d82534f4d9fe0a227adeab12c51d3d579f7fdae2b8ba78c9c30b59ee55934d542241c8d2a090215adf14678354bd83aec9c7
     HEAD_REF main
-    PATCHES patches/0001-ctime-timespec-get-guard.patch
+    PATCHES patches/0001-ctime-timespec-get-guard.patch patches/0002-libcxxabi-empty-thread-api-defines.patch
 )
 
 vcpkg_check_features(
     OUT_FEATURE_OPTIONS FEATURE_OPTIONS
-    FEATURES exceptions WITH_EXCEPTIONS rtti WITH_RTTI picolibc WITH_PICOLIBC
+    FEATURES exceptions WITH_EXCEPTIONS rtti WITH_RTTI thread WITH_THREAD picolibc WITH_PICOLIBC
 )
 
 set(_libcxx_runtimes libcxx;libcxxabi)
 set(_libcxx_options
     -DLIBCXX_ENABLE_SHARED=OFF
     -DLIBCXXABI_ENABLE_SHARED=OFF
-    -DLIBCXX_ENABLE_THREADS=OFF
-    -DLIBCXXABI_ENABLE_THREADS=OFF
-    -DLIBCXX_ENABLE_MONOTONIC_CLOCK=OFF
+    -DLIBCXX_ENABLE_THREADS=${WITH_THREAD}
+    -DLIBCXX_HAS_EXTERNAL_THREAD_API=${WITH_THREAD}
+    -DLIBCXXABI_ENABLE_THREADS=${WITH_THREAD}
+    -DLIBCXXABI_HAS_EXTERNAL_THREAD_API=${WITH_THREAD}
+    -DLIBCXX_ENABLE_MONOTONIC_CLOCK=${WITH_THREAD}
     -DLIBCXX_ENABLE_FILESYSTEM=OFF
     -DLIBCXX_ENABLE_LOCALIZATION=OFF
     -DLIBCXX_ENABLE_RANDOM_DEVICE=OFF
+    -DLIBCXX_ENABLE_UNICODE=OFF
+    -DLIBCXX_ENABLE_TIME_ZONE_DATABASE=OFF
     -DLIBCXX_INCLUDE_BENCHMARKS=OFF
 )
 if(VCPKG_DETECTED_CMAKE_SYSTEM_NAME STREQUAL "Generic")
@@ -139,6 +143,20 @@ if("${VCPKG_DETECTED_CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
         # re-enable the exception tables the chainload seed disables along
         # with exceptions (-fno-exceptions -fno-unwind-tables)
         set(VCPKG_CXX_FLAGS "${VCPKG_CXX_FLAGS} -fexceptions -funwind-tables -fuse-cxa-atexit")
+    endif()
+    if(WITH_THREAD)
+        # threads force LIBCXX_ENABLE_MONOTONIC_CLOCK=ON (__config hard-errors
+        # on _LIBCPP_HAS_NO_MONOTONIC_CLOCK with threads), and chrono.cpp takes
+        # its clock_gettime branch only when _POSIX_TIMERS>0 — picolibc defines
+        # that macro solely in its __rtems__ block, and time.h:151 additionally
+        # hides CLOCK_MONOTONIC unless _POSIX_MONOTONIC_CLOCK is defined. Both
+        # clocks are provided at link time by libcxx-threadx's clock_gettime.
+        # Never -D_LIBCPP_HAS_CLOCK_GETTIME itself: chrono.cpp #defines it,
+        # recreating the redefinition the 0002 patch removes.
+        set(VCPKG_C_FLAGS "${VCPKG_C_FLAGS} -D_POSIX_TIMERS=200112L -D_POSIX_MONOTONIC_CLOCK=200112L")
+        set(VCPKG_CXX_FLAGS "${VCPKG_CXX_FLAGS} -D_POSIX_TIMERS=200112L -D_POSIX_MONOTONIC_CLOCK=200112L")
+        set(LIBCXX_THREAD_FIND_DEF "find_dependency(libcxx-threadx CONFIG)")
+        set(LIBCXX_THREAD_EXTERNAL_PACKAGE_NAME "libcxx-threadx::libcxx-threadx")
     endif()
 endif()
 

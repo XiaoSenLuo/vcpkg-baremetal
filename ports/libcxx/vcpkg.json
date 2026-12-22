@@ -1,6 +1,7 @@
 {
   "name": "libcxx",
   "version": "19.1.7",
+  "port-version": 1,
   "description": "LLVM C++ standard library and C++ ABI runtime (libc++ and libc++abi, plus LLVM libunwind when exceptions are enabled). On bare-metal ARM it binds to the overlay's picolibc (default) or the toolchain's bundled newlib; on hosted targets it binds to the platform C library",
   "homepage": "https://libcxx.llvm.org/",
   "license": "Apache-2.0 WITH LLVM-exception",
@@ -27,6 +28,15 @@
           "features": [
             "rtti"
           ]
+        }
+      ]
+    },
+    "thread": {
+      "description": "Build with thread support",
+      "dependencies": [
+        {
+          "name": "libcxx-threadx",
+          "default-features": true
         }
       ]
     },
