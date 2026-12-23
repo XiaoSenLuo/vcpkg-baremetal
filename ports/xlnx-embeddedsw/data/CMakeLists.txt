@@ -49,7 +49,7 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/platform.cmake")
 
 # each configure pass generates into its own binary dir: the release and
 # debug passes run in parallel and must not race on a shared output
-configure_file("${CMAKE_CURRENT_SOURCE_DIR}/xparameters.h.in" "${CMAKE_CURRENT_BINARY_DIR}/xparameters.h" @ONLY)
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/xparameters.h.in" "${CMAKE_BINARY_DIR}/include/xparameters.h" @ONLY)
 # the in-tree template xparameters.h would shadow the generated one on the
 # drivers/common include path; same for the duplicated xstatus.h (the
 # standalone copy wins)
@@ -302,12 +302,16 @@ set(_standalone_armv8_32_versal_headers
     ${_sa}/arm/ARMv8/includes_ps/platform/Versal/xpmc_xppu.h
 )
 
+set(XPAR_PS_INCLUDE "#include \"xparameters_ps.h\"")
 # --- generated-header stand-ins for the lopper flow -------------------------
-configure_file("${CMAKE_CURRENT_LIST_DIR}/bspconfig.h.in" "${CMAKE_CURRENT_BINARY_DIR}/bspconfig.h" @ONLY)
-configure_file("${CMAKE_CURRENT_LIST_DIR}/xmem_config.h.in" "${CMAKE_CURRENT_BINARY_DIR}/xmem_config.h" @ONLY)
+configure_file(
+    "${CMAKE_CURRENT_LIST_DIR}/lib/bsp/standalone/src/bspconfig.h.in"
+    "${CMAKE_BINARY_DIR}/include/bspconfig.h"
+)
+configure_file("${CMAKE_CURRENT_LIST_DIR}/xmem_config.h.in" "${CMAKE_BINARY_DIR}/include/xmem_config.h" @ONLY)
 
 set(_xlnx_includes
-    "${CMAKE_CURRENT_BINARY_DIR}" # xparameters.h / bspconfig.h / xmem_config.h
+    "${CMAKE_BINARY_DIR}/include" # xparameters.h / bspconfig.h / xmem_config.h
     "${_sa}/common" # xparameters_custom.h lands here too
     "${_sa}/arm/common"
     "${_sa}/arm/common/gcc" # xpseudo_asm_gcc.h and the syscall stubs
@@ -317,9 +321,9 @@ set(_xlnx_includes
 # generic stand-in rides next to the generated headers
 file(
     COPY_FILE "${CMAKE_CURRENT_SOURCE_DIR}/xsysmonpsv_supplylist.h.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/xsysmonpsv_supplylist.h"
+    "${CMAKE_BINARY_DIR}/include/xsysmonpsv_supplylist.h"
 )
-install(FILES "${CMAKE_CURRENT_BINARY_DIR}/xsysmonpsv_supplylist.h" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
+install(FILES "${CMAKE_BINARY_DIR}/include/xsysmonpsv_supplylist.h" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
 
 # --- assemble the standalone source set per target core ----------------------
 set(_standalone_srcs ${_standalone_common_sources} ${_standalone_arm_common_sources})
@@ -350,20 +354,20 @@ elseif(XLNX_PLATFORM_ARCH STREQUAL "cortex-r52")
     endif()
     list(APPEND _standalone_headers ${_standalone_cortexr5_headers} ${_standalone_cortexr52_core_headers})
     list(APPEND _xlnx_includes "${_sa}/arm/cortexr5" "${_sa}/arm/cortexr5/platform/CortexR52")
-    file(COPY_FILE "${_sa}/arm/cortexr5/platform/CortexR52/xil_mpu_r52.h" "${CMAKE_CURRENT_BINARY_DIR}/xil_mpu.h")
+    file(COPY_FILE "${_sa}/arm/cortexr5/platform/CortexR52/xil_mpu_r52.h" "${CMAKE_BINARY_DIR}/include/xil_mpu.h")
     if(XLNX_PLATFORM MATCHES "^versal")
         file(
             COPY_FILE "${_sa}/arm/cortexr5/platform/versal/xparameters_ps.h"
-            "${CMAKE_CURRENT_BINARY_DIR}/xparameters_ps.h"
+            "${CMAKE_BINARY_DIR}/include/xparameters_ps.h"
         )
     else()
         file(
             COPY_FILE "${_sa}/arm/cortexr5/platform/ZynqMP/xparameters_ps.h"
-            "${CMAKE_CURRENT_BINARY_DIR}/xparameters_ps.h"
+            "${CMAKE_BINARY_DIR}/include/xparameters_ps.h"
         )
     endif()
     install(
-        FILES "${CMAKE_CURRENT_BINARY_DIR}/xil_mpu.h" "${CMAKE_CURRENT_BINARY_DIR}/xparameters_ps.h"
+        FILES "${CMAKE_BINARY_DIR}/include/xil_mpu.h" "${CMAKE_BINARY_DIR}/include/xparameters_ps.h"
         DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
     )
 elseif(XLNX_PLATFORM_ARCH STREQUAL "cortex-r5")
@@ -378,20 +382,20 @@ elseif(XLNX_PLATFORM_ARCH STREQUAL "cortex-r5")
     endif()
     list(APPEND _standalone_headers ${_standalone_cortexr5_headers} ${_standalone_cortexr5_core_headers})
     list(APPEND _xlnx_includes "${_sa}/arm/cortexr5" "${_sa}/arm/cortexr5/platform/CortexR5")
-    file(COPY_FILE "${_sa}/arm/cortexr5/platform/CortexR5/xil_mpu_r5.h" "${CMAKE_CURRENT_BINARY_DIR}/xil_mpu.h")
+    file(COPY_FILE "${_sa}/arm/cortexr5/platform/CortexR5/xil_mpu_r5.h" "${CMAKE_BINARY_DIR}/include/xil_mpu.h")
     if(XLNX_PLATFORM MATCHES "^versal")
         file(
             COPY_FILE "${_sa}/arm/cortexr5/platform/versal/xparameters_ps.h"
-            "${CMAKE_CURRENT_BINARY_DIR}/xparameters_ps.h"
+            "${CMAKE_BINARY_DIR}/include/xparameters_ps.h"
         )
     else()
         file(
             COPY_FILE "${_sa}/arm/cortexr5/platform/ZynqMP/xparameters_ps.h"
-            "${CMAKE_CURRENT_BINARY_DIR}/xparameters_ps.h"
+            "${CMAKE_BINARY_DIR}/include/xparameters_ps.h"
         )
     endif()
     install(
-        FILES "${CMAKE_CURRENT_BINARY_DIR}/xil_mpu.h" "${CMAKE_CURRENT_BINARY_DIR}/xparameters_ps.h"
+        FILES "${CMAKE_BINARY_DIR}/include/xil_mpu.h" "${CMAKE_BINARY_DIR}/include/xparameters_ps.h"
         DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
     )
 elseif(XLNX_PLATFORM_ARCH MATCHES "^cortex-a(35|53|72|78)$")
@@ -496,9 +500,9 @@ foreach(_d IN LISTS XLNX_PS_DRIVERS)
 endforeach()
 install(
     FILES
-        "${CMAKE_CURRENT_BINARY_DIR}/xparameters.h"
-        "${CMAKE_CURRENT_BINARY_DIR}/bspconfig.h"
-        "${CMAKE_CURRENT_BINARY_DIR}/xmem_config.h"
+        "${CMAKE_BINARY_DIR}/include/xparameters.h"
+        "${CMAKE_BINARY_DIR}/include/bspconfig.h"
+        "${CMAKE_BINARY_DIR}/include/xmem_config.h"
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
 )
 

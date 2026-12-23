@@ -1,6 +1,7 @@
 {
   "name": "xlnx-embeddedsw",
   "version": "2026.2",
+  "port-version": 1,
   "description": "Xilinx embeddedsw platform BSP: the standalone sources and every PS driver of the selected SoC generation (zynq / zynqmp / versal / versalnet) in one libxil.a",
   "homepage": "https://github.com/Xilinx/embeddedsw",
   "license": "MIT",

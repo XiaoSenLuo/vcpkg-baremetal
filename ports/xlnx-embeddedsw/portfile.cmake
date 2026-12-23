@@ -9,9 +9,9 @@ vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO Xilinx/embeddedsw
-    REF 2cb143858a0140d616252fe3ca6b53c70871a843 # xilinx_v2026.2
+    REF xilinx_v2026.2
     SHA512
-        211d71ae022b372ec9be2425dbf9fbc933c01df287cbee50656b27fc802fcb306f762622b38d1dcac82f9e74c86a298c9203eae6cf0021b1f70318ce23b20220
+        7ba968d264aab45eb00d92e76267448138aa3479b2c2f2b3b2c2785f29e1b18ba9d0ee4af9305aec9a4d82ec4d0d6f93c6a52a6658bd06e46c2e96de68174355
     HEAD_REF master
 )
 
@@ -87,10 +87,7 @@ endif()
 file(COPY "${CMAKE_CURRENT_LIST_DIR}/data/CMakeLists.txt" DESTINATION "${SOURCE_PATH}")
 file(COPY "${CMAKE_CURRENT_LIST_DIR}/data/xparameters.h.in" DESTINATION "${SOURCE_PATH}")
 file(
-    COPY
-        "${CMAKE_CURRENT_LIST_DIR}/data/bspconfig.h.in"
-        "${CMAKE_CURRENT_LIST_DIR}/data/xmem_config.h.in"
-        "${CMAKE_CURRENT_LIST_DIR}/data/xsysmonpsv_supplylist.h.in"
+    COPY "${CMAKE_CURRENT_LIST_DIR}/data/xmem_config.h.in" "${CMAKE_CURRENT_LIST_DIR}/data/xsysmonpsv_supplylist.h.in"
     DESTINATION "${SOURCE_PATH}"
 )
 file(COPY_FILE "${CMAKE_CURRENT_LIST_DIR}/data/platform_${_xlnx_platform}.cmake" "${SOURCE_PATH}/platform.cmake")
