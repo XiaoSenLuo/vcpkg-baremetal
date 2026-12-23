@@ -20,7 +20,11 @@ execute_process(
 if(NOT _picolibc_gcc_include_result EQUAL 0 OR "${_picolibc_gcc_include}" STREQUAL "include")
     message(FATAL_ERROR "picolibc: could not query the arm-none-eabi-gcc include directory")
 endif()
-
+set(_gcc_includes "")
+foreach(inc IN LISTS _picolibc_gcc_include)
+    cmake_path(ABSOLUTE_PATH inc NORMALIZE OUTPUT_VARIABLE abs_inc)
+    list(APPEND _gcc_includes "${abs_inc}")
+endforeach()
 # per-configuration specs: the debug specs routes the linker's -L search into
 # debug/lib, so multi-config generators link the debug archives for Debug.
 # _SPECS_, not _LIBRARY_: these point at a specs file, and projects consuming
@@ -62,7 +66,7 @@ if(NOT TARGET unofficial::picolibc)
         INTERFACE
             "-nostdinc"
             "-isystem"
-            "${_picolibc_gcc_include}"
+            "${_gcc_includes}"
             "--specs=${PICOLIBC_SPECS}"
             "--picolibc-prefix=${PICOLIBC_PREFIX}"
             "--sysroot=${PICOLIBC_PREFIX}"
