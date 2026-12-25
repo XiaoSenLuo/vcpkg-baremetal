@@ -3,9 +3,9 @@ vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO XiaoSenLuo/static-vfs
-    REF ca82aae929c4f88ed4538888e09fea1ef8864c54
+    REF 2c1da1d7a77b111836bfe86d4d5b7caf56a016b9
     SHA512
-        588b3e214a41daa1446140ba10ff9772cfb20da3e75f3283c053c3f8c4e5ab90c6453d64953c5dc3426e3a19b5c6dfab07fff48b3fdf271413747b6cd5269021
+        4e75b9cc2248fa94f9632024ee12d323fbcad8669acdaf825a581096950d1f342fc91a0744d7750cfcbe1f89b772d6b19a2522f821fd1acdf5acf5655cd63d1b
     HEAD_REF master
     PATCHES patches/0001-fix-dependencies.patch
 )
