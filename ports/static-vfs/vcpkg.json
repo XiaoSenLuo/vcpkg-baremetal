@@ -1,0 +1,79 @@
+{
+  "name": "static-vfs",
+  "version-date": "2026-12-25",
+  "description": "A standalone, allocation-free virtual filesystem layer extracted from ESP IDF",
+  "homepage": "https://github.com/XiaoSenLuo/static-vfs",
+  "license": "Apache-2.0",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ],
+  "default-features": [
+    "io",
+    "picolibc",
+    "syscall-alias"
+  ],
+  "features": {
+    "directory": {
+      "description": "Provide directory related functions"
+    },
+    "freertos": {
+      "description": "Build the FreeRTOS os-hook reference implementation",
+      "dependencies": [
+        {
+          "name": "freertos",
+          "default-features": false
+        }
+      ]
+    },
+    "io": {
+      "description": "Provide basic I/O functions"
+    },
+    "select": {
+      "description": "Provide select function"
+    },
+    "syscall-retarget": {
+      "description": "Retarget libc syscall names (open/read/..., newlib _open_r/...) onto the VFS"
+    },
+    "syscall-alias": {
+      "description": "Define retargeted names with __attribute__((alias)) instead of forwarder functions (GCC/Clang only)",
+      "dependencies": [
+        {
+          "name": "static-vfs",
+          "features": [
+            "syscall-retarget"
+          ]
+        }
+      ]
+    },
+    "termios": {
+      "description": "Provide termios.h functions"
+    },
+    "threadx": {
+      "description": "Build the ThreadX os-hook reference implementation",
+      "dependencies": [
+        {
+          "name": "threadx",
+          "default-features": false
+        }
+      ]
+    },
+    "picolibc": {
+      "description": "Build with picolibc, not newlibc or glibc",
+      "dependencies": [
+        {
+          "name": "picolibc"
+        }
+      ]
+    },
+    "posix": {
+      "description": "Build the posix api os-hook reference implementation"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1bacb38..0b8f34b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -185,31 +185,21 @@ endif()
+ 
+ 
+ if(VFS_OS_THREADX AND CMAKE_CROSSCOMPILING)
++    find_package(threadx CONFIG REQUIRED)
+     target_sources(vfs PRIVATE os/threadx/vfs_os_threadx.c)
++    target_link_libraries(vfs PRIVATE unofficial::azrtos::threadx)
+     target_include_directories(vfs
+         PUBLIC
+         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/os/threadx>
+     )
+-    if(NOT VFS_OS_THREADX_INCLUDE_DIR)
+-        target_include_directories(vfs PRIVATE
+-            ${CMAKE_CURRENT_SOURCE_DIR}/tests/rtos_stubs/threadx)
+-    else()
+-        target_include_directories(vfs PRIVATE "${VFS_OS_THREADX_INCLUDE_DIR}")
+-    endif()
+ endif()
+ if(VFS_OS_FREERTOS AND CMAKE_CROSSCOMPILING)
++    find_package(freertos CONFIG REQUIRED)
+     target_sources(vfs PRIVATE os/freertos/vfs_os_freertos.c)
++    target_link_libraries(vfs PRIVATE unofficial::freertos::kernel)
+     target_include_directories(vfs PUBLIC
+         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/os/freertos>
+     )
+-    if(NOT VFS_OS_FREERTOS_INCLUDE_DIR)
+-        # Type-check against minimal stubs (tests/rtos_stubs); this target
+-        # still cannot run without a real kernel.
+-        target_include_directories(vfs PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests/rtos_stubs/freertos)
+-    else()
+-        target_include_directories(vfs PRIVATE "${VFS_OS_FREERTOS_INCLUDE_DIR}")
+-    endif()
+-
+ endif()
+ if(VFS_OS_UNIX AND NOT CMAKE_CROSSCOMPILING)
+     find_package(Threads REQUIRED)
+@@ -233,9 +223,9 @@ endif()
+ # Multi-config aware per-config library directory (lib/Debug, lib/Release, ...)
+ install(TARGETS vfs
+     EXPORT static-vfs_targets
+-    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/$<CONFIG>
+-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}/$<CONFIG>
+-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}/$<CONFIG>
++    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
++    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
++    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+     INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+ )
+ 
